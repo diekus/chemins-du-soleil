@@ -46,6 +46,18 @@ export function weatherIconKey(weatherCode, isDay) {
   return group;
 }
 
+const SNOWING_MAX_AGE_MS = 60 * 60 * 1000;
+
+/**
+ * Whether a reading (weatherCode + updatedAt) means it is snowing as of `now`.
+ * An hour-old reading no longer says anything about "now" — offline, the card
+ * can be showing one that is days old.
+ */
+export function isSnowingNow(weather, now) {
+  return WEATHER_ICON_GROUPS[weather?.weatherCode] === 'snow'
+    && now - weather.updatedAt <= SNOWING_MAX_AGE_MS;
+}
+
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 function compassDirection(deg) {

@@ -146,6 +146,62 @@ weather-hero[hidden] { display: none; }
   color: var(--color-hero-text);
   border-radius: var(--r-lg);
   padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  /* Contain .hero-snow's negative z-index: above the background, below the content. */
+  position: relative;
+  isolation: isolate;
+}
+
+/* ── Snow on the card ──────────────────────────────────────────────────────
+   Shown while it's snowing at the resort. Each flake falls once and settles
+   in the card's bottom padding, clear of the text; the un-animated styles are
+   the settled state, which is all that shows with reduced motion. The layer
+   clips itself, not the card, so focus outlines aren't cut off. */
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* A column as tall as the card, so percentages cover any card height. */
+.hero-snow span {
+  position: absolute;
+  inset-block: 0;
+  left: var(--x);
+  width: var(--size);
+  opacity: 0.85;
+  animation: snow-fall var(--duration) linear calc(var(--delay) - var(--elapsed)) backwards;
+}
+
+.hero-snow span::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color-hero-text);
+  animation: snow-sway var(--duration) ease-in-out calc(var(--delay) - var(--elapsed)) backwards;
+}
+
+/* Faint while passing behind text, so the text stays readable. */
+@keyframes snow-fall {
+  0%   { transform: translateY(-100%); opacity: 0.3; }
+  97%  { opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 0.85; }
+}
+
+@keyframes snow-sway {
+  0%, 100% { transform: translateX(0); }
+  30%      { transform: translateX(var(--sway)); }
+  70%      { transform: translateX(calc(var(--sway) * -1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow span,
+  .hero-snow span::after { animation: none; }
 }
 
 .hero-card--loading {
