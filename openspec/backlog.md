@@ -41,3 +41,17 @@ To work out first:
 - One-off centring, or a follow mode that ends when the user drags the map.
 - What it does with no position, an out-of-date one, or when the user is off the route (no dot is shown then).
 - How it behaves in compass mode, where dragging is disabled and the map rotates.
+
+## Points of interest as start and destination
+
+Added 2026-12-23.
+
+Skiers think in places, not lift names. Let them search for popular spots in Portes du Soleil and use them as a start or destination, for example La Folie Douce in Avoriaz (restaurant and après-ski) or the Ardent car park. Today the station search only offers lifts and villages.
+
+To work out first:
+
+- Which kinds of place to include (car parks, restaurants, ski schools, viewpoints) and how many, so the search stays quick to use with gloves.
+- Where the data comes from. Names and positions must be real and checkable, for example from OpenStreetMap, and there needs to be a way to keep them current. Opening hours are out unless there is a reliable source.
+- How a place connects to the network. Meet up already routes to the nodes nearest a shared position and draws a dashed line for the last stretch, so that approach may be reusable.
+- Places skiers can only reach on foot or by road, and how to say so honestly.
+- How places are told apart from lifts in search results, and whether they also appear on the map or the reference page.
