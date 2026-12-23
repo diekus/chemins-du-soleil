@@ -170,6 +170,7 @@
   "detail.finish": "Finish",
   "detail.youAreHere": "You are here",
   "detail.findingPosition": "Finding your position…",
+  "detail.updatingPosition": "Updating position…",
   "detail.locationOff": "Turn on location to track your progress on this route.",
   "detail.notOnRoute": "You don't seem to be on this route yet.",
   "detail.arrived": "You've arrived — nice run!",

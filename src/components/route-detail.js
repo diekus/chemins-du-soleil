@@ -34,7 +34,8 @@ class RouteDetail extends HTMLElement {
   #preferDifficulty = null;
   #label            = '';
   // null=no GPS attempt yet, 'waiting'=watching but no fix, 'denied'=no
-  // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix.
+  // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix
+  // (plus stale: true when it predates the phone being locked).
   #progress         = null;
 
   #map              = null; // Leaflet map instance for the currently rendered route, if loaded
@@ -68,7 +69,7 @@ class RouteDetail extends HTMLElement {
     this.#render();
   }
 
-  /** null | 'waiting' | 'denied' | { progress: 0-1, distanceKm, lat, lon }. Updated live from GPS. */
+  /** null | 'waiting' | 'denied' | { progress: 0-1, distanceKm, lat, lon, stale? }. Updated live from GPS. */
   set progress(val) {
     this.#progress = val;
     this.#renderProgress();
@@ -374,6 +375,7 @@ class RouteDetail extends HTMLElement {
         .addTo(this.#map)
         .bindTooltip(t('detail.youAreHere'));
     }
+    this.#youAreHereMarker.getElement()?.classList.toggle('route-map-you-are-here--stale', !!p.stale);
   }
 
   /**
@@ -388,6 +390,7 @@ class RouteDetail extends HTMLElement {
     if (!fillEl || !dotEl || !statusEl) return;
 
     const p = this.#progress;
+    dotEl.classList.toggle('route-progress-dot--stale', !!p?.stale);
 
     const setBar = pct => {
       fillEl.style.height = `${pct}%`;
@@ -406,13 +409,13 @@ class RouteDetail extends HTMLElement {
       statusEl.textContent = t('detail.locationOff');
     } else if (p.distanceKm > OFF_ROUTE_KM) {
       setBar(null);
-      statusEl.textContent = t('detail.notOnRoute');
+      statusEl.textContent = p.stale ? t('detail.updatingPosition') : t('detail.notOnRoute');
     } else {
       const pct = Math.max(0, Math.min(100, Math.round(p.progress * 100)));
       setBar(pct);
-      statusEl.textContent = pct >= 99
-        ? t('detail.arrived')
-        : t('detail.trackingProgress', { pct });
+      if (p.stale)        statusEl.textContent = t('detail.updatingPosition');
+      else if (pct >= 99) statusEl.textContent = t('detail.arrived');
+      else                statusEl.textContent = t('detail.trackingProgress', { pct });
     }
 
     this.#updateMapMarker();

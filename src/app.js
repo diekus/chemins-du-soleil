@@ -1,9 +1,11 @@
 import { loadGraph } from './graph.js';
 import { findRoutes } from './pathfinder.js';
 import { fetchWeather, weatherIconKey, deriveCautions } from './weather.js';
-import { fetchOpenPiste, readAvalanche } from './conditions.js';
-import { nearestResort, VICINITY_KM, projectOntoRoute, isInPortesDuSoleil } from './geo.js';
+import { fetchOpenPiste, readAvalanche, conditionsRefreshDue } from './conditions.js';
+import { nearestResort, VICINITY_KM, isInPortesDuSoleil } from './geo.js';
 import { buildMeetUrl, parseMeetParams, findMeetupRoutes } from './meetup.js';
+import { createRouteTracker } from './route-tracking.js';
+import { onWake } from './wake.js';
 import { relativeTime } from './format.js';
 import { FLAGS } from './countries.js';
 import { ICONS, WEATHER_ICONS } from './icons.js';
@@ -82,9 +84,12 @@ document.querySelectorAll('.meet-icon').forEach(el => { el.innerHTML = ICONS.pin
 document.querySelector('.meet-share').hidden = !CAN_SHARE_LOCATION;
 
 // Declared here rather than beside the functions that use it further down:
-// stopRouteTracking() runs synchronously from the very first render() call
-// in the tab-navigation section below, so this must exist before that point.
-let geoWatchId = null;
+// showView() stops it synchronously from the very first render() call in the
+// tab-navigation section below, so this must exist before that point.
+const routeTracker = createRouteTracker({
+  geolocation: navigator.geolocation,
+  onProgress:  progress => { detailEl.progress = progress; },
+});
 // Same reason: render() hands an opened "#meet?..." link to receiveMeet().
 let incomingMeet = null; // { lat, lon, time, inArea: boolean|null } — see "Meet up" below
 
@@ -143,6 +148,7 @@ gateEl.addEventListener('resolved', e => {
 
 heroEl.addEventListener('change-resort', () => {
   localStorage.removeItem(RESORT_STORAGE_KEY);
+  selected = null;
   gateEl.reopen();
 });
 
@@ -155,7 +161,12 @@ function onResortResolved(resort, live) {
   loadConditions(resort, live);
 }
 
+// { resort, live, attemptedAt } of the last conditions load, or null while no
+// resort is selected. Lets onWake() below refresh readings that have aged.
+let selected = null;
+
 function loadConditions(resort, live) {
+  selected = { resort, live, attemptedAt: Date.now() };
   loadWeather(resort, live);
   loadAvalanche(resort);
 }
@@ -414,7 +425,7 @@ function showView(view, params) {
 
   for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
   // routeDetail isn't a tab — leave the tab bar's own active tab (Home) alone.
-  if (view !== 'routeDetail') { tabBar.active = view; stopRouteTracking(); }
+  if (view !== 'routeDetail') { tabBar.active = view; routeTracker.stop(); }
   updateHeaderTemp();
   if (view === 'resorts')     loadResortsOverview();
   if (view === 'routeDetail') showRouteDetail(params);
@@ -482,46 +493,24 @@ async function showRouteDetail(params) {
       .map(id => nodeMap.get(id))
       .filter(n => n && typeof n.lat === 'number' && typeof n.lon === 'number')
       .map(n => ({ lat: n.lat, lon: n.lon }));
-    if (points.length >= 2) startRouteTracking(points);
+    if (points.length >= 2) routeTracker.start(points);
   }
 }
 
-// ── Live GPS route progress ─────────────────────────────────────────────────
-// Only active while the route-detail page for that specific route is open —
-// started in showRouteDetail above, stopped in showView whenever navigating
-// away from it (see the routeDetail branch there).
+// ── Waking up ───────────────────────────────────────────────────────────────
+// Locking the phone suspends the page, GPS included, and web apps can't track
+// in the background, so everything live catches up when the page is shown again.
+// Route tracking only runs while a route's page is open (started in
+// showRouteDetail above, stopped in showView); resume() is a no-op otherwise.
+// The Alerts overview is deliberately not refreshed: it reads a failed request
+// as "no data", so waking with no signal would clear real warnings.
 
-function stopRouteTracking() {
-  if (geoWatchId != null) {
-    navigator.geolocation.clearWatch(geoWatchId);
-    geoWatchId = null;
+onWake(() => {
+  routeTracker.resume();
+  if (selected && conditionsRefreshDue(selected.attemptedAt, Date.now())) {
+    loadConditions(selected.resort, selected.live);
   }
-}
-
-function startRouteTracking(points) {
-  stopRouteTracking();
-
-  if (!('geolocation' in navigator)) {
-    detailEl.progress = 'denied';
-    return;
-  }
-
-  detailEl.progress = 'waiting';
-  geoWatchId = navigator.geolocation.watchPosition(
-    pos => {
-      // Ignore low-accuracy fixes rather than show a jumpy, misleading position.
-      if (pos.coords.accuracy > 100) return;
-      const result = projectOntoRoute(pos.coords.latitude, pos.coords.longitude, points);
-      if (result) detailEl.progress = result;
-    },
-    err => {
-      // PERMISSION_DENIED is a real "can't track" state; POSITION_UNAVAILABLE/
-      // TIMEOUT are transient blips on the mountain — leave the last state showing.
-      if (err.code === err.PERMISSION_DENIED) detailEl.progress = 'denied';
-    },
-    { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
-  );
-}
+});
 
 // ── Bootstrap ────────────────────────────────────────────────────────────────
 
