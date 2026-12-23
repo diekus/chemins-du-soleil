@@ -2,17 +2,35 @@ import { relativeTime } from '../format.js';
 import { COUNTRY_NAME } from '../countries.js';
 import { ICONS } from '../icons.js';
 import { animateHeightChange } from '../animate-height.js';
-import { weatherConditionKey } from '../weather.js';
+import { weatherConditionKey, isSnowingNow } from '../weather.js';
 import { t } from '../i18n.js';
 
 const RISK_LABEL_KEY = { 1: 'risk.1', 2: 'risk.2', 3: 'risk.3', 4: 'risk.4', 5: 'risk.5' };
 const WARNING_LEVEL = 2; // avalanche risk at or above this level surfaces in the collapsed card
+
+// A snowfall must be over within 5 s: WCAG 2.2.2 requires a pause control for
+// anything that moves on its own for longer.
+const SNOWFALL_MS = 5000;
+
+const between = (min, max) => min + Math.random() * (max - min);
+
+// Built once so that every re-render draws the same snow.
+const FLAKES_HTML = Array.from({ length: 22 }, (_, i) => {
+  const x        = 3 + (i + Math.random()) * (94 / 22); // % — one per slot, so they spread evenly
+  const size     = Math.round(between(3, 6)); // whole pixels, or small circles render as ovals
+  const duration = between(1800, 3000);
+  const delay    = between(0, SNOWFALL_MS - duration);
+  const sway     = between(4, 10) * (Math.random() < 0.5 ? -1 : 1);
+  return `<span style="--x:${x.toFixed(1)}%;--size:${size}px;--duration:${Math.floor(duration)}ms;--delay:${Math.floor(delay)}ms;--sway:${sway.toFixed(1)}px"></span>`;
+}).join('');
 
 class WeatherHero extends HTMLElement {
   #data       = undefined; // undefined=loading, null=unavailable, object=rendered
   #avalanche  = undefined; // undefined=unknown yet, null=no data, object={level,...}
   #inVicinity = undefined; // undefined=unknown yet, true=near the resort, false=not
   #expanded   = false;
+  #snowfallStart = 0; // performance.now() when the current snowfall began
+  #snowfallTimer;
   #onLocaleChange = () => this.#render();
 
   /**
@@ -25,6 +43,7 @@ class WeatherHero extends HTMLElement {
    */
   set data(val) {
     this.#data = val;
+    this.#snowfallStart = performance.now();
     this.#render();
   }
 
@@ -48,6 +67,7 @@ class WeatherHero extends HTMLElement {
       } else if (e.target.closest('[data-action="toggle"]')) {
         animateHeightChange(this, () => {
           this.#expanded = !this.#expanded;
+          this.#snowfallStart = performance.now();
           this.#render();
         });
       }
@@ -57,13 +77,38 @@ class WeatherHero extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener('localechange', this.#onLocaleChange);
+    clearTimeout(this.#snowfallTimer);
   }
 
   #render() {
+    clearTimeout(this.#snowfallTimer);
     const d = this.#data;
     if (d === undefined) { this.innerHTML = this.#loadingHTML();     return; }
     if (d === null)      { this.innerHTML = this.#unavailableHTML(); return; }
     this.innerHTML = this.#expanded ? this.#expandedHTML(d) : this.#collapsedHTML(d);
+    this.#scheduleSnowfallReset();
+  }
+
+  /**
+   * Snow drawn behind the card's content. --elapsed lets a re-render pick the
+   * snowfall up where it was instead of starting it over.
+   */
+  #snowHTML(d) {
+    if (!isSnowingNow(d, Date.now())) return '';
+    const elapsed = Math.round(performance.now() - this.#snowfallStart);
+    return `<div class="hero-snow" style="--elapsed:${elapsed}ms" aria-hidden="true">${FLAKES_HTML}</div>`;
+  }
+
+  /**
+   * Browsers restart CSS animations when a hidden view is shown again, which
+   * replays the snowfall on returning to Home. Clearing --elapsed makes that
+   * replay a full one. Only safe once all flakes have landed: any earlier and
+   * they would jump.
+   */
+  #scheduleSnowfallReset() {
+    const snow = this.querySelector('.hero-snow');
+    if (!snow) return;
+    this.#snowfallTimer = setTimeout(() => snow.style.setProperty('--elapsed', '0ms'), SNOWFALL_MS);
   }
 
   #liveStatusLabel(d) {
@@ -125,6 +170,7 @@ class WeatherHero extends HTMLElement {
     const status = this.#liveStatusLabel(d);
     return `
       <div class="hero-card hero-card--collapsed">
+        ${this.#snowHTML(d)}
         <button type="button" class="hero-dot-btn" data-action="change-resort"
           aria-label="${t('weather.changeResortAria', { status })}">
           <span class="hero-live-dot" aria-hidden="true"></span>
@@ -148,6 +194,7 @@ class WeatherHero extends HTMLElement {
 
     return `
       <div class="hero-card">
+        ${this.#snowHTML(d)}
         ${this.#liveBadgeHTML(d)}
         <button type="button" class="hero-toggle" data-action="toggle" aria-expanded="true" aria-label="${t('weather.showLess')}">
           <h2 class="hero-place">${d.resortName}${countryName ? `, ${countryName}` : ''}</h2>
