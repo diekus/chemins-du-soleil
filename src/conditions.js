@@ -19,3 +19,14 @@ export function readAvalanche(openPiste) {
   const level = openPiste?.weather?.avalanche_risk ?? null;
   return { avalanche: level == null ? null : { level } };
 }
+
+const REFRESH_AFTER_MS = 15 * 60 * 1000;
+
+/**
+ * Whether live conditions last requested at `attemptedAt` are old enough to
+ * request again. Counts attempts, not successes, so repeatedly unlocking the
+ * phone with no signal doesn't fire a request each time.
+ */
+export function conditionsRefreshDue(attemptedAt, now) {
+  return now - attemptedAt > REFRESH_AFTER_MS;
+}

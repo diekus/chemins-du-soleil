@@ -1136,6 +1136,14 @@ route-result { display: block; }
 
 .route-progress .route-steps { flex: 1; min-width: 0; }
 
+/* Position from before the phone was locked, until a new fix arrives: greyed
+   out and without the accent halo, on both live-position indicators. */
+.route-progress-dot--stale,
+.route-map-you-are-here.route-map-you-are-here--stale {
+  background: var(--color-text-secondary);
+  box-shadow: none;
+}
+
 .route-progress-status {
   margin: 0;
   padding: 0 var(--sp-4) var(--sp-4);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v44';
+const CACHE_NAME = 'chemins-du-soleil-v45';
 
 const PRECACHE = [
   '/',
@@ -28,6 +28,8 @@ const PRECACHE = [
   '/src/weather.js',
   '/src/conditions.js',
   '/src/geo.js',
+  '/src/route-tracking.js',
+  '/src/wake.js',
   '/src/format.js',
   '/src/countries.js',
   '/src/icons.js',
