@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v47';
+const CACHE_NAME = 'chemins-du-soleil-v48';
 
 const PRECACHE = [
   '/',
@@ -100,7 +100,8 @@ self.addEventListener('activate', (event) => {
 // honestly (with a real "last updated" time), so the SW must stay out of the way.
 const NETWORK_ONLY_ORIGINS = [
   'https://api.open-meteo.com',
-  'https://open-piste.raed.workers.dev',
+  // Avalanche risk: our proxy in front of open-piste (workers/open-piste-proxy/).
+  'https://open-piste-proxy.open-piste-proxy.workers.dev',
   // Anonymous usage counting (src/analytics.js): never cache the counter script or its hits.
   'https://gc.zgo.at',
   'https://chemins-soleil.goatcounter.com',

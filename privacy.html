@@ -130,12 +130,11 @@
     <section>
       <h2>Third-party services</h2>
       <p>
-        Live conditions come from two independent, external services, contacted
-        directly from your browser:
+        Live conditions come from two independent, external services:
       </p>
       <ul>
-        <li><strong>Open-Meteo</strong> (open-meteo.com) — weather and snow data, looked up by coordinates only, no API key or account involved;</li>
-        <li><strong>open-piste</strong> — avalanche risk data for resorts it has coverage for, also looked up by resort, not by you.</li>
+        <li><strong>Open-Meteo</strong> (open-meteo.com) — weather and snow data, looked up by coordinates only, no API key or account involved, contacted directly from your browser;</li>
+        <li><strong>open-piste</strong> — avalanche risk data for resorts it has coverage for, also looked up by resort, not by you. Data: <a href="https://open-piste.raed.dev">open-piste (https://open-piste.raed.dev)</a>, original data from Lumiplan resort bulletins, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. These lookups go through a small proxy run by Chemins du Soleil on Cloudflare, needed because open-piste can't be read directly by a website. The proxy keeps nothing; it sees only the resort being looked up and the standard details of any web request (such as your IP address and browser type).</li>
       </ul>
       <p>
         Only the coordinates or resort needed for the lookup are sent, nothing that
