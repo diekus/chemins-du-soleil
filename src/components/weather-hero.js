@@ -1,8 +1,8 @@
 import { relativeTime } from '../format.js';
 import { COUNTRY_NAME } from '../countries.js';
-import { ICONS } from '../icons.js';
+import { ICONS, WEATHER_ICONS } from '../icons.js';
 import { animateHeightChange } from '../animate-height.js';
-import { weatherConditionKey, isSnowingNow } from '../weather.js';
+import { weatherConditionKey, weatherIconKey, isSnowingNow } from '../weather.js';
 import { t } from '../i18n.js';
 
 const RISK_LABEL_KEY = { 1: 'risk.1', 2: 'risk.2', 3: 'risk.3', 4: 'risk.4', 5: 'risk.5' };
@@ -127,6 +127,17 @@ class WeatherHero extends HTMLElement {
     this.#snowfallTimer = setTimeout(() => snow.style.setProperty('--elapsed', '0ms'), SNOWFALL_MS);
   }
 
+  /**
+   * Icon for the reading's condition: the same lookup as the header
+   * temperature and the Resorts tab, so all three agree. Decorative: the
+   * condition label (expanded) or the toggle's aria-label (collapsed) says it.
+   */
+  #conditionIconHTML(d, compact = false) {
+    const icon = WEATHER_ICONS[weatherIconKey(d.weatherCode, d.isDay)];
+    const cls = compact ? 'hero-condition-icon hero-condition-icon--compact' : 'hero-condition-icon';
+    return `<span class="${cls}" aria-hidden="true">${icon}</span>`;
+  }
+
   #liveStatusLabel(d) {
     return d.live ? t('weather.liveLocation') : t('weather.selectedResort');
   }
@@ -193,6 +204,7 @@ class WeatherHero extends HTMLElement {
         </button>
         <button type="button" class="hero-toggle hero-toggle--collapsed" data-action="toggle" aria-expanded="false" aria-label="${t('weather.showMore')}">
           <span class="hero-compact-place">${d.resortName}</span>
+          ${this.#conditionIconHTML(d, true)}
           <span class="hero-compact-temp">${Math.round(d.temp)}°C</span>
           <span class="hero-compact-snow"><span class="hero-icon" aria-hidden="true">${ICONS.snow}</span> ${d.freshSnow} cm</span>
           ${this.#vicinityNote()}
@@ -219,6 +231,7 @@ class WeatherHero extends HTMLElement {
           ${this.#vicinityMessage(d)}
 
           <div class="hero-temp-row">
+            ${this.#conditionIconHTML(d)}
             <span class="hero-temp">${Math.round(d.temp)}°C</span>
             <div class="hero-feels">
               <strong>${t('weather.feelsLike', { temp: `${Math.round(d.feelsLike)}°C` })}</strong>

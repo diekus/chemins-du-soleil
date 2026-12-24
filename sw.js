@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v54';
+const CACHE_NAME = 'chemins-du-soleil-v55';
 
 const PRECACHE = [
   '/',

@@ -82,7 +82,7 @@ No build step. No install required for the app itself (`devDependencies` only co
 | `<route-detail>` | The Routes tab: route tabs, altitude graph (`altitude-profile.js`, inline SVG, pistes in slope colours, lifts dashed), Leaflet map, live progress, compass, share. Set `index`, then `routes` (undefined = loading, null = not found, [] = no route) |
 | `<tab-bar>` | Bottom nav (Home / Routes / Resorts / Alerts / Settings); never wider than the screen, scrolls sideways at very large text sizes |
 | `<location-gate>` | Initial resort resolution prompt (geolocate or pick manually) |
-| `<weather-hero>` | Home tab's live weather card — collapsible (single-line strip) / expandable (full detail incl. avalanche badge). Starts expanded from 900px wide and collapsed below, following the width (same query as Home's two columns in `layout.css`) until the user toggles it; that choice lasts until the next page load |
+| `<weather-hero>` | Home tab's live weather card — collapsible (single-line strip) / expandable (full detail incl. avalanche badge). Both show a decorative condition icon beside the temperature, from the same `weatherIconKey()` + `WEATHER_ICONS` lookup as the header temperature and the Resorts tab, so all three always agree. Starts expanded from 900px wide and collapsed below, following the width (same query as Home's two columns in `layout.css`) until the user toggles it; that choice lasts until the next page load |
 | `<avalanche-banner>` | Avalanche risk banner (used standalone in the Alerts tab) |
 | `<resort-conditions-list>` | Resorts tab's per-resort weather + avalanche overview |
 | `<settings-panel>` | Settings tab: language picker, theme picker, Web Install API button |

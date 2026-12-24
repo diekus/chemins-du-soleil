@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-25-3",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "The weather card on Home now shows an icon for the current weather.",
+        "fr": "La carte météo de l'accueil affiche maintenant une icône pour le temps qu'il fait.",
+        "es": "La tarjeta del tiempo de Inicio ahora muestra un icono con el tiempo actual.",
+        "it": "La scheda meteo della Home ora mostra un'icona per il tempo attuale.",
+        "nl": "De weerkaart op Home toont nu een pictogram voor het huidige weer."
+      },
+      "changes": [
+        {
+          "en": "See sun, cloud, rain, snow or fog at a glance next to the temperature, whether the card is open or folded down to one line.",
+          "fr": "Soleil, nuages, pluie, neige ou brouillard d'un coup d'œil à côté de la température, que la carte soit ouverte ou réduite à une ligne.",
+          "es": "Sol, nubes, lluvia, nieve o niebla de un vistazo junto a la temperatura, tanto con la tarjeta abierta como reducida a una línea.",
+          "it": "Sole, nuvole, pioggia, neve o nebbia a colpo d'occhio accanto alla temperatura, sia con la scheda aperta sia ridotta a una riga.",
+          "nl": "Zon, wolken, regen, sneeuw of mist in één oogopslag naast de temperatuur, of de kaart nu open is of ingeklapt tot één regel."
+        },
+        {
+          "en": "At night a clear sky shows a moon instead of a sun, and the icon matches the one in the header and on the Resorts tab.",
+          "fr": "La nuit, un ciel dégagé affiche une lune au lieu d'un soleil, et l'icône est la même que dans l'en-tête et l'onglet Stations.",
+          "es": "De noche, un cielo despejado muestra una luna en lugar de un sol, y el icono coincide con el de la cabecera y la pestaña Estaciones.",
+          "it": "Di notte un cielo sereno mostra una luna invece del sole, e l'icona è la stessa dell'intestazione e della scheda Stazioni.",
+          "nl": "'s Nachts toont een heldere hemel een maan in plaats van een zon, en het pictogram is hetzelfde als in de kop en op het tabblad Skidorpen."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-2",
       "date": "2026-12-25",
       "summary": {
