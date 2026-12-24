@@ -1,0 +1,386 @@
+{
+  "_meta": {
+    "note": "Release notes shown on the Changelog page and, for the newest release, on Home's \"What's new\" card. Newest first. Every user-visible release adds an entry here, written in all five app languages (en/fr/es/it/nl), and bumps CACHE_NAME in sw.js; without the bump installed apps never receive it. id is the release date, with -2, -3 appended for further releases on the same day. Plain text only, no HTML. src/release-notes.test.js checks every entry."
+  },
+  "releases": [
+    {
+      "id": "2026-12-24-2",
+      "date": "2026-12-24",
+      "summary": {
+        "en": "From now on, this card tells you what's new after each update, and the new Changelog lists everything that's changed.",
+        "fr": "Désormais, cette carte vous présente les nouveautés après chaque mise à jour, et le nouveau journal des modifications liste tous les changements.",
+        "es": "A partir de ahora, esta tarjeta te cuenta las novedades tras cada actualización, y el nuevo registro de cambios recoge todo lo que ha cambiado.",
+        "it": "D'ora in poi questa scheda ti mostra le novità dopo ogni aggiornamento, e il nuovo registro delle modifiche elenca tutto ciò che è cambiato.",
+        "nl": "Voortaan laat deze kaart na elke update zien wat er nieuw is, en het nieuwe wijzigingsoverzicht toont alles wat er veranderd is."
+      },
+      "changes": [
+        {
+          "en": "A \"What's new\" card on Home after each update. Close it and it stays away until the next one.",
+          "fr": "Une carte « Nouveautés » sur l'accueil après chaque mise à jour. Fermez-la et elle ne revient qu'à la suivante.",
+          "es": "Una tarjeta «Novedades» en Inicio tras cada actualización. Ciérrala y no volverá hasta la siguiente.",
+          "it": "Una scheda «Novità» nella Home dopo ogni aggiornamento. Chiudila e non tornerà fino al prossimo.",
+          "nl": "Een kaart 'Wat is er nieuw' op Home na elke update. Sluit je hem, dan blijft hij weg tot de volgende."
+        },
+        {
+          "en": "A Changelog page listing every release, also linked from Settings.",
+          "fr": "Une page « Journal des modifications » qui liste chaque version, accessible aussi depuis les Réglages.",
+          "es": "Una página de registro de cambios con cada versión, también enlazada desde Ajustes.",
+          "it": "Una pagina con il registro delle modifiche di ogni versione, raggiungibile anche dalle Impostazioni.",
+          "nl": "Een pagina met alle wijzigingen per versie, ook te openen via Instellingen."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "summary": {
+        "en": "Route to après-ski spots, avalanche risk on the live site, and a safety disclaimer.",
+        "fr": "Itinéraires vers les lieux d'après-ski, risque d'avalanche sur le site en ligne et avertissement de sécurité.",
+        "es": "Rutas a locales de après-ski, riesgo de aludes en la web publicada y un aviso de seguridad.",
+        "it": "Percorsi verso i locali dell'après-ski, rischio valanghe sul sito pubblico e un avviso di sicurezza.",
+        "nl": "Routes naar après-skiplekken, lawinegevaar op de live site en een veiligheidsdisclaimer."
+      },
+      "changes": [
+        {
+          "en": "Pick an après-ski spot as your start or destination. The route goes to the nearest lift.",
+          "fr": "Choisissez un lieu d'après-ski comme départ ou destination. L'itinéraire mène à la remontée la plus proche.",
+          "es": "Elige un local de après-ski como salida o destino. La ruta lleva al remonte más cercano.",
+          "it": "Scegli un locale dell'après-ski come partenza o destinazione. Il percorso porta all'impianto più vicino.",
+          "nl": "Kies een après-skiplek als start of bestemming. De route gaat naar de dichtstbijzijnde lift."
+        },
+        {
+          "en": "Avalanche risk now loads on the published app, not just in development.",
+          "fr": "Le risque d'avalanche s'affiche désormais dans l'application publiée, plus seulement en développement.",
+          "es": "El riesgo de aludes ya se carga en la app publicada, no solo en desarrollo.",
+          "it": "Il rischio valanghe ora si carica nell'app pubblicata, non solo in sviluppo.",
+          "nl": "Lawinegevaar laadt nu in de gepubliceerde app, niet alleen tijdens ontwikkeling."
+        },
+        {
+          "en": "A disclaimer page explains the app's limits and your responsibility on the mountain, with a short reminder under every route.",
+          "fr": "Une page d'avertissement explique les limites de l'application et votre responsabilité en montagne, avec un court rappel sous chaque itinéraire.",
+          "es": "Una página de aviso explica los límites de la app y tu responsabilidad en la montaña, con un breve recordatorio bajo cada ruta.",
+          "it": "Una pagina di avvertenze spiega i limiti dell'app e la tua responsabilità in montagna, con un breve promemoria sotto ogni percorso.",
+          "nl": "Een disclaimerpagina legt de beperkingen van de app en je eigen verantwoordelijkheid op de berg uit, met een korte herinnering onder elke route."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "summary": {
+        "en": "Your live position catches up after unlocking your phone, and it snows on the weather card.",
+        "fr": "Votre position en direct se met à jour après le déverrouillage du téléphone, et il neige sur la carte météo.",
+        "es": "Tu posición en directo se actualiza al desbloquear el móvil, y nieva en la tarjeta del tiempo.",
+        "it": "La tua posizione in tempo reale si aggiorna quando sblocchi il telefono, e nevica sulla scheda meteo.",
+        "nl": "Je live positie werkt zich bij na het ontgrendelen van je telefoon, en het sneeuwt op de weerkaart."
+      },
+      "changes": [
+        {
+          "en": "After unlocking your phone, the route map shows \"Updating position…\" until a fresh GPS fix arrives.",
+          "fr": "Après le déverrouillage du téléphone, la carte de l'itinéraire affiche « Mise à jour de la position… » jusqu'à un nouveau relevé GPS.",
+          "es": "Al desbloquear el móvil, el mapa de la ruta muestra «Actualizando posición…» hasta tener una nueva señal GPS.",
+          "it": "Dopo lo sblocco del telefono, la mappa del percorso mostra «Aggiornamento posizione…» finché non arriva un nuovo segnale GPS.",
+          "nl": "Na het ontgrendelen toont de routekaart 'Positie bijwerken…' tot er een nieuwe GPS-positie is."
+        },
+        {
+          "en": "Weather and avalanche risk refresh when you come back to the app after a while.",
+          "fr": "La météo et le risque d'avalanche se rafraîchissent quand vous revenez dans l'application après un moment.",
+          "es": "El tiempo y el riesgo de aludes se actualizan cuando vuelves a la app tras un rato.",
+          "it": "Meteo e rischio valanghe si aggiornano quando torni nell'app dopo un po'.",
+          "nl": "Weer en lawinegevaar worden ververst als je na een tijdje terugkomt in de app."
+        },
+        {
+          "en": "When it's snowing at your resort, a brief snowfall settles on the weather card.",
+          "fr": "Quand il neige sur votre station, une brève chute de neige se dépose sur la carte météo.",
+          "es": "Cuando nieva en tu estación, una breve nevada se posa en la tarjeta del tiempo.",
+          "it": "Quando nevica nella tua stazione, una breve nevicata si posa sulla scheda meteo.",
+          "nl": "Als het sneeuwt in je skigebied, valt er even sneeuw op de weerkaart."
+        }
+      ]
+    },
+    {
+      "id": "2026-11-25",
+      "date": "2026-11-25",
+      "summary": {
+        "en": "A network checked against the official piste map, and the vertical drop of every route step.",
+        "fr": "Un réseau vérifié avec le plan des pistes officiel, et le dénivelé de chaque étape d'itinéraire.",
+        "es": "Una red revisada con el plano oficial de pistas y el desnivel de cada tramo de la ruta.",
+        "it": "Una rete verificata sulla mappa ufficiale delle piste e il dislivello di ogni tappa del percorso.",
+        "nl": "Een netwerk gecontroleerd met de officiële pistekaart, en het hoogteverschil van elke routestap."
+      },
+      "changes": [
+        {
+          "en": "Lifts and slopes reconciled with the official map, and routes between resorts restored.",
+          "fr": "Remontées et pistes mises en accord avec le plan officiel, et itinéraires entre stations rétablis.",
+          "es": "Remontes y pistas cotejados con el plano oficial, y rutas entre estaciones restablecidas.",
+          "it": "Impianti e piste allineati alla mappa ufficiale, e percorsi tra stazioni ripristinati.",
+          "nl": "Liften en pistes afgestemd op de officiële kaart, en routes tussen skigebieden hersteld."
+        },
+        {
+          "en": "Each route step shows its approximate vertical drop or climb.",
+          "fr": "Chaque étape affiche son dénivelé approximatif, en descente ou en montée.",
+          "es": "Cada tramo muestra su desnivel aproximado de bajada o subida.",
+          "it": "Ogni tappa mostra il dislivello approssimativo in discesa o in salita.",
+          "nl": "Elke routestap toont het geschatte hoogteverschil omlaag of omhoog."
+        },
+        {
+          "en": "Anonymous, cookie-free counting of page views, explained in the privacy policy.",
+          "fr": "Comptage anonyme des pages vues, sans cookies, expliqué dans la politique de confidentialité.",
+          "es": "Recuento anónimo de visitas, sin cookies, explicado en la política de privacidad.",
+          "it": "Conteggio anonimo delle visite, senza cookie, spiegato nell'informativa sulla privacy.",
+          "nl": "Anoniem tellen van paginaweergaven, zonder cookies, uitgelegd in het privacybeleid."
+        },
+        {
+          "en": "An optional link in Settings to support the app.",
+          "fr": "Un lien facultatif dans les Réglages pour soutenir l'application.",
+          "es": "Un enlace opcional en Ajustes para apoyar la app.",
+          "it": "Un link facoltativo nelle Impostazioni per sostenere l'app.",
+          "nl": "Een optionele link in Instellingen om de app te steunen."
+        }
+      ]
+    },
+    {
+      "id": "2026-11-08",
+      "date": "2026-11-08",
+      "summary": {
+        "en": "A list of every lift and named slope, grouped by resort.",
+        "fr": "La liste de toutes les remontées et pistes nommées, par station.",
+        "es": "Una lista de todos los remontes y pistas con nombre, por estación.",
+        "it": "L'elenco di tutti gli impianti e delle piste con nome, per stazione.",
+        "nl": "Een lijst van alle liften en pistes met een naam, per skigebied."
+      },
+      "changes": [
+        {
+          "en": "Find any lift or slope by name, linked from Settings.",
+          "fr": "Retrouvez une remontée ou une piste par son nom, depuis les Réglages.",
+          "es": "Busca cualquier remonte o pista por su nombre, desde Ajustes.",
+          "it": "Trova qualsiasi impianto o pista per nome, dalle Impostazioni.",
+          "nl": "Zoek elke lift of piste op naam, via Instellingen."
+        }
+      ]
+    },
+    {
+      "id": "2026-10-31",
+      "date": "2026-10-31",
+      "summary": {
+        "en": "The app speaks Dutch, with an install guide and a way to send feedback.",
+        "fr": "L'application parle néerlandais, avec un guide d'installation et un moyen d'envoyer vos commentaires.",
+        "es": "La app habla neerlandés, con una guía de instalación y una forma de enviar comentarios.",
+        "it": "L'app parla olandese, con una guida all'installazione e un modo per inviare commenti.",
+        "nl": "De app spreekt Nederlands, met een installatiehandleiding en een manier om feedback te sturen."
+      },
+      "changes": [
+        {
+          "en": "Dutch joins English, French, Spanish and Italian.",
+          "fr": "Le néerlandais rejoint l'anglais, le français, l'espagnol et l'italien.",
+          "es": "El neerlandés se suma al inglés, francés, español e italiano.",
+          "it": "L'olandese si aggiunge a inglese, francese, spagnolo e italiano.",
+          "nl": "Nederlands komt bij Engels, Frans, Spaans en Italiaans."
+        },
+        {
+          "en": "A step-by-step guide to installing the app on your phone or computer.",
+          "fr": "Un guide pas à pas pour installer l'application sur votre téléphone ou votre ordinateur.",
+          "es": "Una guía paso a paso para instalar la app en tu móvil u ordenador.",
+          "it": "Una guida passo passo per installare l'app sul telefono o sul computer.",
+          "nl": "Een stapsgewijze handleiding om de app op je telefoon of computer te installeren."
+        },
+        {
+          "en": "A feedback link in Settings.",
+          "fr": "Un lien pour donner votre avis dans les Réglages.",
+          "es": "Un enlace para enviar comentarios en Ajustes.",
+          "it": "Un link per inviare commenti nelle Impostazioni.",
+          "nl": "Een feedbacklink in Instellingen."
+        }
+      ]
+    },
+    {
+      "id": "2026-10-05",
+      "date": "2026-10-05",
+      "summary": {
+        "en": "Meet up: share your location as a link, and friends get a route to you.",
+        "fr": "Rendez-vous : partagez votre position par un lien, et vos amis obtiennent un itinéraire jusqu'à vous.",
+        "es": "Quedar: comparte tu ubicación con un enlace y tus amigos tendrán una ruta hasta ti.",
+        "it": "Ritrovo: condividi la tua posizione con un link e i tuoi amici avranno un percorso fino a te.",
+        "nl": "Afspreken: deel je locatie als link, en je vrienden krijgen een route naar jou."
+      },
+      "changes": [
+        {
+          "en": "No account needed. Your position is only in the link you send.",
+          "fr": "Aucun compte nécessaire. Votre position n'existe que dans le lien que vous envoyez.",
+          "es": "Sin cuenta. Tu posición solo está en el enlace que envías.",
+          "it": "Nessun account. La tua posizione è solo nel link che invii.",
+          "nl": "Geen account nodig. Je positie staat alleen in de link die je verstuurt."
+        }
+      ]
+    },
+    {
+      "id": "2026-10-03",
+      "date": "2026-10-03",
+      "summary": {
+        "en": "Choose light or dark, install from Settings, and use the route map on foldable phones.",
+        "fr": "Choisissez le thème clair ou sombre, installez depuis les Réglages et utilisez la carte sur les téléphones pliables.",
+        "es": "Elige tema claro u oscuro, instala desde Ajustes y usa el mapa de ruta en móviles plegables.",
+        "it": "Scegli il tema chiaro o scuro, installa dalle Impostazioni e usa la mappa sui telefoni pieghevoli.",
+        "nl": "Kies licht of donker, installeer via Instellingen en gebruik de routekaart op vouwbare telefoons."
+      },
+      "changes": [
+        {
+          "en": "A theme picker (system, light or dark) and an install button in Settings.",
+          "fr": "Un choix de thème (système, clair ou sombre) et un bouton d'installation dans les Réglages.",
+          "es": "Un selector de tema (sistema, claro u oscuro) y un botón de instalación en Ajustes.",
+          "it": "Una scelta del tema (sistema, chiaro o scuro) e un pulsante di installazione nelle Impostazioni.",
+          "nl": "Een themakeuze (systeem, licht of donker) en een installatieknop in Instellingen."
+        },
+        {
+          "en": "On a half-open foldable, the map and the route steps each get their own half of the screen.",
+          "fr": "Sur un pliable à moitié ouvert, la carte et les étapes de l'itinéraire ont chacune leur moitié d'écran.",
+          "es": "En un plegable medio abierto, el mapa y los tramos de la ruta ocupan cada uno su mitad de pantalla.",
+          "it": "Su un pieghevole semiaperto, la mappa e le tappe del percorso occupano ciascuna metà dello schermo.",
+          "nl": "Op een half opengevouwen telefoon krijgen de kaart en de routestappen elk een eigen schermhelft."
+        }
+      ]
+    },
+    {
+      "id": "2026-09-21",
+      "date": "2026-09-21",
+      "summary": {
+        "en": "Follow a route on the map with your live position, in French, Spanish or Italian too.",
+        "fr": "Suivez un itinéraire sur la carte avec votre position en direct, désormais aussi en français, espagnol ou italien.",
+        "es": "Sigue una ruta en el mapa con tu posición en directo, ahora también en francés, español o italiano.",
+        "it": "Segui un percorso sulla mappa con la tua posizione in tempo reale, ora anche in francese, spagnolo o italiano.",
+        "nl": "Volg een route op de kaart met je live positie, nu ook in het Frans, Spaans of Italiaans."
+      },
+      "changes": [
+        {
+          "en": "A route detail page with a map, every step, and your live GPS position along the way.",
+          "fr": "Une page de détail avec la carte, chaque étape et votre position GPS en direct le long du trajet.",
+          "es": "Una página de detalle con el mapa, cada tramo y tu posición GPS en directo durante el trayecto.",
+          "it": "Una pagina di dettaglio con la mappa, ogni tappa e la tua posizione GPS in tempo reale lungo il tragitto.",
+          "nl": "Een routepagina met de kaart, elke stap en je live GPS-positie onderweg."
+        },
+        {
+          "en": "An Alerts tab with avalanche and weather warnings across all resorts.",
+          "fr": "Un onglet Alertes avec les risques d'avalanche et alertes météo de toutes les stations.",
+          "es": "Una pestaña de Alertas con avisos de aludes y del tiempo de todas las estaciones.",
+          "it": "Una scheda Avvisi con allerte valanghe e meteo di tutte le stazioni.",
+          "nl": "Een tabblad Waarschuwingen met lawine- en weerswaarschuwingen voor alle skigebieden."
+        },
+        {
+          "en": "French, Spanish and Italian translations.",
+          "fr": "Traductions en français, espagnol et italien.",
+          "es": "Traducciones al francés, español e italiano.",
+          "it": "Traduzioni in francese, spagnolo e italiano.",
+          "nl": "Vertalingen in het Frans, Spaans en Italiaans."
+        }
+      ]
+    },
+    {
+      "id": "2026-08-26",
+      "date": "2026-08-26",
+      "summary": {
+        "en": "A privacy policy explaining what the app does with your data.",
+        "fr": "Une politique de confidentialité qui explique ce que l'application fait de vos données.",
+        "es": "Una política de privacidad que explica qué hace la app con tus datos.",
+        "it": "Un'informativa sulla privacy che spiega cosa fa l'app con i tuoi dati.",
+        "nl": "Een privacybeleid dat uitlegt wat de app met je gegevens doet."
+      },
+      "changes": [
+        {
+          "en": "Linked from the footer of every page.",
+          "fr": "Accessible depuis le pied de chaque page.",
+          "es": "Enlazada desde el pie de cada página.",
+          "it": "Raggiungibile dal piè di pagina di ogni pagina.",
+          "nl": "Te vinden onderaan elke pagina."
+        }
+      ]
+    },
+    {
+      "id": "2026-08-21",
+      "date": "2026-08-21",
+      "summary": {
+        "en": "A new look, and a layout made for bigger screens.",
+        "fr": "Un nouveau look, et une mise en page pensée pour les grands écrans.",
+        "es": "Un nuevo aspecto y un diseño pensado para pantallas grandes.",
+        "it": "Un nuovo aspetto e un layout pensato per gli schermi grandi.",
+        "nl": "Een nieuwe look, en een indeling voor grotere schermen."
+      },
+      "changes": [
+        {
+          "en": "New branding and app icon.",
+          "fr": "Nouvelle identité visuelle et nouvelle icône.",
+          "es": "Nueva imagen y nuevo icono de la app.",
+          "it": "Nuova grafica e nuova icona dell'app.",
+          "nl": "Nieuwe huisstijl en app-icoon."
+        },
+        {
+          "en": "On a computer, resorts show as a grid and route alternatives side by side.",
+          "fr": "Sur ordinateur, les stations s'affichent en grille et les itinéraires alternatifs côte à côte.",
+          "es": "En ordenador, las estaciones se ven en cuadrícula y las rutas alternativas una al lado de otra.",
+          "it": "Sul computer, le stazioni appaiono in griglia e i percorsi alternativi affiancati.",
+          "nl": "Op een computer staan skigebieden in een raster en alternatieve routes naast elkaar."
+        }
+      ]
+    },
+    {
+      "id": "2026-08-10",
+      "date": "2026-08-10",
+      "summary": {
+        "en": "Live weather for every resort, with avalanche risk where it's published.",
+        "fr": "La météo en direct de chaque station, avec le risque d'avalanche lorsqu'il est publié.",
+        "es": "El tiempo en directo de cada estación, con el riesgo de aludes cuando se publica.",
+        "it": "Il meteo in tempo reale di ogni stazione, con il rischio valanghe quando è pubblicato.",
+        "nl": "Live weer voor elk skigebied, met lawinegevaar waar dat gepubliceerd wordt."
+      },
+      "changes": [
+        {
+          "en": "A weather card on Home that expands for full details.",
+          "fr": "Une carte météo sur l'accueil qui se déplie pour tous les détails.",
+          "es": "Una tarjeta del tiempo en Inicio que se despliega con todos los detalles.",
+          "it": "Una scheda meteo nella Home che si espande con tutti i dettagli.",
+          "nl": "Een weerkaart op Home die uitklapt voor alle details."
+        },
+        {
+          "en": "A Resorts tab with conditions for all 13 resorts. Missing readings say \"unavailable\", never a guess.",
+          "fr": "Un onglet Stations avec les conditions des 13 stations. Une donnée manquante est indiquée « indisponible », jamais devinée.",
+          "es": "Una pestaña de Estaciones con las condiciones de las 13 estaciones. Si falta un dato, se indica «no disponible», nunca se inventa.",
+          "it": "Una scheda Stazioni con le condizioni di tutte le 13 stazioni. Un dato mancante è indicato come «non disponibile», mai inventato.",
+          "nl": "Een tabblad Skigebieden met de omstandigheden van alle 13 gebieden. Ontbrekende gegevens heten 'niet beschikbaar', nooit een gok."
+        }
+      ]
+    },
+    {
+      "id": "2026-07-01",
+      "date": "2026-07-01",
+      "summary": {
+        "en": "First release: find your way between any two lifts across the Portes du Soleil.",
+        "fr": "Première version : trouvez votre chemin entre deux remontées des Portes du Soleil.",
+        "es": "Primera versión: encuentra tu camino entre dos remontes cualesquiera de Portes du Soleil.",
+        "it": "Prima versione: trova la strada tra due impianti qualsiasi delle Portes du Soleil.",
+        "nl": "Eerste versie: vind je weg tussen twee liften in de Portes du Soleil."
+      },
+      "changes": [
+        {
+          "en": "Routes over lifts and slopes, with a maximum difficulty so you never end up on a run you don't want.",
+          "fr": "Des itinéraires par remontées et pistes, avec une difficulté maximale pour ne jamais vous retrouver sur une piste non désirée.",
+          "es": "Rutas por remontes y pistas, con una dificultad máxima para no acabar nunca en una pista que no quieres.",
+          "it": "Percorsi su impianti e piste, con una difficoltà massima per non finire mai su una pista che non vuoi.",
+          "nl": "Routes over liften en pistes, met een maximale moeilijkheid zodat je nooit op een piste belandt die je niet wilt."
+        },
+        {
+          "en": "A preferred difficulty to favour the kind of slopes you enjoy.",
+          "fr": "Une difficulté préférée pour privilégier le type de pistes que vous aimez.",
+          "es": "Una dificultad preferida para priorizar el tipo de pistas que te gusta.",
+          "it": "Una difficoltà preferita per favorire il tipo di piste che ami.",
+          "nl": "Een voorkeursmoeilijkheid voor het soort pistes waar je van houdt."
+        },
+        {
+          "en": "Install it on your phone, and it works offline on the mountain.",
+          "fr": "Installez-la sur votre téléphone : elle fonctionne hors ligne en montagne.",
+          "es": "Instálala en tu móvil y funciona sin conexión en la montaña.",
+          "it": "Installala sul telefono e funziona offline in montagna.",
+          "nl": "Installeer de app op je telefoon, en hij werkt offline op de berg."
+        }
+      ]
+    }
+  ]
+}

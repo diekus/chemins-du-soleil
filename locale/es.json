@@ -219,6 +219,7 @@
   "settings.feedbackLink": "Enviar comentarios",
   "settings.referenceLink": "Todos los remontes y pistas por estación",
   "settings.disclaimerLink": "Aviso legal y seguridad",
+  "settings.changelogLink": "Registro de cambios",
   "settings.supportLabel": "Apoya la app",
   "settings.supportBlurb": "Intento que todas mis apps sean gratuitas, sin anuncios ni rastreo, solo una pequeña ayuda alegre para tus días de esquí. Si te gusta Chemins du Soleil y quieres echar una mano con los costes de mantenerla, puedes invitarme a un café. Es totalmente opcional y, en cualquier caso, ¡muchísimas gracias por estar aquí!",
   "settings.supportLink": "Invítame a un café",
@@ -305,5 +306,15 @@
   "disclaimer.liability.heading": "Limitación de responsabilidad",
   "disclaimer.liability.body": "En la medida en que lo permita la ley, el desarrollador de Chemins du Soleil no puede garantizar la exactitud de la aplicación y no acepta ninguna responsabilidad por pérdidas, lesiones o daños derivados de su uso, ni de las decisiones y acciones que los usuarios tomen basándose en ella. Usas la aplicación bajo tu propia responsabilidad.",
   "disclaimer.emergency.heading": "En caso de emergencia",
-  "disclaimer.emergency.body": "Llama al 112, el número de emergencias europeo, que funciona en Francia y Suiza desde cualquier teléfono. Indica al operador en qué estación y pista estás, o avisa a los pisteros o al personal de remontes más cercano."
+  "disclaimer.emergency.body": "Llama al 112, el número de emergencias europeo, que funciona en Francia y Suiza desde cualquier teléfono. Indica al operador en qué estación y pista estás, o avisa a los pisteros o al personal de remontes más cercano.",
+
+  "whatsNew.heading": "Novedades",
+  "whatsNew.updated": "Chemins du Soleil se ha actualizado · {date}",
+  "whatsNew.link": "Ver todos los cambios",
+  "whatsNew.close": "Cerrar novedades",
+
+  "changelog.title": "Registro de cambios",
+  "changelog.back": "Volver a la app",
+  "changelog.intro": "Todo lo que ha cambiado en Chemins du Soleil, de lo más reciente a lo más antiguo.",
+  "changelog.loadError": "No se ha podido cargar el registro de cambios. Inténtalo de nuevo más tarde."
 }

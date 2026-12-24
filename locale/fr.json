@@ -219,6 +219,7 @@
   "settings.feedbackLink": "Envoyer un commentaire",
   "settings.referenceLink": "Toutes les remontées et pistes par station",
   "settings.disclaimerLink": "Avertissement et sécurité",
+  "settings.changelogLink": "Journal des modifications",
   "settings.supportLabel": "Soutenir l'application",
   "settings.supportBlurb": "J'essaie de garder toutes mes applis gratuites, sans publicité ni pistage, juste un petit compagnon joyeux pour vos journées de ski. Si Chemins du Soleil vous plaît et que vous souhaitez participer aux frais de fonctionnement, vous pouvez m'offrir un café. C'est entièrement facultatif, et dans tous les cas, merci mille fois d'être là !",
   "settings.supportLink": "M'offrir un café",
@@ -305,5 +306,15 @@
   "disclaimer.liability.heading": "Limitation de responsabilité",
   "disclaimer.liability.body": "Dans la mesure permise par la loi, le développeur de Chemins du Soleil ne peut garantir l'exactitude de l'application et décline toute responsabilité pour toute perte, blessure ou tout dommage résultant de son utilisation, ou des décisions et actions prises par les utilisateurs sur cette base. Vous utilisez l'application à vos propres risques.",
   "disclaimer.emergency.heading": "En cas d'urgence",
-  "disclaimer.emergency.body": "Appelez le 112, le numéro d'urgence européen, joignable en France et en Suisse depuis n'importe quel téléphone. Indiquez à l'opérateur la station et la piste où vous vous trouvez, ou alertez les pisteurs ou le personnel des remontées le plus proche."
+  "disclaimer.emergency.body": "Appelez le 112, le numéro d'urgence européen, joignable en France et en Suisse depuis n'importe quel téléphone. Indiquez à l'opérateur la station et la piste où vous vous trouvez, ou alertez les pisteurs ou le personnel des remontées le plus proche.",
+
+  "whatsNew.heading": "Nouveautés",
+  "whatsNew.updated": "Chemins du Soleil a été mis à jour · {date}",
+  "whatsNew.link": "Voir toutes les modifications",
+  "whatsNew.close": "Fermer les nouveautés",
+
+  "changelog.title": "Journal des modifications",
+  "changelog.back": "Retour à l'application",
+  "changelog.intro": "Tout ce qui a changé dans Chemins du Soleil, du plus récent au plus ancien.",
+  "changelog.loadError": "Impossible de charger le journal des modifications. Veuillez réessayer plus tard."
 }

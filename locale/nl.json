@@ -219,6 +219,7 @@
   "settings.feedbackLink": "Feedback sturen",
   "settings.referenceLink": "Alle liften en pistes per skigebied",
   "settings.disclaimerLink": "Disclaimer en veiligheid",
+  "settings.changelogLink": "Wijzigingsoverzicht",
   "settings.supportLabel": "Steun de app",
   "settings.supportBlurb": "Ik probeer al mijn apps gratis te houden, zonder advertenties en zonder tracking, gewoon een vrolijk hulpje voor je skidagen. Vind je Chemins du Soleil fijn en wil je een steentje bijdragen aan de kosten om hem draaiende te houden, dan mag je me graag op een koffie trakteren. Het is helemaal vrijblijvend, en hoe dan ook: heel erg bedankt dat je er bent!",
   "settings.supportLink": "Trakteer me op een koffie",
@@ -305,5 +306,15 @@
   "disclaimer.liability.heading": "Beperking van aansprakelijkheid",
   "disclaimer.liability.body": "Voor zover de wet dat toestaat, kan de juistheid van de app niet worden gegarandeerd en aanvaardt de ontwikkelaar van Chemins du Soleil geen enkele aansprakelijkheid voor verlies, letsel of schade als gevolg van het gebruik ervan, of van beslissingen en handelingen van gebruikers op basis ervan. Je gebruikt de app op eigen risico.",
   "disclaimer.emergency.heading": "In noodgevallen",
-  "disclaimer.emergency.body": "Bel 112, het Europese alarmnummer, dat in Frankrijk en Zwitserland vanaf elke telefoon werkt. Vertel de centralist in welk skigebied en op welke piste je bent, of waarschuw de dichtstbijzijnde pistepatrouille of het liftpersoneel."
+  "disclaimer.emergency.body": "Bel 112, het Europese alarmnummer, dat in Frankrijk en Zwitserland vanaf elke telefoon werkt. Vertel de centralist in welk skigebied en op welke piste je bent, of waarschuw de dichtstbijzijnde pistepatrouille of het liftpersoneel.",
+
+  "whatsNew.heading": "Wat is er nieuw",
+  "whatsNew.updated": "Chemins du Soleil is bijgewerkt · {date}",
+  "whatsNew.link": "Alle wijzigingen bekijken",
+  "whatsNew.close": "Wat is er nieuw sluiten",
+
+  "changelog.title": "Wijzigingsoverzicht",
+  "changelog.back": "Terug naar de app",
+  "changelog.intro": "Alles wat er in Chemins du Soleil is veranderd, nieuwste eerst.",
+  "changelog.loadError": "Het wijzigingsoverzicht kon niet worden geladen. Probeer het later opnieuw."
 }

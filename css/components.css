@@ -1086,6 +1086,62 @@ swipe-panel {
 }
 .meet-dismiss:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
+/* ── whats-new-card (Home, after an update) ──────────────────────────────────── */
+/* A quiet surface card, not an alert: no accent colour, no animation. Text
+   uses --color-text/--color-text-secondary, which meet AA on --color-surface
+   in both themes (--color-primary on it doesn't, in light mode). */
+whats-new-card { display: block; }
+whats-new-card[hidden] { display: none; }
+.whats-new {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+}
+.whats-new-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-top: var(--sp-1);
+}
+.whats-new-heading { font-size: 1rem; font-weight: var(--fw-bold); }
+.whats-new-updated { font-size: 0.8125rem; color: var(--color-text-secondary); }
+.whats-new-summary { font-size: 0.9375rem; line-height: 1.5; color: var(--color-text); }
+.whats-new-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin-bottom: calc(-1 * var(--sp-2));
+}
+.whats-new-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: calc(-1 * var(--sp-1));
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--r-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.whats-new-close svg { width: 20px; height: 20px; }
+.whats-new-link:focus-visible,
+.whats-new-close:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
 /* ── search-summary (collapsed find-route bar) ───────────────────────────────── */
 .search-summary {
   display: flex;

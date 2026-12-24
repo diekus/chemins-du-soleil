@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v49';
+const CACHE_NAME = 'chemins-du-soleil-v50';
 
 const PRECACHE = [
   '/',
@@ -8,6 +8,7 @@ const PRECACHE = [
   '/setup.html',
   '/reference.html',
   '/disclaimer.html',
+  '/changelog.html',
   '/manifest.json',
   '/css/base.css',
   '/css/layout.css',
@@ -46,6 +47,8 @@ const PRECACHE = [
   '/src/analytics.js',
   '/src/setup.js',
   '/src/disclaimer.js',
+  '/src/changelog-page.js',
+  '/src/release-notes.js',
   '/src/reference.js',
   '/src/reference-page.js',
   '/src/components/difficulty-selector.js',
@@ -61,9 +64,11 @@ const PRECACHE = [
   '/src/components/resort-conditions-list.js',
   '/src/components/settings-panel.js',
   '/src/components/swipe-panel.js',
+  '/src/components/whats-new-card.js',
   '/data/network.json',
   '/data/resorts.json',
   '/data/places.json',
+  '/data/changelog.json',
   '/locale/en.json',
   '/locale/fr.json',
   '/locale/es.json',

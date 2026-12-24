@@ -219,6 +219,7 @@
   "settings.feedbackLink": "Send feedback",
   "settings.referenceLink": "All lifts & slopes by resort",
   "settings.disclaimerLink": "Disclaimer & safety",
+  "settings.changelogLink": "Changelog",
   "settings.supportLabel": "Support the app",
   "settings.supportBlurb": "I try to keep all my apps free, with no ads and no tracking, just a happy little helper for your ski days. If you're enjoying Chemins du Soleil and would like to chip in towards the costs of running it, you're very welcome to buy me a coffee. It's completely optional, and either way, thank you so much for being here!",
   "settings.supportLink": "Buy me a coffee",
@@ -305,5 +306,15 @@
   "disclaimer.liability.heading": "Limitation of liability",
   "disclaimer.liability.body": "To the extent permitted by law, the developer of Chemins du Soleil cannot guarantee the accuracy of the app and accepts no responsibility or liability for any loss, injury or damage arising from its use, or from decisions and actions users take based on it. You use the app at your own risk.",
   "disclaimer.emergency.heading": "In an emergency",
-  "disclaimer.emergency.body": "Call 112, the European emergency number, which works in France and Switzerland from any phone. Tell the operator which resort and piste you are on, or alert the nearest ski patrol or lift staff."
+  "disclaimer.emergency.body": "Call 112, the European emergency number, which works in France and Switzerland from any phone. Tell the operator which resort and piste you are on, or alert the nearest ski patrol or lift staff.",
+
+  "whatsNew.heading": "What's new",
+  "whatsNew.updated": "Chemins du Soleil has been updated · {date}",
+  "whatsNew.link": "See all changes",
+  "whatsNew.close": "Close What's new",
+
+  "changelog.title": "Changelog",
+  "changelog.back": "Back to the app",
+  "changelog.intro": "Everything that's changed in Chemins du Soleil, newest first.",
+  "changelog.loadError": "The changelog couldn't be loaded. Please try again later."
 }

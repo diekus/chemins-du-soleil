@@ -105,6 +105,11 @@ export const ICONS = {
     <path d="M15 4.8 L7.4 12 L15 19.2"/>
   </svg>`,
 
+  /** Diagonal cross — close/dismiss. Same arm length as `back`'s chevron. */
+  close: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <path d="M6.6 6.6 L17.4 17.4 M17.4 6.6 L6.6 17.4"/>
+  </svg>`,
+
   /** Three linked nodes — share action. */
   share: `<svg viewBox="0 0 24 24" ${STROKE}>
     <circle cx="18.2" cy="5.6" r="2.2"/>

@@ -14,6 +14,7 @@ import { initLocale, t, getLocale } from './i18n.js';
 import { DIFFICULTY_NAME_KEY } from './route-view.js';
 import { trackView, trackEvent } from './analytics.js';
 import { placeSearchItems } from './places.js';
+import { loadReleaseNotes, whatsNewState, getSeenId, markSeen, hasPriorUse } from './release-notes.js';
 import './components/station-input.js';
 import './components/difficulty-selector.js';
 import './components/preference-selector.js';
@@ -27,8 +28,15 @@ import './components/weather-caution-list.js';
 import './components/resort-conditions-list.js';
 import './components/settings-panel.js';
 import './components/swipe-panel.js';
+import './components/whats-new-card.js';
 
 await initLocale();
+
+// Whether this device used the app before this load. Taken synchronously,
+// before any fetch below can write this visit's own cds: caches (weather,
+// conditions), so a brand-new user is never mistaken for a returning one.
+// See "What's new" further down.
+const PRIOR_USE = hasPriorUse();
 
 // Sharing your own location is Web Share API only (no clipboard fallback).
 // Receiving a shared link doesn't need it, so that works everywhere.
@@ -832,6 +840,42 @@ meetShareBtn.addEventListener('click', async () => {
     meetShareBtn.disabled = false;
   }
 });
+
+// ── What's new (release notes card) ──────────────────────────────────────────
+// Shows the latest release from data/changelog.json to returning users until
+// they close it (or follow its Changelog link); first-time users are marked
+// as having seen it. See src/release-notes.js. Never blocks route finding.
+
+const whatsNewEl = document.querySelector('whats-new-card');
+
+loadReleaseNotes()
+  .then(releases => {
+    const state = whatsNewState({ releases, seenId: getSeenId(), hasPriorUse: PRIOR_USE });
+    if (state.markSeen) markSeen(state.markSeen);
+    if (state.show) whatsNewEl.release = state.release;
+  })
+  .catch(err => console.warn('Release notes unavailable:', err));
+
+whatsNewEl.addEventListener('dismiss', e => {
+  markSeen(e.detail.id);
+  // Focus is on the close button, which is about to disappear: move it to
+  // the next thing on Home rather than letting it fall back to <body>.
+  const next = nextFocusableAfter(whatsNewEl);
+  whatsNewEl.release = null;
+  next?.focus();
+});
+
+/** The first visible, focusable element after `el` in the Home tab. */
+function nextFocusableAfter(el) {
+  const candidates = el.closest('main').querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  );
+  return [...candidates].find(c =>
+    !el.contains(c)
+    && (el.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING)
+    && c.getClientRects().length > 0,
+  );
+}
 
 // ── Locale ───────────────────────────────────────────────────────────────────
 

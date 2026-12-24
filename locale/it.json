@@ -219,6 +219,7 @@
   "settings.feedbackLink": "Invia un feedback",
   "settings.referenceLink": "Tutti gli impianti e le piste per stazione",
   "settings.disclaimerLink": "Avvertenze e sicurezza",
+  "settings.changelogLink": "Registro delle modifiche",
   "settings.supportLabel": "Sostieni l'app",
   "settings.supportBlurb": "Cerco di mantenere tutte le mie app gratuite, senza pubblicità né tracciamento, solo un piccolo aiutante allegro per le tue giornate sugli sci. Se Chemins du Soleil ti piace e vuoi contribuire alle spese per mantenerla, puoi offrirmi un caffè. È del tutto facoltativo e, in ogni caso, grazie di cuore per essere qui!",
   "settings.supportLink": "Offrimi un caffè",
@@ -305,5 +306,15 @@
   "disclaimer.liability.heading": "Limitazione di responsabilità",
   "disclaimer.liability.body": "Nei limiti consentiti dalla legge, lo sviluppatore di Chemins du Soleil non può garantire la precisione dell'app e non si assume alcuna responsabilità per perdite, lesioni o danni derivanti dal suo utilizzo, né per le decisioni e le azioni intraprese dagli utenti sulla sua base. Usi l'app a tuo rischio.",
   "disclaimer.emergency.heading": "In caso di emergenza",
-  "disclaimer.emergency.body": "Chiama il 112, il numero di emergenza europeo, attivo in Francia e in Svizzera da qualsiasi telefono. Indica all'operatore la stazione e la pista in cui ti trovi, oppure avvisa il soccorso piste o il personale degli impianti più vicino."
+  "disclaimer.emergency.body": "Chiama il 112, il numero di emergenza europeo, attivo in Francia e in Svizzera da qualsiasi telefono. Indica all'operatore la stazione e la pista in cui ti trovi, oppure avvisa il soccorso piste o il personale degli impianti più vicino.",
+
+  "whatsNew.heading": "Novità",
+  "whatsNew.updated": "Chemins du Soleil è stato aggiornato · {date}",
+  "whatsNew.link": "Vedi tutte le modifiche",
+  "whatsNew.close": "Chiudi le novità",
+
+  "changelog.title": "Registro delle modifiche",
+  "changelog.back": "Torna all'app",
+  "changelog.intro": "Tutto ciò che è cambiato in Chemins du Soleil, dal più recente al meno recente.",
+  "changelog.loadError": "Impossibile caricare il registro delle modifiche. Riprova più tardi."
 }
