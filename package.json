@@ -4,7 +4,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test src/*.test.js",
+    "test": "node --test src/*.test.js workers/*/*.test.js",
     "validate": "node scripts/validate-network.js && node scripts/validate-locales.js",
     "validate-locales": "node scripts/validate-locales.js",
     "smoke": "node scripts/smoke-test.js"

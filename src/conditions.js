@@ -1,4 +1,6 @@
-const OPEN_PISTE_BASE = 'https://open-piste.raed.workers.dev';
+// Our own proxy for open-piste (workers/open-piste-proxy/): open-piste only
+// sends CORS headers to localhost pages, so the deployed app can't call it directly.
+const OPEN_PISTE_BASE = 'https://open-piste-proxy.open-piste-proxy.workers.dev';
 
 /** Fetch a resort's open-piste record. Throws on a network or non-OK response. */
 export async function fetchOpenPiste(slug) {

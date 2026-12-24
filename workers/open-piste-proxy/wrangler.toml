@@ -1,0 +1,6 @@
+name = "open-piste-proxy"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Deployed to <name>.<your-account>.workers.dev. To serve it from your own
+# domain instead, add a [[routes]] entry (the domain must be on Cloudflare).
