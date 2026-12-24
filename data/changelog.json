@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-25-4",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "On wide screens, the map and route no longer stay visible on other tabs.",
+        "fr": "Sur grand écran, la carte et l'itinéraire ne restent plus affichés dans les autres onglets.",
+        "es": "En pantallas anchas, el mapa y la ruta ya no se quedan visibles en las demás pestañas.",
+        "it": "Sugli schermi larghi, la mappa e il percorso non restano più visibili nelle altre schede.",
+        "nl": "Op brede schermen blijven de kaart en de route niet meer zichtbaar op andere tabbladen."
+      },
+      "changes": [
+        {
+          "en": "Home, Resorts, Alerts and Settings show only their own content again after you view a route.",
+          "fr": "Accueil, Stations, Alertes et Réglages n'affichent de nouveau que leur propre contenu après la consultation d'un itinéraire.",
+          "es": "Inicio, Estaciones, Alertas y Ajustes vuelven a mostrar solo su propio contenido después de ver una ruta.",
+          "it": "Home, Stazioni, Avvisi e Impostazioni mostrano di nuovo solo il proprio contenuto dopo aver visto un percorso.",
+          "nl": "Home, Skidorpen, Meldingen en Instellingen tonen weer alleen hun eigen inhoud nadat je een route hebt bekeken."
+        },
+        {
+          "en": "After opening a broken route link, the Routes tab no longer shows two messages at once.",
+          "fr": "Après l'ouverture d'un lien d'itinéraire non valide, l'onglet Itinéraires n'affiche plus deux messages à la fois.",
+          "es": "Después de abrir un enlace de ruta roto, la pestaña Rutas ya no muestra dos mensajes a la vez.",
+          "it": "Dopo aver aperto un link a un percorso non valido, la scheda Percorsi non mostra più due messaggi insieme.",
+          "nl": "Na het openen van een ongeldige routelink toont het tabblad Routes niet meer twee meldingen tegelijk."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-3",
       "date": "2026-12-25",
       "summary": {
