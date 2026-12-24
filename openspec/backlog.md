@@ -18,18 +18,6 @@ To work out first:
 - Whether time can be estimated honestly. The network has no lift durations or real piste lengths.
 - Elevations are approximate (about ±10 m) and exist only for lift stations, not junctions or villages.
 
-## Bug: Alerts tab loses real warnings when requests fail
-
-Added 2026-12-23.
-
-`loadResortAlertData()` in `src/app.js` turns each failed request into "no data", so the cached fallback in `loadAlertsOverview()` is never reached. Opening the app with no signal therefore hides the Alerts tab and overwrites the cached warnings with an empty list.
-
-To work out first:
-
-- Telling "request failed" apart from "no avalanche record for this resort", per resort.
-- Showing cached warnings with their original time when a refresh fails.
-- Once fixed, refreshing the Alerts overview on wake, which `resume-live-position-on-wake` leaves out for this reason.
-
 ## "Centre on me" button on the route map
 
 Added 2026-12-23.
