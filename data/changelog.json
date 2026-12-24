@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-24-4",
+      "date": "2026-12-24",
+      "summary": {
+        "en": "On tablets and computers, Home now shows the route search and the weather side by side.",
+        "fr": "Sur tablette et ordinateur, l'accueil affiche désormais la recherche d'itinéraire et la météo côte à côte.",
+        "es": "En tabletas y ordenadores, Inicio muestra ahora la búsqueda de rutas y el tiempo uno al lado del otro.",
+        "it": "Su tablet e computer, la Home ora mostra la ricerca del percorso e il meteo uno accanto all'altro.",
+        "nl": "Op tablets en computers toont Home nu het zoeken naar een route en het weer naast elkaar."
+      },
+      "changes": [
+        {
+          "en": "On wide screens, the route search is on the left and the weather and \"What's new\" cards are on the right.",
+          "fr": "Sur les grands écrans, la recherche d'itinéraire est à gauche et les cartes météo et « Nouveautés » à droite.",
+          "es": "En pantallas anchas, la búsqueda de rutas está a la izquierda y las tarjetas del tiempo y de «Novedades» a la derecha.",
+          "it": "Sugli schermi larghi, la ricerca del percorso è a sinistra e le schede meteo e «Novità» a destra.",
+          "nl": "Op brede schermen staat het zoeken naar een route links en staan de weerkaart en de kaart 'Wat is er nieuw' rechts."
+        },
+        {
+          "en": "On wide screens the weather card opens with all its details. You can still fold it away.",
+          "fr": "Sur les grands écrans, la carte météo s'ouvre avec tous ses détails. Vous pouvez toujours la replier.",
+          "es": "En pantallas anchas, la tarjeta del tiempo se abre con todos sus detalles. Puedes seguir plegándola.",
+          "it": "Sugli schermi larghi la scheda meteo si apre con tutti i dettagli. Puoi comunque richiuderla.",
+          "nl": "Op brede schermen opent de weerkaart met alle details. Je kunt hem nog steeds inklappen."
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-3",
       "date": "2026-12-24",
       "summary": {

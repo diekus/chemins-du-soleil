@@ -51,11 +51,17 @@
   <section id="view-home" role="tabpanel" aria-labelledby="tab-home">
     <main class="app-main">
 
-      <whats-new-card hidden></whats-new-card>
+      <!-- The right-hand column from 900px up (see #view-home in layout.css);
+           display: contents below that, so the single column is unchanged. -->
+      <div class="home-aside">
 
-      <location-gate hidden></location-gate>
+        <whats-new-card hidden></whats-new-card>
 
-      <weather-hero></weather-hero>
+        <location-gate hidden></location-gate>
+
+        <weather-hero></weather-hero>
+
+      </div>
 
       <div class="search-panel">
 
