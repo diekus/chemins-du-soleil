@@ -219,6 +219,10 @@
   padding: 0;
 }
 
+/* The browser's own [hidden] rule loses to any rule here that sets `display`,
+   whatever its specificity, which would leave a hidden tab on screen. */
+[hidden] { display: none !important; }
+
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 html {
   font-family: var(--font);
