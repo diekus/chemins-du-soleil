@@ -98,6 +98,9 @@
   gap: var(--sp-6);
 }
 
+/* Home's right-hand column wrapper: only a box from 900px up (see below). */
+.home-aside { display: contents; }
+
 /* ── Tabbed views ──────────────────────────────────────────────────────────── */
 /* Room for the floating tab-bar pill so content/footer is never hidden behind it. */
 body { padding-bottom: 112px; }
@@ -265,6 +268,26 @@ body { padding-bottom: 112px; }
   }
 
   #view-resorts .app-main { max-width: 1080px; }
+
+  /* Home: search form on the left, "What's new" + weather card on the right.
+     The DOM order (cards first) is kept, so focus and reading order match
+     the phone layout. weather-hero.js starts the card expanded from this
+     same 900px query; keep the two in step. */
+  #view-home .app-main {
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sp-8);
+    align-items: start;
+  }
+  #view-home .search-panel { grid-column: 1; grid-row: 1; }
+  #view-home .home-aside {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
 
 
   /* .app-main itself is capped at 480px by default (see the base rule

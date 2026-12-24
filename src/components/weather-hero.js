@@ -12,6 +12,10 @@ const WARNING_LEVEL = 2; // avalanche risk at or above this level surfaces in th
 // anything that moves on its own for longer.
 const SNOWFALL_MS = 5000;
 
+// Wide screens start the card expanded, matching the two-column Home in
+// layout.css (#view-home at min-width: 900px); keep the two in step.
+const WIDE = matchMedia('(min-width: 900px)');
+
 const between = (min, max) => min + Math.random() * (max - min);
 
 // Built once so that every re-render draws the same snow.
@@ -28,10 +32,19 @@ class WeatherHero extends HTMLElement {
   #data       = undefined; // undefined=loading, null=unavailable, object=rendered
   #avalanche  = undefined; // undefined=unknown yet, null=no data, object={level,...}
   #inVicinity = undefined; // undefined=unknown yet, true=near the resort, false=not
-  #expanded   = false;
+  #expanded   = WIDE.matches;
+  #userToggled = false; // once the user toggles, the width no longer decides
   #snowfallStart = 0; // performance.now() when the current snowfall began
   #snowfallTimer;
   #onLocaleChange = () => this.#render();
+  #onWidthChange = () => {
+    if (this.#userToggled) return;
+    const hadFocus = this.contains(document.activeElement);
+    this.#expanded = WIDE.matches;
+    this.#render();
+    // Replacing innerHTML drops focus to <body>; put it back on the toggle.
+    if (hadFocus) this.querySelector('[data-action="toggle"]')?.focus();
+  };
 
   /**
    * Assign weather data:
@@ -65,6 +78,7 @@ class WeatherHero extends HTMLElement {
       if (e.target.closest('[data-action="change-resort"]')) {
         this.dispatchEvent(new CustomEvent('change-resort', { bubbles: true }));
       } else if (e.target.closest('[data-action="toggle"]')) {
+        this.#userToggled = true;
         animateHeightChange(this, () => {
           this.#expanded = !this.#expanded;
           this.#snowfallStart = performance.now();
@@ -73,10 +87,12 @@ class WeatherHero extends HTMLElement {
       }
     });
     window.addEventListener('localechange', this.#onLocaleChange);
+    WIDE.addEventListener('change', this.#onWidthChange);
   }
 
   disconnectedCallback() {
     window.removeEventListener('localechange', this.#onLocaleChange);
+    WIDE.removeEventListener('change', this.#onWidthChange);
     clearTimeout(this.#snowfallTimer);
   }
 
