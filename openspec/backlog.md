@@ -44,14 +44,18 @@ To work out first:
 
 ## Points of interest as start and destination
 
-Added 2026-12-23.
+Added 2026-12-23. Narrowed 2026-12-24.
 
-Skiers think in places, not lift names. Let them search for popular spots in Portes du Soleil and use them as a start or destination, for example La Folie Douce in Avoriaz (restaurant and après-ski) or the Ardent car park. Today the station search only offers lifts and villages.
+The `add-apres-ski-spots` change added the first places: a few après-ski spots in `data/places.json`, each an alias for one nearby lift station (OSM-sourced, within 550 m). What is left:
 
-To work out first:
+- Other kinds of place (car parks such as Ardent, restaurants, ski schools, viewpoints), and how many before the search gets slow to use with gloves.
+- Keeping places current: re-checking OSM positions, and venues that close or are renamed.
+- Places further than a short walk from any lift, or only reachable on foot or by road, and how to say so honestly. Meet up's nearest-node routing and dashed last stretch may be reusable.
+- Showing places on the route map and the reference page.
+- Place names in shared `#route?…` links and on the route detail page. Today these show the linked lift's name.
 
-- Which kinds of place to include (car parks, restaurants, ski schools, viewpoints) and how many, so the search stays quick to use with gloves.
-- Where the data comes from. Names and positions must be real and checkable, for example from OpenStreetMap, and there needs to be a way to keep them current. Opening hours are out unless there is a reliable source.
-- How a place connects to the network. Meet up already routes to the nodes nearest a shared position and draws a dashed line for the last stretch, so that approach may be reusable.
-- Places skiers can only reach on foot or by road, and how to say so honestly.
-- How places are told apart from lifts in search results, and whether they also appear on the map or the reference page.
+## L'Express (Avoriaz) has no checkable position
+
+Added 2026-12-24.
+
+Requested as an après-ski spot in `add-apres-ski-spots`, but there is no OpenStreetMap entry or other checkable source for its position, so it was left out. Add it to `data/places.json` once one exists.

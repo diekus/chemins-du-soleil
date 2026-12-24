@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v46';
+const CACHE_NAME = 'chemins-du-soleil-v47';
 
 const PRECACHE = [
   '/',
@@ -41,6 +41,7 @@ const PRECACHE = [
   '/src/leaflet-loader.js',
   '/src/compass.js',
   '/src/meetup.js',
+  '/src/places.js',
   '/src/analytics.js',
   '/src/setup.js',
   '/src/reference.js',
@@ -60,6 +61,7 @@ const PRECACHE = [
   '/src/components/swipe-panel.js',
   '/data/network.json',
   '/data/resorts.json',
+  '/data/places.json',
   '/locale/en.json',
   '/locale/fr.json',
   '/locale/es.json',

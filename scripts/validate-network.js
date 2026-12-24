@@ -2,6 +2,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
+import { checkPlaces, DEFAULT_MAX_LINK_M } from '../src/places.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -229,6 +230,31 @@ if (bidiErrors === 0) {
     process.stdout.write(`  ${D}(no bidirectional edges found)${X}\n`);
   } else {
     process.stdout.write(`  ${G}✓${X} All ${bidiCount} bidirectional edges have matching reverse edges\n`);
+  }
+}
+
+// ── Check 5: Places (data/places.json) ────────────────────────────────────────
+// Each place is a search alias for one lift station; it must link to a real
+// lift-base/lift-top within the distance limit and name its OSM source.
+section('5  Places');
+const placesPath = resolve(__dirname, '..', 'data', 'places.json');
+let placesFile = null;
+try {
+  placesFile = JSON.parse(readFileSync(placesPath, 'utf8'));
+} catch (e) {
+  fail(`Cannot read ${placesPath}: ${e.message}`);
+}
+if (placesFile) {
+  if (!Array.isArray(placesFile.places)) {
+    fail('places.json: "places" must be a top-level array');
+  } else {
+    const maxM = placesFile._meta?.max_link_m ?? DEFAULT_MAX_LINK_M;
+    const problems = checkPlaces(placesFile.places, nodeMap, maxM);
+    for (const p of problems) fail(p);
+    if (problems.length === 0) {
+      for (const p of placesFile.places) pass(`"${p.name}" → "${p.node}"`);
+      process.stdout.write(`  ${G}✓${X} All ${placesFile.places.length} places link to a lift station within ${maxM} m\n`);
+    }
   }
 }
 

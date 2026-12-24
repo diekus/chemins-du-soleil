@@ -132,6 +132,15 @@ export const ICONS = {
     <circle cx="12" cy="12" r="9.2"/>
     <path d="M15.2 8.8 L13.1 13.1 L8.8 15.2 L10.9 10.9 Z"/>
   </svg>`,
+
+  /** Mug with a foamy head — an après-ski spot in the station search. */
+  apresSki: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <path d="M5.2 8 V18.4 Q5.2 20.2 7 20.2 H13.4 Q15.2 20.2 15.2 18.4 V8"/>
+    <path d="M5.2 8 C4.2 8 3.8 6.4 5 5.8 C5.4 4.4 7.4 4.2 8.2 5.2 C9 3.8 11.6 3.8 12.4 5.2 C13.4 4.4 15.4 4.8 15.6 6.4 C16.4 7 16 8 15.2 8 Z"/>
+    <path d="M15.2 10.4 H17.2 Q19.2 10.4 19.2 12.4 V14.2 Q19.2 16.2 17.2 16.2 H15.2"/>
+    <path d="M8.6 11.2 V17"/>
+    <path d="M11.8 11.2 V17"/>
+  </svg>`,
 };
 
 /** Maps a network node's `lift_type` to an icon key, defaulting to the most common type. */

@@ -28,6 +28,10 @@
 
   "station.defaultPlaceholder": "Zoek stations…",
 
+  "place.kind.apres-ski": "après-ski",
+  "place.near": "bij {lift}",
+  "place.sameStation": "{a} en {b} liggen allebei bij {lift}. Kies een ander vertrekpunt of een andere bestemming.",
+
   "difficulty.optionGreen": "Groen — Alleen makkelijk",
   "difficulty.optionBlue": "Blauw — Tot en met blauw",
   "difficulty.optionRed": "Rood — Tot en met rood",

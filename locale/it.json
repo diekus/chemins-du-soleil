@@ -28,6 +28,10 @@
 
   "station.defaultPlaceholder": "Cerca stazioni…",
 
+  "place.kind.apres-ski": "après-ski",
+  "place.near": "vicino a {lift}",
+  "place.sameStation": "{a} e {b} si trovano entrambi a {lift}. Scegli un'altra partenza o un'altra destinazione.",
+
   "difficulty.optionGreen": "Verde — Solo facile",
   "difficulty.optionBlue": "Blu — Fino alla blu",
   "difficulty.optionRed": "Rossa — Fino alla rossa",

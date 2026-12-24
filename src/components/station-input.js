@@ -1,5 +1,6 @@
 import { FLAGS } from '../countries.js';
 import { t } from '../i18n.js';
+import { ICONS } from '../icons.js';
 
 let _uid = 0;
 
@@ -46,7 +47,13 @@ class StationInput extends HTMLElement {
     });
   }
 
-  /** Array of { id, name, country } — set by app.js after data load. */
+  /**
+   * Options, set by app.js after data load: { key, nodeId, name, country, place? }.
+   * `key` is the option's own id (unique); `nodeId` is the network node routing
+   * uses. They're the same for lifts and villages, but a place (`place:<id>`,
+   * with `place: { kind, nearName }`) routes to the lift station it's next to,
+   * so a place and that lift are still two separate options.
+   */
   set stations(list) {
     this.#stations = list ?? [];
   }
@@ -57,9 +64,14 @@ class StationInput extends HTMLElement {
     if (this.#el) this.#el.placeholder = text;
   }
 
-  /** The selected node ID, or null if nothing is selected. */
+  /** The node ID to route from/to, or null if nothing is selected. */
   get value() {
-    return this.#selectedId;
+    return this.selection?.nodeId ?? null;
+  }
+
+  /** The whole selected option (see `stations`), or null — e.g. to label a place by its own name. */
+  get selection() {
+    return this.#stations.find(s => s.key === this.#selectedId) ?? null;
   }
 
   get #el() { return this.querySelector('.si-input'); }
@@ -126,16 +138,26 @@ class StationInput extends HTMLElement {
         class="si-option"
         role="option"
         aria-selected="false"
-        data-id="${s.id}"
+        data-id="${s.key}"
       >
         <span aria-hidden="true">${FLAGS[s.country] ?? ''}</span>
-        ${s.name}
+        ${s.place ? this.#placeLabel(s) : s.name}
       </li>
     `).join('');
 
     lb.hidden = false;
     this.#setExpanded(true);
     this.#highlight();
+  }
+
+  /** Icon, name, kind (for screen readers) and the lift station it stands in for. */
+  #placeLabel(s) {
+    return `
+      <span class="si-place-icon" aria-hidden="true">${ICONS.apresSki}</span>
+      <span class="si-place">
+        <span class="si-place-name">${s.name}<span class="si-sr">, ${t(`place.kind.${s.place.kind}`)},</span></span>
+        <span class="si-near">${t('place.near', { lift: s.place.nearName })}</span>
+      </span>`;
   }
 
   #highlight() {
@@ -149,13 +171,13 @@ class StationInput extends HTMLElement {
   }
 
   #commit(optEl) {
-    const station = this.#filtered.find(s => s.id === optEl.dataset.id);
+    const station = this.#filtered.find(s => s.key === optEl.dataset.id);
     if (!station) return;
-    this.#selectedId  = station.id;
+    this.#selectedId  = station.key;
     this.#el.value    = `${FLAGS[station.country] ?? ''} ${station.name}`;
     this.#close();
     this.dispatchEvent(new CustomEvent('change', {
-      detail: { id: station.id, station },
+      detail: { id: station.nodeId, station },
       bubbles: true,
     }));
   }

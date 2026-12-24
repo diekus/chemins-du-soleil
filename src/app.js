@@ -13,6 +13,7 @@ import { animateHeightChange } from './animate-height.js';
 import { initLocale, t, getLocale } from './i18n.js';
 import { DIFFICULTY_NAME_KEY } from './route-view.js';
 import { trackView, trackEvent } from './analytics.js';
+import { placeSearchItems } from './places.js';
 import './components/station-input.js';
 import './components/difficulty-selector.js';
 import './components/preference-selector.js';
@@ -515,16 +516,24 @@ onWake(() => {
 // ── Bootstrap ────────────────────────────────────────────────────────────────
 
 async function init() {
+  // Places (après-ski spots) are optional: if they fail to load, search still
+  // offers every lift and village.
+  const placesReq = fetch('data/places.json')
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
   const res     = await fetch('data/network.json');
   const network = await res.json();
 
   graph   = loadGraph(network);
   nodeMap = new Map(network.nodes.map(n => [n.id, n]));
 
-  // Junction nodes are routing-internal; only lifts and villages appear in search.
+  // Junction nodes are routing-internal; only lifts and villages appear in search,
+  // plus places, each routed to the lift station it's next to (see places.js).
+  const places   = (await placesReq)?.places ?? [];
   const stations = network.nodes
     .filter(nd => nd.station_type !== 'junction')
-    .map(({ id, name, country }) => ({ id, name, country }));
+    .map(({ id, name, country }) => ({ key: id, nodeId: id, name, country }))
+    .concat(placeSearchItems(places, nodeMap));
   startEl.stations = stations;
   destEl.stations  = stations;
 
@@ -543,6 +552,8 @@ form.addEventListener('submit', e => {
 
   const startId    = startEl.value;
   const endId      = destEl.value;
+  const start      = startEl.selection;
+  const end        = destEl.selection;
   const difficulty = diffEl.value;
   const preference = prefEl.value || null;
 
@@ -551,7 +562,11 @@ form.addEventListener('submit', e => {
     return;
   }
   if (startId === endId) {
-    showError(t('app.errorSameStation'));
+    // A place stands in for a lift station, so two different-looking choices
+    // (two bars at one gondola, or a bar and its own lift) can be the same spot.
+    showError(start.place || end.place
+      ? t('place.sameStation', { a: start.name, b: end.name, lift: nodeMap.get(startId)?.name ?? '' })
+      : t('app.errorSameStation'));
     return;
   }
 
@@ -565,11 +580,11 @@ form.addEventListener('submit', e => {
   const routes = findRoutes(graph, startId, endId, difficulty, 3, preference);
   resultEl.routes = routes;
   trackEvent(routes.length ? 'search-route' : 'search-route-none',
-    `${stationLabel(startId)} → ${stationLabel(endId)}`);
+    `${selectionLabel(start)} → ${selectionLabel(end)}`);
 
   // Remembered so a card click below can address the route's own page without
   // re-asking the form for values the user has already collapsed away.
-  lastSearch = { startId, endId, difficulty, preference, meet: null };
+  lastSearch = { startId, endId, start, end, difficulty, preference, meet: null };
 
   collapseSearchForm(lastSearch);
 });
@@ -605,10 +620,16 @@ function stationLabel(id) {
   return `${FLAGS[node.country] ?? ''} ${node.name}`.trim();
 }
 
-function updateSummaryText({ startId, endId, preference, meet }) {
+/** Label for a search option: a place by its own name, anything else by its node. */
+function selectionLabel(item) {
+  if (!item?.place) return stationLabel(item?.nodeId);
+  return `${FLAGS[item.country] ?? ''} ${item.name}`.trim();
+}
+
+function updateSummaryText({ startId, endId, start, end, preference, meet }) {
   summaryEl.querySelector('.search-summary-route').textContent = meet
     ? t('meet.summaryFrom', { start: stationLabel(startId) })
-    : `${stationLabel(startId)} → ${stationLabel(endId)}`;
+    : `${start ? selectionLabel(start) : stationLabel(startId)} → ${end ? selectionLabel(end) : stationLabel(endId)}`;
   summaryEl.querySelector('.search-summary-pref').textContent = preference
     ? t('app.summaryPrefers', { difficulty: t(DIFFICULTY_NAME_KEY[preference] ?? '') })
     : t('app.summaryNoPreference');

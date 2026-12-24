@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "scope": "Hand-maintained places that are not lifts (currently après-ski spots), offered as start/destination options in the station search. Each place is only a search-time alias: it routes from/to its linked lift station (`node`, a lift-base or lift-top id in data/network.json), which must be within `max_link_m` of the place. Positions come from the OpenStreetMap element named in `osm` and were checked on 2026-12-24 — never add a place without a checkable source. Bar Robinson and Bar Les Rhodos are in Morzine village centre and are deliberately linked to the Pléney gondola base (the lift skiers use there) rather than the nearer village tows; the 550 m limit exists for them. \"L'Express\" (Avoriaz) was requested but has no OSM entry, so it is left out. Checked by scripts/validate-network.js and src/places.test.js.",
+    "schema_version": "1",
+    "max_link_m": 550
+  },
+  "places": [
+    { "id": "folie-douce-avoriaz",    "name": "La Folie Douce Avoriaz", "kind": "apres-ski", "osm": "way/225315259",    "lat": 46.19365, "lon": 6.77383, "node": "lift_704966472_top" },
+    { "id": "le-tremplin-morzine",    "name": "Le Tremplin",            "kind": "apres-ski", "osm": "node/9942134308",  "lat": 46.18017, "lon": 6.70161, "node": "lift_30752181_base" },
+    { "id": "bar-robinson-morzine",   "name": "Bar Robinson",           "kind": "apres-ski", "osm": "node/10028369047", "lat": 46.17913, "lon": 6.70780, "node": "lift_30752181_base" },
+    { "id": "bar-les-rhodos-morzine", "name": "Bar Les Rhodos",         "kind": "apres-ski", "osm": "node/10028369043", "lat": 46.17901, "lon": 6.70840, "node": "lift_30752181_base" },
+    { "id": "happy-hours-ardent",     "name": "Happy Hours",            "kind": "apres-ski", "osm": "node/7255585565",  "lat": 46.21422, "lon": 6.76104, "node": "lift_446569623_base" }
+  ]
+}
