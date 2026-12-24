@@ -8,6 +8,7 @@
 
   "footer.privacyPolicy": "Politique de confidentialité",
   "footer.install": "Installer",
+  "footer.disclaimer": "Avertissement",
 
   "tabs.ariaLabel": "Navigation principale",
   "tabs.home": "Accueil",
@@ -77,6 +78,8 @@
   "route.verticalMetres": "{metres} m",
   "route.descentAria": "Descend d'environ {metres} mètres",
   "route.ascentAria": "Monte d'environ {metres} mètres",
+  "route.safetyNote": "Les itinéraires sont approximatifs — vérifiez toujours vous-même le balisage, les fermetures et les conditions.",
+  "route.safetyLink": "Lire l'avertissement",
 
   "weather.liveLocation": "Position en direct",
   "weather.selectedResort": "Station sélectionnée",
@@ -215,6 +218,7 @@
   "settings.installError": "Impossible d'installer l'application. Veuillez réessayer.",
   "settings.feedbackLink": "Envoyer un commentaire",
   "settings.referenceLink": "Toutes les remontées et pistes par station",
+  "settings.disclaimerLink": "Avertissement et sécurité",
   "settings.supportLabel": "Soutenir l'application",
   "settings.supportBlurb": "J'essaie de garder toutes mes applis gratuites, sans publicité ni pistage, juste un petit compagnon joyeux pour vos journées de ski. Si Chemins du Soleil vous plaît et que vous souhaitez participer aux frais de fonctionnement, vous pouvez m'offrir un café. C'est entièrement facultatif, et dans tous les cas, merci mille fois d'être là !",
   "settings.supportLink": "M'offrir un café",
@@ -280,5 +284,26 @@
   "setup.ui.firefoxTaskbar": "Ajouter à la barre des tâches",
   "setup.ui.chromeMenuPath": "Caster, enregistrer et partager › Installer la page en tant qu'application",
   "setup.ui.edgeMenuPath": "Applications › Installer ce site en tant qu'application",
-  "setup.ui.safariDock": "Fichier › Ajouter au Dock"
+  "setup.ui.safariDock": "Fichier › Ajouter au Dock",
+
+  "disclaimer.title": "Avertissement et sécurité",
+  "disclaimer.back": "Retour à l'application",
+  "disclaimer.updated": "Dernière mise à jour : {date}",
+  "disclaimer.intro": "Chemins du Soleil est une aide gratuite pour préparer vos journées de ski aux Portes du Soleil. Ce n'est pas un service officiel des stations, et elle ne remplace pas votre propre jugement en montagne.",
+  "disclaimer.accuracy.heading": "Aucune garantie d'exactitude",
+  "disclaimer.accuracy.body": "Les informations de cette application sont fournies en l'état, de bonne foi, et peuvent être incomplètes, obsolètes ou erronées. En particulier :",
+  "disclaimer.accuracy.item1": "Les itinéraires sont générés automatiquement à partir des données d'OpenStreetMap. Ils peuvent comporter des pistes ou des liaisons qui n'existent pas, qui sont fermées ou dont la difficulté est différente sur le terrain, et en omettre d'autres.",
+  "disclaimer.accuracy.item2": "Les positions, distances, altitudes et la progression en direct le long d'un itinéraire sont approximatives. Il ne s'agit pas d'un guidage pas à pas.",
+  "disclaimer.accuracy.item3": "L'application ne sait pas si les remontées mécaniques ou les pistes sont ouvertes, fermées ou damées, et ignore tout des dangers du jour, comme la glace, la mauvaise visibilité, les chutes de pierres ou le risque d'avalanche sur une pente donnée.",
+  "disclaimer.accuracy.item4": "La météo et le risque d'avalanche proviennent de services tiers. Ces données peuvent être en retard, erronées ou indisponibles, et ne constituent pas des alertes officielles.",
+  "disclaimer.responsibility.heading": "Vous êtes responsable de votre propre sécurité",
+  "disclaimer.responsibility.body": "Le ski et le snowboard comportent des risques. Avant et pendant tout itinéraire :",
+  "disclaimer.responsibility.item1": "Respectez le plan des pistes officiel, le balisage et les fermetures, ainsi que les consignes des pisteurs-secouristes et du personnel des remontées. Ils priment toujours sur cette application.",
+  "disclaimer.responsibility.item2": "Vérifiez vous-même les conditions du jour, l'état des remontées et des pistes, et le bulletin d'estimation du risque d'avalanche officiel.",
+  "disclaimer.responsibility.item3": "N'empruntez que des pistes adaptées à votre niveau et à votre condition physique, et adaptez-vous aux conditions, à la visibilité et aux personnes autour de vous.",
+  "disclaimer.responsibility.item4": "Faites preuve de discernement. Si un itinéraire vous semble incorrect ou dangereux, ne le suivez pas.",
+  "disclaimer.liability.heading": "Limitation de responsabilité",
+  "disclaimer.liability.body": "Dans la mesure permise par la loi, le développeur de Chemins du Soleil ne peut garantir l'exactitude de l'application et décline toute responsabilité pour toute perte, blessure ou tout dommage résultant de son utilisation, ou des décisions et actions prises par les utilisateurs sur cette base. Vous utilisez l'application à vos propres risques.",
+  "disclaimer.emergency.heading": "En cas d'urgence",
+  "disclaimer.emergency.body": "Appelez le 112, le numéro d'urgence européen, joignable en France et en Suisse depuis n'importe quel téléphone. Indiquez à l'opérateur la station et la piste où vous vous trouvez, ou alertez les pisteurs ou le personnel des remontées le plus proche."
 }

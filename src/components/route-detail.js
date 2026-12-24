@@ -1,5 +1,5 @@
 import { ICONS } from '../icons.js';
-import { dedupeSteps, stepHTML, prefBadgeHTML } from '../route-view.js';
+import { dedupeSteps, stepHTML, prefBadgeHTML, safetyNoteHTML } from '../route-view.js';
 import { loadLeaflet } from '../leaflet-loader.js';
 import { isOrientationSupported, requestOrientationPermission, getCompassHeading } from '../compass.js';
 import { t } from '../i18n.js';
@@ -501,6 +501,7 @@ class RouteDetail extends HTMLElement {
           </button>
         </div>
         <p class="detail-share-status" role="status" aria-live="polite"></p>
+        ${safetyNoteHTML()}
       </div>
     `;
   }

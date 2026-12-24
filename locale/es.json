@@ -8,6 +8,7 @@
 
   "footer.privacyPolicy": "Política de privacidad",
   "footer.install": "Instalar",
+  "footer.disclaimer": "Aviso legal",
 
   "tabs.ariaLabel": "Navegación principal",
   "tabs.home": "Inicio",
@@ -77,6 +78,8 @@
   "route.verticalMetres": "{metres} m",
   "route.descentAria": "Desciende unos {metres} metros",
   "route.ascentAria": "Sube unos {metres} metros",
+  "route.safetyNote": "Las rutas son aproximadas — comprueba siempre tú mismo la señalización, los cierres y las condiciones.",
+  "route.safetyLink": "Leer el aviso legal",
 
   "weather.liveLocation": "Ubicación en vivo",
   "weather.selectedResort": "Estación seleccionada",
@@ -215,6 +218,7 @@
   "settings.installError": "No se pudo instalar la aplicación. Inténtalo de nuevo.",
   "settings.feedbackLink": "Enviar comentarios",
   "settings.referenceLink": "Todos los remontes y pistas por estación",
+  "settings.disclaimerLink": "Aviso legal y seguridad",
   "settings.supportLabel": "Apoya la app",
   "settings.supportBlurb": "Intento que todas mis apps sean gratuitas, sin anuncios ni rastreo, solo una pequeña ayuda alegre para tus días de esquí. Si te gusta Chemins du Soleil y quieres echar una mano con los costes de mantenerla, puedes invitarme a un café. Es totalmente opcional y, en cualquier caso, ¡muchísimas gracias por estar aquí!",
   "settings.supportLink": "Invítame a un café",
@@ -280,5 +284,26 @@
   "setup.ui.firefoxTaskbar": "Añadir a la barra de tareas",
   "setup.ui.chromeMenuPath": "Enviar, guardar y compartir › Instalar página como aplicación",
   "setup.ui.edgeMenuPath": "Aplicaciones › Instalar este sitio como una aplicación",
-  "setup.ui.safariDock": "Archivo › Añadir al Dock"
+  "setup.ui.safariDock": "Archivo › Añadir al Dock",
+
+  "disclaimer.title": "Aviso legal y seguridad",
+  "disclaimer.back": "Volver a la aplicación",
+  "disclaimer.updated": "Última actualización: {date}",
+  "disclaimer.intro": "Chemins du Soleil es una ayuda gratuita para planificar tus días de esquí en Portes du Soleil. No es un servicio oficial de las estaciones y no sustituye tu propio criterio en la montaña.",
+  "disclaimer.accuracy.heading": "Sin garantía de exactitud",
+  "disclaimer.accuracy.body": "La información de esta aplicación se ofrece tal cual, de buena fe, y puede estar incompleta, desactualizada o ser incorrecta. En particular:",
+  "disclaimer.accuracy.item1": "Las rutas se generan automáticamente a partir de datos de OpenStreetMap. Pueden incluir pistas o conexiones que no existen, que están cerradas o cuya dificultad es distinta sobre el terreno, y pueden omitir otras.",
+  "disclaimer.accuracy.item2": "Las posiciones, distancias, altitudes y el progreso en directo a lo largo de una ruta son aproximados. No es una navegación paso a paso.",
+  "disclaimer.accuracy.item3": "La aplicación no sabe si los remontes o las pistas están abiertos, cerrados o pisados, ni nada sobre los peligros del día, como el hielo, la mala visibilidad, la caída de piedras o el riesgo de aludes en una pendiente concreta.",
+  "disclaimer.accuracy.item4": "Los datos del tiempo y del riesgo de aludes proceden de servicios de terceros. Pueden llegar con retraso, ser incorrectos o no estar disponibles, y no son avisos oficiales.",
+  "disclaimer.responsibility.heading": "Eres responsable de tu propia seguridad",
+  "disclaimer.responsibility.body": "El esquí y el snowboard conllevan riesgos. Antes y durante cualquier ruta:",
+  "disclaimer.responsibility.item1": "Sigue el plano oficial de pistas, la señalización y los cierres, así como las indicaciones de los pisteros-socorristas y del personal de los remontes. Siempre prevalecen sobre esta aplicación.",
+  "disclaimer.responsibility.item2": "Comprueba tú mismo las condiciones del día, el estado de los remontes y las pistas y el boletín oficial de riesgo de aludes.",
+  "disclaimer.responsibility.item3": "Baja solo por pistas acordes con tu nivel y tu forma física, y adáptate a las condiciones, la visibilidad y las personas que te rodean.",
+  "disclaimer.responsibility.item4": "Usa tu propio criterio. Si una ruta parece incorrecta o peligrosa, no la sigas.",
+  "disclaimer.liability.heading": "Limitación de responsabilidad",
+  "disclaimer.liability.body": "En la medida en que lo permita la ley, el desarrollador de Chemins du Soleil no puede garantizar la exactitud de la aplicación y no acepta ninguna responsabilidad por pérdidas, lesiones o daños derivados de su uso, ni de las decisiones y acciones que los usuarios tomen basándose en ella. Usas la aplicación bajo tu propia responsabilidad.",
+  "disclaimer.emergency.heading": "En caso de emergencia",
+  "disclaimer.emergency.body": "Llama al 112, el número de emergencias europeo, que funciona en Francia y Suiza desde cualquier teléfono. Indica al operador en qué estación y pista estás, o avisa a los pisteros o al personal de remontes más cercano."
 }

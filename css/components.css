@@ -1620,6 +1620,23 @@ route-detail { display: block; }
   min-height: 1.25em;
 }
 
+/* Safety reminder under route results and in route detail (route-view.js
+   safetyNoteHTML). Deliberately quiet: secondary text, no icon. The link
+   inherits the same colour and keeps its underline, so it stays AA in both
+   themes wherever the note sits. */
+.route-safety-note {
+  margin-top: var(--sp-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.route-safety-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (min-width: 900px) {
   /* Cards vary in height (different step counts), so let each size to its
      own content instead of stretching to match its row's tallest sibling. */

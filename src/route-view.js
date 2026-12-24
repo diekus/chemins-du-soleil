@@ -67,3 +67,11 @@ export function prefBadgeHTML(preferDifficulty, count) {
     </span>
   `;
 }
+
+/**
+ * One-line safety reminder shown under route suggestions (results and detail),
+ * linking to the disclaimer page. Plain, non-blocking, nothing to dismiss.
+ */
+export function safetyNoteHTML() {
+  return `<p class="route-safety-note">${t('route.safetyNote')} <a href="disclaimer.html">${t('route.safetyLink')}</a></p>`;
+}
