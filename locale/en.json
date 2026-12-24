@@ -8,6 +8,7 @@
 
   "footer.privacyPolicy": "Privacy Policy",
   "footer.install": "Install",
+  "footer.disclaimer": "Disclaimer",
 
   "tabs.ariaLabel": "Main navigation",
   "tabs.home": "Home",
@@ -77,6 +78,8 @@
   "route.verticalMetres": "{metres} m",
   "route.descentAria": "Descends about {metres} metres",
   "route.ascentAria": "Climbs about {metres} metres",
+  "route.safetyNote": "Routes are approximate — always check signage, closures and conditions yourself.",
+  "route.safetyLink": "Read the disclaimer",
 
   "weather.liveLocation": "Live location",
   "weather.selectedResort": "Selected resort",
@@ -215,6 +218,7 @@
   "settings.installError": "Couldn't install the app. Please try again.",
   "settings.feedbackLink": "Send feedback",
   "settings.referenceLink": "All lifts & slopes by resort",
+  "settings.disclaimerLink": "Disclaimer & safety",
   "settings.supportLabel": "Support the app",
   "settings.supportBlurb": "I try to keep all my apps free, with no ads and no tracking, just a happy little helper for your ski days. If you're enjoying Chemins du Soleil and would like to chip in towards the costs of running it, you're very welcome to buy me a coffee. It's completely optional, and either way, thank you so much for being here!",
   "settings.supportLink": "Buy me a coffee",
@@ -280,5 +284,26 @@
   "setup.ui.firefoxTaskbar": "Add to taskbar",
   "setup.ui.chromeMenuPath": "Cast, save, and share › Install page as app",
   "setup.ui.edgeMenuPath": "Apps › Install this site as an app",
-  "setup.ui.safariDock": "File › Add to Dock"
+  "setup.ui.safariDock": "File › Add to Dock",
+
+  "disclaimer.title": "Disclaimer & safety",
+  "disclaimer.back": "Back to the app",
+  "disclaimer.updated": "Last updated: {date}",
+  "disclaimer.intro": "Chemins du Soleil is a free planning aid for skiing in the Portes du Soleil. It is not an official resort service, and it is no substitute for your own judgement on the mountain.",
+  "disclaimer.accuracy.heading": "No guarantee of accuracy",
+  "disclaimer.accuracy.body": "The information in this app is provided as is, in good faith, and may be incomplete, out of date or wrong. In particular:",
+  "disclaimer.accuracy.item1": "Routes are generated automatically from OpenStreetMap data. They may include pistes or connections that don't exist, are closed or are graded differently on the ground, and they may leave others out.",
+  "disclaimer.accuracy.item2": "Positions, distances, altitudes and live progress along a route are approximate. They are not turn-by-turn navigation.",
+  "disclaimer.accuracy.item3": "The app doesn't know whether lifts or pistes are open, closed or groomed, and it knows nothing about hazards on the day, such as ice, poor visibility, rockfall or avalanche risk on a particular slope.",
+  "disclaimer.accuracy.item4": "Weather and avalanche readings come from third-party services. They may be delayed, wrong or unavailable, and they are not official warnings.",
+  "disclaimer.responsibility.heading": "You are responsible for your own safety",
+  "disclaimer.responsibility.body": "Skiing and snowboarding carry risks. Before and while following any route:",
+  "disclaimer.responsibility.item1": "Follow the official piste map, signage and closures, and the instructions of ski patrol and lift staff. They always take precedence over this app.",
+  "disclaimer.responsibility.item2": "Check the day's conditions, lift and piste status and the official avalanche bulletin yourself.",
+  "disclaimer.responsibility.item3": "Only take pistes within your ability and fitness, and adapt to the conditions, the visibility and the people around you.",
+  "disclaimer.responsibility.item4": "Use your own judgement. If a route looks wrong or unsafe, don't follow it.",
+  "disclaimer.liability.heading": "Limitation of liability",
+  "disclaimer.liability.body": "To the extent permitted by law, the developer of Chemins du Soleil cannot guarantee the accuracy of the app and accepts no responsibility or liability for any loss, injury or damage arising from its use, or from decisions and actions users take based on it. You use the app at your own risk.",
+  "disclaimer.emergency.heading": "In an emergency",
+  "disclaimer.emergency.body": "Call 112, the European emergency number, which works in France and Switzerland from any phone. Tell the operator which resort and piste you are on, or alert the nearest ski patrol or lift staff."
 }

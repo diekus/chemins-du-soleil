@@ -14,14 +14,14 @@
 
 ## 3. Point the app at the proxy
 
-- [ ] 3.1 Change `OPEN_PISTE_BASE` in `src/conditions.js` to the deployed proxy URL. Verify by serving the app locally (`npx serve .`): the Network panel shows the resort request going to the proxy, and the avalanche badge shows for a covered resort.
-- [ ] 3.2 In `sw.js`, replace `https://open-piste.raed.workers.dev` in `NETWORK_ONLY_ORIGINS` with the proxy origin, update the comment, and bump `CACHE_NAME`. Verify that with DevTools → Application → Cache Storage, no proxy response gets cached after a reload.
+- [x] 3.1 Change `OPEN_PISTE_BASE` in `src/conditions.js` to the deployed proxy URL. Verify by serving the app locally (`npx serve .`): the Network panel shows the resort request going to the proxy, and the avalanche badge shows for a covered resort.
+- [x] 3.2 In `sw.js`, replace `https://open-piste.raed.workers.dev` in `NETWORK_ONLY_ORIGINS` with the proxy origin, update the comment, and bump `CACHE_NAME`. Verify that with DevTools → Application → Cache Storage, no proxy response gets cached after a reload.
 - [x] 3.3 Update `privacy.html` "Third-party services": the open-piste bullet gets the CC BY 4.0 credit "open-piste (https://open-piste.raed.dev), original data from Lumiplan resort bulletins" with links, and a sentence saying avalanche lookups go through a small proxy run by the project that sees only the resort name and standard request metadata. Verify by opening `privacy.html` and checking the credit and links render.
 - [x] 3.4 Update `CLAUDE.md` (live-conditions data flow, step 3, and the PWA network-only note) to describe the proxy and why it exists. Verify that a grep for `open-piste.raed.workers.dev` across `src/`, `sw.js` and `CLAUDE.md` only finds it as the proxy's upstream, documented as such.
 
 ## 4. Integration check on production
 
-- [ ] 4.1 After merging to `main` and GitHub Pages publishing it, open `https://chemins-du-soleil.diek.us` (after the service worker updates) and pick St-Jean-d'Aulps. Verify that the console has no CORS errors, the avalanche level shows on the weather card and in the Resorts tab for covered resorts, uncovered resorts (for example Morgins) still say "unavailable", and the Alerts tab appears when any covered resort is at level ≥ 2.
+- [x] 4.1 After merging to `main` and GitHub Pages publishing it, open `https://chemins-du-soleil.diek.us` (after the service worker updates) and pick St-Jean-d'Aulps. Verify that the console has no CORS errors, the avalanche level shows on the weather card and in the Resorts tab for covered resorts, uncovered resorts (for example Morgins) still say "unavailable", and the Alerts tab appears when any covered resort is at level ≥ 2.
 
 ## Workflow follow-up
 

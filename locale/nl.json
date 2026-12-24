@@ -8,6 +8,7 @@
 
   "footer.privacyPolicy": "Privacybeleid",
   "footer.install": "Installeren",
+  "footer.disclaimer": "Disclaimer",
 
   "tabs.ariaLabel": "Hoofdnavigatie",
   "tabs.home": "Home",
@@ -77,6 +78,8 @@
   "route.verticalMetres": "{metres} m",
   "route.descentAria": "Daalt ongeveer {metres} meter",
   "route.ascentAria": "Stijgt ongeveer {metres} meter",
+  "route.safetyNote": "Routes zijn bij benadering — controleer altijd zelf de bebording, afsluitingen en omstandigheden.",
+  "route.safetyLink": "Lees de disclaimer",
 
   "weather.liveLocation": "Live locatie",
   "weather.selectedResort": "Gekozen skidorp",
@@ -215,6 +218,7 @@
   "settings.installError": "Kan de app niet installeren. Probeer het opnieuw.",
   "settings.feedbackLink": "Feedback sturen",
   "settings.referenceLink": "Alle liften en pistes per skigebied",
+  "settings.disclaimerLink": "Disclaimer en veiligheid",
   "settings.supportLabel": "Steun de app",
   "settings.supportBlurb": "Ik probeer al mijn apps gratis te houden, zonder advertenties en zonder tracking, gewoon een vrolijk hulpje voor je skidagen. Vind je Chemins du Soleil fijn en wil je een steentje bijdragen aan de kosten om hem draaiende te houden, dan mag je me graag op een koffie trakteren. Het is helemaal vrijblijvend, en hoe dan ook: heel erg bedankt dat je er bent!",
   "settings.supportLink": "Trakteer me op een koffie",
@@ -280,5 +284,26 @@
   "setup.ui.firefoxTaskbar": "Toevoegen aan taakbalk",
   "setup.ui.chromeMenuPath": "Casten, opslaan en delen › Pagina installeren als app",
   "setup.ui.edgeMenuPath": "Apps › Deze site installeren als app",
-  "setup.ui.safariDock": "Archief › Voeg toe aan Dock"
+  "setup.ui.safariDock": "Archief › Voeg toe aan Dock",
+
+  "disclaimer.title": "Disclaimer en veiligheid",
+  "disclaimer.back": "Terug naar de app",
+  "disclaimer.updated": "Laatst bijgewerkt: {date}",
+  "disclaimer.intro": "Chemins du Soleil is een gratis hulpmiddel om je skidagen in de Portes du Soleil te plannen. Het is geen officiële dienst van de skigebieden en vervangt je eigen oordeel op de berg niet.",
+  "disclaimer.accuracy.heading": "Geen garantie op juistheid",
+  "disclaimer.accuracy.body": "De informatie in deze app wordt te goeder trouw en zonder garantie aangeboden, en kan onvolledig, verouderd of onjuist zijn. In het bijzonder:",
+  "disclaimer.accuracy.item1": "Routes worden automatisch gegenereerd uit OpenStreetMap-gegevens. Ze kunnen pistes of verbindingen bevatten die niet bestaan, gesloten zijn of ter plaatse een andere moeilijkheidsgraad hebben, en andere juist weglaten.",
+  "disclaimer.accuracy.item2": "Posities, afstanden, hoogtes en de live voortgang langs een route zijn bij benadering. Het is geen stapsgewijze navigatie.",
+  "disclaimer.accuracy.item3": "De app weet niet of liften of pistes open, gesloten of geprepareerd zijn, en weet niets van gevaren op de dag zelf, zoals ijs, slecht zicht, steenslag of lawinegevaar op een bepaalde helling.",
+  "disclaimer.accuracy.item4": "Weer- en lawinegegevens komen van externe diensten. Ze kunnen vertraagd, onjuist of niet beschikbaar zijn, en zijn geen officiële waarschuwingen.",
+  "disclaimer.responsibility.heading": "Je bent zelf verantwoordelijk voor je veiligheid",
+  "disclaimer.responsibility.body": "Skiën en snowboarden brengen risico's met zich mee. Voor en tijdens elke route:",
+  "disclaimer.responsibility.item1": "Volg de officiële pistekaart, de bebording en afsluitingen, en de aanwijzingen van de pistepatrouille en het liftpersoneel. Die gaan altijd voor op deze app.",
+  "disclaimer.responsibility.item2": "Controleer zelf de omstandigheden van de dag, de status van liften en pistes en het officiële lawinebulletin.",
+  "disclaimer.responsibility.item3": "Neem alleen pistes die passen bij je niveau en conditie, en pas je aan de omstandigheden, het zicht en de mensen om je heen aan.",
+  "disclaimer.responsibility.item4": "Gebruik je eigen oordeel. Als een route niet klopt of onveilig lijkt, volg hem dan niet.",
+  "disclaimer.liability.heading": "Beperking van aansprakelijkheid",
+  "disclaimer.liability.body": "Voor zover de wet dat toestaat, kan de juistheid van de app niet worden gegarandeerd en aanvaardt de ontwikkelaar van Chemins du Soleil geen enkele aansprakelijkheid voor verlies, letsel of schade als gevolg van het gebruik ervan, of van beslissingen en handelingen van gebruikers op basis ervan. Je gebruikt de app op eigen risico.",
+  "disclaimer.emergency.heading": "In noodgevallen",
+  "disclaimer.emergency.body": "Bel 112, het Europese alarmnummer, dat in Frankrijk en Zwitserland vanaf elke telefoon werkt. Vertel de centralist in welk skigebied en op welke piste je bent, of waarschuw de dichtstbijzijnde pistepatrouille of het liftpersoneel."
 }

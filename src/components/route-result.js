@@ -1,5 +1,5 @@
 import { ICONS } from '../icons.js';
-import { dedupeSteps, stepHTML, prefBadgeHTML } from '../route-view.js';
+import { dedupeSteps, stepHTML, prefBadgeHTML, safetyNoteHTML } from '../route-view.js';
 import { t } from '../i18n.js';
 
 class RouteResult extends HTMLElement {
@@ -58,7 +58,7 @@ class RouteResult extends HTMLElement {
 
   #cardsHTML(routes) {
     const cards = routes.map((route, i) => this.#cardHTML(route, i)).join('');
-    return `<ul class="result-cards" role="list">${cards}</ul>`;
+    return `<ul class="result-cards" role="list">${cards}</ul>${safetyNoteHTML()}`;
   }
 
   #cardHTML(route, index) {

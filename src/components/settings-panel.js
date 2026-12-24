@@ -74,6 +74,7 @@ class SettingsPanel extends HTMLElement {
         </div>` : ''}
         <p class="settings-hint"><a href="reference.html">${t('settings.referenceLink')}</a></p>
         <p class="settings-hint"><a href="setup.html">${t('setup.otherDevicesLink')}</a></p>
+        <p class="settings-hint"><a href="disclaimer.html">${t('settings.disclaimerLink')}</a></p>
         <p class="settings-hint"><a href="mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('Chemins du Soleil feedback')}">${t('settings.feedbackLink')}</a></p>
         <div class="form-row settings-support">
           <span class="form-row-label">${t('settings.supportLabel')}</span>

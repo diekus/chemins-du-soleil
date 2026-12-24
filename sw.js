@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v48';
+const CACHE_NAME = 'chemins-du-soleil-v49';
 
 const PRECACHE = [
   '/',
@@ -7,6 +7,7 @@ const PRECACHE = [
   '/privacy.html',
   '/setup.html',
   '/reference.html',
+  '/disclaimer.html',
   '/manifest.json',
   '/css/base.css',
   '/css/layout.css',
@@ -44,6 +45,7 @@ const PRECACHE = [
   '/src/places.js',
   '/src/analytics.js',
   '/src/setup.js',
+  '/src/disclaimer.js',
   '/src/reference.js',
   '/src/reference-page.js',
   '/src/components/difficulty-selector.js',
