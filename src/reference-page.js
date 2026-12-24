@@ -10,6 +10,7 @@ import { trackView } from './analytics.js';
 import { FLAGS, COUNTRY_NAME } from './countries.js';
 import { DIFFICULTY_NAME_KEY } from './route-view.js';
 import { buildReference, SLOPE_DIFFICULTIES } from './reference.js';
+import { foldForSearch as fold } from './search-text.js';
 
 const LIFT_TYPES = ['chairlift', 'gondola', 'surface'];
 
@@ -18,8 +19,6 @@ let reference = null;
 // Which resorts were open before a search started, restored once it's cleared.
 let preSearchOpen = null;
 
-/** Case- and accent-insensitive form for matching ("ecoles" finds "Écoles"). */
-const fold = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 function liftHTML({ name, liftType }) {
   const type = LIFT_TYPES.includes(liftType) ? liftType : 'chairlift';

@@ -296,6 +296,16 @@ weather-hero[hidden] { display: none; }
   line-height: 1;
 }
 
+/* Condition icon (sun, cloud, snow…). A bare SVG has no text baseline, so it
+   centres itself in the baseline-aligned temperature row. */
+.hero-condition-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: center;
+}
+.hero-condition-icon svg { width: 2.75rem; height: 2.75rem; display: block; }
+.hero-condition-icon--compact svg { width: 1.25rem; height: 1.25rem; }
+
 .hero-feels {
   display: flex;
   flex-direction: column;
@@ -437,6 +447,13 @@ weather-hero[hidden] { display: none; }
   align-items: center;
   gap: var(--sp-2);
   padding: var(--sp-2) var(--sp-3);
+  container: hero-collapsed / inline-size;
+}
+
+/* On a narrow card the condition icon gives way before the resort name does.
+   rem, so the threshold grows with the text size. */
+@container hero-collapsed (width < 18rem) {
+  .hero-condition-icon--compact { display: none; }
 }
 
 .hero-dot-btn {

@@ -4,6 +4,67 @@
   },
   "releases": [
     {
+      "id": "2026-12-25-3",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "The weather card on Home now shows an icon for the current weather.",
+        "fr": "La carte météo de l'accueil affiche maintenant une icône pour le temps qu'il fait.",
+        "es": "La tarjeta del tiempo de Inicio ahora muestra un icono con el tiempo actual.",
+        "it": "La scheda meteo della Home ora mostra un'icona per il tempo attuale.",
+        "nl": "De weerkaart op Home toont nu een pictogram voor het huidige weer."
+      },
+      "changes": [
+        {
+          "en": "See sun, cloud, rain, snow or fog at a glance next to the temperature, whether the card is open or folded down to one line.",
+          "fr": "Soleil, nuages, pluie, neige ou brouillard d'un coup d'œil à côté de la température, que la carte soit ouverte ou réduite à une ligne.",
+          "es": "Sol, nubes, lluvia, nieve o niebla de un vistazo junto a la temperatura, tanto con la tarjeta abierta como reducida a una línea.",
+          "it": "Sole, nuvole, pioggia, neve o nebbia a colpo d'occhio accanto alla temperatura, sia con la scheda aperta sia ridotta a una riga.",
+          "nl": "Zon, wolken, regen, sneeuw of mist in één oogopslag naast de temperatuur, of de kaart nu open is of ingeklapt tot één regel."
+        },
+        {
+          "en": "At night a clear sky shows a moon instead of a sun, and the icon matches the one in the header and on the Resorts tab.",
+          "fr": "La nuit, un ciel dégagé affiche une lune au lieu d'un soleil, et l'icône est la même que dans l'en-tête et l'onglet Stations.",
+          "es": "De noche, un cielo despejado muestra una luna en lugar de un sol, y el icono coincide con el de la cabecera y la pestaña Estaciones.",
+          "it": "Di notte un cielo sereno mostra una luna invece del sole, e l'icona è la stessa dell'intestazione e della scheda Stazioni.",
+          "nl": "'s Nachts toont een heldere hemel een maan in plaats van een zon, en het pictogram is hetzelfde als in de kop en op het tabblad Skidorpen."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-2",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "Finding a lift no longer needs accents: type chatel to find Châtel.",
+        "fr": "Plus besoin d'accents pour trouver une remontée : tapez chatel pour trouver Châtel.",
+        "es": "Ya no hacen falta tildes para encontrar un remonte: escribe chatel para encontrar Châtel.",
+        "it": "Per trovare un impianto non servono più gli accenti: scrivi chatel per trovare Châtel.",
+        "nl": "Een lift vinden kan nu zonder accenten: typ chatel om Châtel te vinden."
+      },
+      "changes": [
+        {
+          "en": "The start and destination search ignores accents, capitals and special letters, so pre finds Pré and boeuf finds Bœuf.",
+          "fr": "La recherche de départ et d'arrivée ignore les accents, les majuscules et les lettres spéciales : pre trouve Pré et boeuf trouve Bœuf.",
+          "es": "La búsqueda de origen y destino ignora tildes, mayúsculas y letras especiales: pre encuentra Pré y boeuf encuentra Bœuf.",
+          "it": "La ricerca di partenza e arrivo ignora accenti, maiuscole e lettere speciali: pre trova Pré e boeuf trova Bœuf.",
+          "nl": "Het zoeken naar vertrek en bestemming negeert accenten, hoofdletters en speciale letters: pre vindt Pré en boeuf vindt Bœuf."
+        },
+        {
+          "en": "Hyphens and apostrophes can be typed as spaces: super chatel finds Super-Châtel, and apostrophes from a phone keyboard match too.",
+          "fr": "Les traits d'union et les apostrophes peuvent être tapés comme des espaces : super chatel trouve Super-Châtel, et les apostrophes du clavier du téléphone fonctionnent aussi.",
+          "es": "Los guiones y apóstrofos pueden escribirse como espacios: super chatel encuentra Super-Châtel, y los apóstrofos del teclado del móvil también funcionan.",
+          "it": "Trattini e apostrofi possono essere scritti come spazi: super chatel trova Super-Châtel, e anche gli apostrofi della tastiera del telefono funzionano.",
+          "nl": "Koppeltekens en apostroffen mogen als spaties worden getypt: super chatel vindt Super-Châtel, en apostroffen van een telefoontoetsenbord werken ook."
+        },
+        {
+          "en": "The lifts and slopes list filters the same way.",
+          "fr": "La liste des remontées et des pistes se filtre de la même façon.",
+          "es": "La lista de remontes y pistas se filtra de la misma manera.",
+          "it": "L'elenco di impianti e piste si filtra allo stesso modo.",
+          "nl": "De lijst met liften en pistes filtert op dezelfde manier."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25",
       "date": "2026-12-25",
       "summary": {

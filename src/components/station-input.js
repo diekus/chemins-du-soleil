@@ -1,11 +1,13 @@
 import { FLAGS } from '../countries.js';
 import { t } from '../i18n.js';
 import { ICONS } from '../icons.js';
+import { foldForSearch } from '../search-text.js';
 
 let _uid = 0;
 
 class StationInput extends HTMLElement {
   #stations  = [];
+  #folded    = new Map(); // key → foldForSearch(name), built once per `stations`
   #filtered  = [];
   #activeIdx = -1;
   #selectedId = null;
@@ -56,6 +58,7 @@ class StationInput extends HTMLElement {
    */
   set stations(list) {
     this.#stations = list ?? [];
+    this.#folded   = new Map(this.#stations.map(s => [s.key, foldForSearch(s.name)]));
   }
 
   /** Translated placeholder text — set by app.js and kept fresh on locale change. */
@@ -93,10 +96,11 @@ class StationInput extends HTMLElement {
   // ── Private ──────────────────────────────────────────────────────────────
 
   #onInput() {
-    const q = this.#el.value.trim().toLowerCase();
+    // Ignores case, accents, special letters and punctuation (search-text.js).
+    const q = foldForSearch(this.#el.value);
     this.#selectedId = null;
     this.#filtered   = q.length > 0
-      ? this.#stations.filter(s => s.name.toLowerCase().includes(q))
+      ? this.#stations.filter(s => this.#folded.get(s.key).includes(q))
       : [];
     this.#activeIdx = -1;
     this.#paint();
