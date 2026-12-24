@@ -145,6 +145,8 @@
 
   "routes.tabsLabel": "Rutas encontradas",
   "routes.tab": "Ruta {n}",
+  "routes.summaryMax": "Máx. {difficulty}",
+  "routes.summaryPrefer": "Preferencia: {difficulty}",
   "routes.emptyTitle": "Aún no hay ninguna ruta",
   "routes.emptyBody": "Busca en Inicio y tus rutas aparecerán aquí.",
   "routes.emptyAction": "Buscar una ruta",

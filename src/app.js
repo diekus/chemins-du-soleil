@@ -546,6 +546,7 @@ async function showRoutes(params) {
     : null;
 
   detailEl.nodes            = nodeMap;
+  detailEl.search           = { from: startId, to: endId, max: difficulty };
   detailEl.preferDifficulty = preference;
   detailEl.index            = routes && index < routes.length ? index : 0;
   detailEl.routes           = routes;

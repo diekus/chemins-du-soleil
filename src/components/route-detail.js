@@ -1,12 +1,12 @@
 import { ICONS } from '../icons.js';
-import { dedupeSteps, stepHTML, prefBadgeHTML, safetyNoteHTML } from '../route-view.js';
+import { dedupeSteps, stepHTML, prefBadgeHTML, safetyNoteHTML, DIFFICULTY_NAME_KEY } from '../route-view.js';
 import { loadLeaflet } from '../leaflet-loader.js';
 import { isOrientationSupported, requestOrientationPermission, getCompassHeading } from '../compass.js';
 import { t } from '../i18n.js';
 import { profilePoints, profileSummary } from '../altitude-profile.js';
 
 /**
- * The Routes tab's content: the routes found for one search, switched with
+ * The Routes tab's content: a summary of one search and the routes found, switched with
  * Route 1 | Route 2 | Route 3 tabs, each shown with its altitude graph, map
  * and steps. The map is Leaflet + OpenStreetMap tiles — see specs/mapping.md
  * for why.
@@ -42,6 +42,8 @@ class RouteDetail extends HTMLElement {
   #index            = 0;
   #nodes            = new Map();
   #preferDifficulty = null;
+  // { from, to, max } of the search shown (node ids, maximum difficulty), or null.
+  #search           = null;
   // null=no GPS attempt yet, 'waiting'=watching but no fix, 'denied'=no
   // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix
   // (plus stale: true when it predates the phone being locked).
@@ -71,6 +73,8 @@ class RouteDetail extends HTMLElement {
 
   set nodes(map) { this.#nodes = map instanceof Map ? map : new Map(); }
   set preferDifficulty(val) { this.#preferDifficulty = val || null; }
+  /** { from, to, max } (node ids, maximum difficulty) for the summary. Set before `routes`. */
+  set search(val) { this.#search = val ?? null; }
   /** { lat, lon } of the shared position for a "Meet up" route, or null. Set before `routes`. */
   set meetPoint(val) { this.#meetPoint = val ?? null; }
 
@@ -559,12 +563,15 @@ class RouteDetail extends HTMLElement {
       </div>
     `;
 
-    // The route tabs are the page's header, first in the DOM so keyboard
+    // The search summary and route tabs are the page's header, first in the DOM so keyboard
     // focus reaches them before any map control. The altitude graph travels
     // with the map (it's pinned beside the route on wide screens, see
     // layout.css); offline there's no map, so it heads the route instead.
     return `
-      ${this.#tabsHTML()}
+      <div class="detail-route-header">
+        ${this.#summaryHTML()}
+        ${this.#tabsHTML()}
+      </div>
 
       ${mapSection}
 
@@ -615,9 +622,34 @@ class RouteDetail extends HTMLElement {
         aria-selected="${i === cur}"
         aria-controls="detail-route-panel"
         tabindex="${i === cur ? 0 : -1}">${t('routes.tab', { n: i + 1 })}</button>`).join('');
+    return `<div class="detail-route-tabs" role="tablist" aria-label="${t('routes.tabsLabel')}">${tabs}</div>`;
+  }
+
+  /**
+   * What was searched: "Morzine → Champéry", then the maximum and (if any)
+   * preferred difficulty. An arrow rather than "from A to B", since French,
+   * Spanish and Italian prepositions depend on the place name. Difficulties
+   * come from a link anyone can write, so only known ones are shown.
+   */
+  #summaryHTML() {
+    const from = this.#nodes.get(this.#search?.from)?.name;
+    const to   = this.#meetPoint ? t('meet.sharedLocation') : this.#nodes.get(this.#search?.to)?.name;
+    if (!from || !to) return '';
+
+    const part = (key, d) => Object.hasOwn(DIFFICULTY_NAME_KEY, d ?? '')
+      ? `<span class="detail-summary-part"><span class="diff-dot" data-d="${d}" aria-hidden="true"></span>${t(key, { difficulty: t(DIFFICULTY_NAME_KEY[d]) })}</span>`
+      : '';
+    const parts = [
+      part('routes.summaryMax', this.#search.max),
+      part('routes.summaryPrefer', this.#preferDifficulty),
+    ].filter(Boolean).join(' <span aria-hidden="true">·</span> ');
+
     return `
-      <div class="detail-route-header">
-        <div class="detail-route-tabs" role="tablist" aria-label="${t('routes.tabsLabel')}">${tabs}</div>
+      <div class="detail-summary">
+        <h2 class="detail-summary-ends" aria-label="${t('home.fromLabel')}: ${from}. ${t('home.toLabel')}: ${to}">
+          <span>${from}</span> <span class="detail-summary-arrow">${ICONS.arrowRight}</span> <span>${to}</span>
+        </h2>
+        ${parts ? `<p class="detail-summary-difficulty">${parts}</p>` : ''}
       </div>`;
   }
 
@@ -672,8 +704,11 @@ class RouteDetail extends HTMLElement {
     `;
   }
 
+  // The summary goes without .detail-route-header here: foldable.css pins that
+  // strip to a segment, while this message stays in the normal flow.
   #noRouteHTML() {
     return `
+      ${this.#summaryHTML()}
       <div class="no-route" role="status">
         <span class="no-route-icon" aria-hidden="true">${ICONS.ski}</span>
         <p class="no-route-title">${t('route.noRouteTitle')}</p>

@@ -1521,13 +1521,39 @@ route-detail { display: block; }
 .routes-empty p { color: var(--color-text-secondary); }
 .routes-empty-action { width: auto; text-decoration: none; }
 
-/* Route 1 | 2 | 3: the Routes tab's header strip, spanning the full width of
+/* Search summary and Route 1 | 2 | 3: the Routes tab's header strip, spanning the full width of
    its content (both columns on wide screens, see layout.css). Underlined
    tabs on one shared baseline, rather than pills, so the strip reads as the
    page's header and not as a control inside one column. */
 .detail-route-header {
   margin-bottom: var(--sp-6);
   border-bottom: 1px solid var(--color-border);
+}
+/* What was searched, above the tabs. Long names wrap; only the foldable
+   postures shorten them (foldable.css). */
+.detail-summary { padding-bottom: var(--sp-2); }
+.detail-summary-ends {
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.detail-summary-arrow { color: var(--color-text-secondary); }
+.detail-summary-arrow svg {
+  display: inline-block;
+  width: 1.125rem;
+  height: 1.125rem;
+  vertical-align: -0.1875rem;
+}
+.detail-summary-difficulty {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-secondary);
+}
+.detail-summary-part { white-space: nowrap; }
+.detail-summary-part .diff-dot {
+  display: inline-block;
+  margin-right: var(--sp-1);
 }
 .detail-route-tabs {
   display: flex;

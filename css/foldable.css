@@ -64,12 +64,39 @@
   }
   #view-routes .detail-profile { flex-shrink: 0; }
 
-  /* Route 1 | 2 | 3 header: pinned at the top of the route panel's segment
-     (set per posture below), with the panel itself starting below it. One
-     row of tabs: 48px tab + the strip's 1px baseline. No header (a single
-     route) → no offset. */
-  #view-routes route-detail { --route-header-h: 0px; }
-  #view-routes route-detail:has(.detail-route-header) { --route-header-h: 49px; }
+  /* Search summary + Route 1 | 2 | 3 header: pinned at the top of the route
+     panel's segment (set per posture below), with the panel itself starting
+     below it. Its height must be known, so the summary is held to one line
+     of stations (1.5rem, long names shortened) and one of difficulties
+     (1.25rem) plus 0.75rem of padding; rem, so it follows the text size.
+     Then the strip's 1px baseline, and 48px of tabs unless there's only a
+     single route. */
+  #view-routes route-detail {
+    --summary-h: 3.5rem;
+    --route-header-h: calc(var(--summary-h) + 1px);
+  }
+  #view-routes route-detail:has(.detail-route-tabs) { --route-header-h: calc(var(--summary-h) + 49px); }
+  #view-routes .detail-route-header .detail-summary {
+    height: var(--summary-h);
+    padding: 0.5rem 0 0.25rem;
+    overflow: hidden;
+  }
+  #view-routes .detail-route-header .detail-summary-ends {
+    display: flex;
+    gap: var(--sp-1);
+  }
+  #view-routes .detail-route-header .detail-summary-ends > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #view-routes .detail-route-header .detail-summary-arrow { flex-shrink: 0; }
+  #view-routes .detail-route-header .detail-summary-difficulty {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   #view-routes .detail-route-header {
     position: fixed;
     height: var(--route-header-h);
