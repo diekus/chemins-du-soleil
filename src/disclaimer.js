@@ -65,6 +65,33 @@ function render() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
 }
 
+/**
+ * Whether we arrived here from the app itself (e.g. the route safety note).
+ * The app keeps the open route / Meet up position only in its URL hash and
+ * search results only in memory, so returning via plain `index.html` would
+ * lose them.
+ */
+function cameFromApp() {
+  if (!document.referrer || history.length < 2) return false;
+  try {
+    const ref = new URL(document.referrer);
+    return ref.origin === location.origin && (ref.pathname === '/' || ref.pathname.endsWith('/index.html'));
+  } catch {
+    return false;
+  }
+}
+
+// "Back to the app" goes back in history when we came from the app, so the
+// route or Meet up the user was on comes back, which matters in an installed
+// app with no browser back button. Otherwise the link's own href (index.html)
+// applies. Delegated, since render() replaces the link.
+main.addEventListener('click', e => {
+  if (!e.target.closest('.back-link a') || !cameFromApp()) return;
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  history.back();
+});
+
 render();
 trackView('/disclaimer');
 window.addEventListener('localechange', render);
