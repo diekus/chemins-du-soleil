@@ -1504,37 +1504,44 @@ route-detail { display: block; }
 .routes-empty p { color: var(--color-text-secondary); }
 .routes-empty-action { width: auto; text-decoration: none; }
 
-.detail-top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
+/* Route 1 | 2 | 3: the Routes tab's header strip, spanning the full width of
+   its content (both columns on wide screens, see layout.css). Underlined
+   tabs on one shared baseline, rather than pills, so the strip reads as the
+   page's header and not as a control inside one column. */
+.detail-route-header {
+  margin-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--color-border);
 }
-
 .detail-route-tabs {
   display: flex;
   gap: var(--sp-2);
-  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .detail-route-tab {
-  min-height: 44px;
+  flex: 0 0 auto;
+  min-height: 48px;
   padding: 0 var(--sp-4);
+  margin-bottom: -1px;
   font-family: var(--font);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: var(--fw-semibold);
-  color: var(--color-text);
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  border-radius: var(--r-pill);
+  color: var(--color-text-secondary);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
   cursor: pointer;
 }
+.detail-route-tab:hover { color: var(--color-text); }
 .detail-route-tab[aria-selected="true"] {
-  color: var(--color-background);
-  background: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+  border-bottom-color: var(--color-text);
 }
 .detail-route-tab:focus-visible {
   outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: -3px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
 }
 
 .detail-profile {
@@ -1588,20 +1595,13 @@ route-detail { display: block; }
 .profile-counts { font-weight: var(--fw-semibold); }
 .profile-note { font-size: 0.75rem; color: var(--color-text-secondary); }
 
-/* Phones: route tabs and the graph sit above the map. They live at the top of
-   .detail-body (where wide screens and the foldable postures want them, beside
-   the map), so here .detail-body steps aside and its children join
-   route-detail's own column, the top block first. Foldable postures pin the
-   map and .detail-body themselves (foldable.css), so they're left out. */
+/* Phones: the altitude graph sits above the map. It lives at the end of
+   .detail-map-section (below the map, where wide screens want it), so here
+   it's moved up visually; it has nothing focusable, so focus order is
+   unaffected. Foldable postures lay the map section out themselves
+   (foldable.css), so they're left out. */
 @media (max-width: 899.98px) and (not (device-posture: folded)) {
-  route-detail:has(.detail-top) {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-6);
-  }
-  route-detail .detail-body { display: contents; }
-  route-detail .detail-top { order: -1; }
-  route-detail .detail-map-section { margin-bottom: 0; }
+  route-detail .detail-profile { order: -1; margin-bottom: var(--sp-4); }
 }
 
 .detail-back {
@@ -1633,19 +1633,16 @@ route-detail { display: block; }
   text-align: center;
 }
 
-/* Map section: a bordered card (matching .detail-card) plus the size-toggle
-   button beneath it. Stacks above .detail-body on mobile; sits side by side
-   with it on wide screens (see the :has(.detail-map-card) flex-row rule in
-   layout.css). */
+/* Map section: a bordered card (matching .detail-card), the size-toggle
+   button beneath it and the altitude graph. Stacks above .detail-body on
+   phones (graph moved above the map, see the phone rule above); on wide
+   screens it's the pinned left column (see the :has(.detail-map-card) grid
+   in layout.css). */
 .detail-map-section {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
   margin-bottom: var(--sp-6);
-}
-@media (min-width: 900px) {
-  .detail-map-section { flex: 1 1 45%; min-width: 0; margin-bottom: 0; }
-  .detail-body { flex: 1 1 55%; min-width: 0; margin-top: 0; }
 }
 
 .detail-map-card {

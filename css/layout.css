@@ -306,15 +306,85 @@ body { padding-bottom: 112px; }
     margin-inline: auto;
   }
 
-  /* Wide enough to show the map, it sits side by side with the route
-     details instead of stacked above them — see .detail-map-section in
-     components.css. Scoped to :has(.detail-map-card) so the offline state
-     (no map, see route-detail.js) keeps the plain single narrow column above
-     instead. */
-  #view-routes route-detail:has(.detail-map-card) {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-6);
-    max-width: 1040px;
+  /* Wide enough to show the map: two columns under the route tabs header,
+     the map with the altitude graph below it on the left, the route on the
+     right. The page itself doesn't scroll — the body becomes a flex column
+     exactly one dynamic viewport tall, the Routes section takes whatever the
+     header leaves (so no header height needs hard-coding, and the header
+     never goes compact here), the left column fills it and only the route
+     column scrolls. Scoped to :has(.detail-map-card) so the offline state,
+     the empty state and the no-route messages (no map) keep the plain
+     narrow column, the page scroll and the footer. Foldable postures pin
+     these panels themselves (foldable.css), so they're left out. */
+  @media not (device-posture: folded) {
+    body:has(#view-routes:not([hidden]) .detail-map-card) {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    /* The disclaimer stays reachable from the safety note under the route;
+       privacy and install links are in the footer on every other tab. */
+    body:has(#view-routes:not([hidden]) .detail-map-card) .app-footer { display: none; }
+
+    #view-routes:has(.detail-map-card) {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    #view-routes:has(.detail-map-card) .app-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding-bottom: var(--sp-6);
+    }
+
+    #view-routes route-detail:has(.detail-map-card) {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: var(--sp-6);
+      max-width: 1040px;
+    }
+    #view-routes route-detail:has(.detail-map-card) .detail-route-header {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    #view-routes route-detail:has(.detail-map-card) .detail-map-section {
+      grid-column: 1;
+      grid-row: 2;
+      min-height: 0;
+      margin: 0;
+      gap: var(--sp-4);
+    }
+    /* The map takes every pixel the graph doesn't; the large/small toggle no
+       longer applies, so both states are overridden and the button hidden. */
+    #view-routes route-detail:has(.detail-map-card) .detail-map-card,
+    #view-routes route-detail:has(.detail-map-card) .detail-map-card--large,
+    #view-routes route-detail:has(.detail-map-card) .detail-map-card--small {
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 120px;
+    }
+    #view-routes route-detail:has(.detail-map-card) .detail-map-size-toggle { display: none; }
+    #view-routes route-detail:has(.detail-map-card) .detail-profile { flex-shrink: 0; }
+
+    /* The route column scrolls on its own. Its children keep their natural
+       height (flex-shrink: 0) — the step card's own overflow:hidden would
+       otherwise let flexbox squash it inside the column instead of the
+       column scrolling (same fix as foldable.css). */
+    #view-routes route-detail:has(.detail-map-card) .detail-body {
+      grid-column: 2;
+      grid-row: 2;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: var(--sp-1);
+    }
+    #view-routes route-detail:has(.detail-map-card) .detail-body > * { flex-shrink: 0; }
   }
 }

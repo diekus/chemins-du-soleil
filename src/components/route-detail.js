@@ -50,6 +50,11 @@ class RouteDetail extends HTMLElement {
   #map              = null; // Leaflet map instance for the currently rendered route, if loaded
   #youAreHereMarker = null;
   #rotor            = null; // oversized div Leaflet actually renders into — see #initMap
+  // Watches the map card's box once a map is mounted, so the map is rebuilt
+  // whenever the card changes size for any reason — see #watchMapCard().
+  #cardObserver     = null;
+  #cardSize         = null; // { w, h } the current map was built for
+  #cardResizeTimer  = null;
   #compassActive    = false;
   #orientationHandler = null;
   #pendingHeading   = null;
@@ -199,6 +204,33 @@ class RouteDetail extends HTMLElement {
     }
     this.#rotor            = null;
     this.#youAreHereMarker = null;
+    this.#cardObserver?.disconnect();
+    this.#cardObserver = null;
+    clearTimeout(this.#cardResizeTimer);
+  }
+
+  /**
+   * Rebuilds the map when its card's box changes: the window or the browser's
+   * toolbars changing the visible height (the wide layout fills the dynamic
+   * viewport, see layout.css), crossing the 900px breakpoint, the large/small
+   * toggle, or a foldable posture change. Rebuilt rather than patched with
+   * invalidateSize(), because the compass rotor is sized from the card's
+   * diagonal when the map is built (see #initMap). Debounced, so a drag-resize
+   * or the toggle's height transition rebuilds once, at the end.
+   */
+  #watchMapCard(card, size) {
+    this.#cardSize = size;
+    this.#cardObserver = new ResizeObserver(() => {
+      clearTimeout(this.#cardResizeTimer);
+      this.#cardResizeTimer = setTimeout(() => {
+        const w = card.offsetWidth, h = card.offsetHeight;
+        if (!this.#map || !this.#route || !card.isConnected) return;
+        if (Math.abs(w - this.#cardSize.w) < 2 && Math.abs(h - this.#cardSize.h) < 2) return;
+        this.#teardownMap();
+        this.#initMap(this.#route);
+      }, 150);
+    });
+    this.#cardObserver.observe(card);
   }
 
   /** Swaps the map card between its 'large' and 'small' heights. */
@@ -216,13 +248,8 @@ class RouteDetail extends HTMLElement {
       toggleBtn.setAttribute('aria-expanded', String(this.#mapSize === 'large'));
     }
 
-    // The card's own footprint just changed size — rebuild the map rather
-    // than trying to patch it in place, so Leaflet recalculates its tile
-    // grid and the compass rotor (sized off the card's diagonal, see
-    // #initMap) recomputes for the new dimensions instead of staying sized
-    // for the old ones.
-    this.#teardownMap();
-    this.#initMap(this.#route);
+    // The card's height now transitions to its new size; #watchMapCard()
+    // rebuilds the map once it settles.
   }
 
   // ── Map ───────────────────────────────────────────────────────────────────
@@ -273,6 +300,8 @@ class RouteDetail extends HTMLElement {
     rotor.style.height = `${size}px`;
     container.appendChild(rotor);
     this.#rotor = rotor;
+    const card = container.closest('.detail-map-card');
+    if (card) this.#watchMapCard(card, { w: card.offsetWidth, h: card.offsetHeight });
 
     const map = L.map(rotor, { scrollWheelZoom: false, zoomControl: false, attributionControl: false });
 
@@ -493,6 +522,7 @@ class RouteDetail extends HTMLElement {
       ? displaySteps.filter(s => s.difficulty === this.#preferDifficulty).length
       : 0;
     const prefBadge = prefBadgeHTML(this.#preferDifficulty, prefCount);
+    const profile   = this.#profileHTML(route);
 
     // Offline, there's no map to show — the tile imagery needs a live
     // connection regardless of whether Leaflet itself happens to be cached
@@ -524,17 +554,22 @@ class RouteDetail extends HTMLElement {
         <button type="button" class="detail-map-size-toggle btn-text" aria-expanded="${this.#mapSize === 'large'}">
           ${this.#mapSize === 'large' ? t('detail.showSmallerMap') : t('detail.showLargerMap')}
         </button>
+
+        ${profile}
       </div>
     `;
 
+    // The route tabs are the page's header, first in the DOM so keyboard
+    // focus reaches them before any map control. The altitude graph travels
+    // with the map (it's pinned beside the route on wide screens, see
+    // layout.css); offline there's no map, so it heads the route instead.
     return `
+      ${this.#tabsHTML()}
+
       ${mapSection}
 
       <div class="detail-body">
-        <div class="detail-top">
-          ${this.#tabsHTML()}
-          ${this.#profileHTML(route)}
-        </div>
+        ${offline ? profile : ''}
 
         ${!offline && COMPASS_AVAILABLE ? '<p class="detail-compass-status" role="status" aria-live="polite"></p>' : ''}
 
@@ -580,7 +615,10 @@ class RouteDetail extends HTMLElement {
         aria-selected="${i === cur}"
         aria-controls="detail-route-panel"
         tabindex="${i === cur ? 0 : -1}">${t('routes.tab', { n: i + 1 })}</button>`).join('');
-    return `<div class="detail-route-tabs" role="tablist" aria-label="${t('routes.tabsLabel')}">${tabs}</div>`;
+    return `
+      <div class="detail-route-header">
+        <div class="detail-route-tabs" role="tablist" aria-label="${t('routes.tabsLabel')}">${tabs}</div>
+      </div>`;
   }
 
   /**

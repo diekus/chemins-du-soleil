@@ -3,8 +3,8 @@
    query. Both the posture and the segment geometry are native CSS features
    (Device Posture API, CSS Viewport Segments), so the layout itself needs no
    JavaScript and has zero effect on any device that doesn't match one of
-   them exactly. (route-detail.js only listens for these same queries to
-   rebuild its Leaflet map once the map card's box changes size.) See
+   them exactly. (route-detail.js rebuilds its Leaflet map whenever the map
+   card's box changes size, folding included.) See
    specs/2026-09-28-foldable-support/ for the full spec and the decisions
    behind this approach.
 
@@ -52,12 +52,31 @@
   }
 
   /* The large/small toggle no longer applies — the map fills whatever
-     space its segment has left either way — so both states are overridden
-     to the same height and the toggle button itself is hidden. */
+     space its segment has left after the altitude graph below it — so both
+     states are overridden to the same flexible height and the toggle
+     button itself is hidden. */
   #view-routes .detail-map-card,
   #view-routes .detail-map-card--large,
   #view-routes .detail-map-card--small {
-    height: 100%;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+  #view-routes .detail-profile { flex-shrink: 0; }
+
+  /* Route 1 | 2 | 3 header: pinned at the top of the route panel's segment
+     (set per posture below), with the panel itself starting below it. One
+     row of tabs: 48px tab + the strip's 1px baseline. No header (a single
+     route) → no offset. */
+  #view-routes route-detail { --route-header-h: 0px; }
+  #view-routes route-detail:has(.detail-route-header) { --route-header-h: 49px; }
+  #view-routes .detail-route-header {
+    position: fixed;
+    height: var(--route-header-h);
+    margin: 0;
+    padding: 0 var(--sp-4);
+    background: var(--color-background);
+    z-index: 45;
   }
   #view-routes .detail-map-size-toggle {
     display: none;
@@ -100,6 +119,17 @@
     z-index: 30;
   }
 
+  /* The top segment is short, so the graph below the map is drawn compact
+     (its scale, counts and note stay) to leave the map most of the room. */
+  #view-routes .detail-profile { padding: var(--sp-2) var(--sp-3); gap: var(--sp-1); }
+  #view-routes .profile-chart { height: 56px; }
+
+  #view-routes .detail-route-header {
+    left: 0;
+    right: 0;
+    top: env(viewport-segment-top 0 1, 50%);
+  }
+
   /* tab-bar is *not* relocated on this tab (out of scope for phase 1 — see
      requirements.md), so it keeps floating over the bottom-right of the
      screen exactly as it does today. Bottom padding here reuses the same
@@ -110,8 +140,8 @@
     position: fixed;
     left: 0;
     right: 0;
-    top: env(viewport-segment-top 0 1, 50%);
-    height: env(viewport-segment-height 0 1, 50%);
+    top: calc(env(viewport-segment-top 0 1, 50%) + var(--route-header-h));
+    height: calc(env(viewport-segment-height 0 1, 50%) - var(--route-header-h));
     margin: 0;
     padding: var(--sp-4) var(--sp-4) calc(112px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
@@ -153,11 +183,17 @@
     z-index: 30;
   }
 
+  #view-routes .detail-route-header {
+    left: env(viewport-segment-left 1 0, 50%);
+    width: env(viewport-segment-width 1 0, 50%);
+    top: var(--fold-header-h);
+  }
+
   #view-routes .detail-body {
     position: fixed;
     left: env(viewport-segment-left 1 0, 50%);
     width: env(viewport-segment-width 1 0, 50%);
-    top: var(--fold-header-h);
+    top: calc(var(--fold-header-h) + var(--route-header-h));
     bottom: 0;
     margin: 0;
     padding: var(--sp-4) var(--sp-4) calc(var(--fold-tab-clearance) + env(safe-area-inset-bottom, 0px));

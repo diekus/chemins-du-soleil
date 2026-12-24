@@ -4,6 +4,40 @@
   },
   "releases": [
     {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "On tablets and computers, the map and altitude graph now stay in view while you scroll through the route.",
+        "fr": "Sur tablette et ordinateur, la carte et le profil d'altitude restent désormais visibles pendant que vous faites défiler l'itinéraire.",
+        "es": "En tabletas y ordenadores, el mapa y el perfil de altitud ahora siguen a la vista mientras te desplazas por la ruta.",
+        "it": "Su tablet e computer, la mappa e il profilo altimetrico ora restano visibili mentre scorri il percorso.",
+        "nl": "Op tablets en computers blijven de kaart en het hoogteprofiel nu in beeld terwijl je door de route scrolt."
+      },
+      "changes": [
+        {
+          "en": "Route 1, 2 and 3 now sit across the top of the Routes tab, like a header.",
+          "fr": "Les onglets Itinéraire 1, 2 et 3 sont désormais en haut de l'onglet Itinéraires, comme un en-tête.",
+          "es": "Ruta 1, 2 y 3 están ahora en la parte superior de la pestaña Rutas, como una cabecera.",
+          "it": "Percorso 1, 2 e 3 ora si trovano in cima alla scheda Percorsi, come un'intestazione.",
+          "nl": "Route 1, 2 en 3 staan nu bovenaan het tabblad Routes, als een kop."
+        },
+        {
+          "en": "On wide screens, the altitude graph is under the map, and both fill the height of the window.",
+          "fr": "Sur les grands écrans, le profil d'altitude est sous la carte, et les deux occupent toute la hauteur de la fenêtre.",
+          "es": "En pantallas anchas, el perfil de altitud está debajo del mapa y ambos ocupan toda la altura de la ventana.",
+          "it": "Sugli schermi larghi, il profilo altimetrico è sotto la mappa ed entrambi occupano tutta l'altezza della finestra.",
+          "nl": "Op brede schermen staat het hoogteprofiel onder de kaart en vullen ze samen de hoogte van het venster."
+        },
+        {
+          "en": "A long route scrolls on its own beside them.",
+          "fr": "Un long itinéraire défile seul à côté d'eux.",
+          "es": "Una ruta larga se desplaza por sí sola a su lado.",
+          "it": "Un percorso lungo scorre da solo accanto a loro.",
+          "nl": "Een lange route scrolt apart ernaast."
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-4",
       "date": "2026-12-24",
       "summary": {
