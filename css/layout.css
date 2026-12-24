@@ -266,28 +266,17 @@ body { padding-bottom: 112px; }
 
   #view-resorts .app-main { max-width: 1080px; }
 
-  /* Home widens too, so multiple route results can sit side by side (see
-     .result-cards in components.css) — but the search form itself stays a
-     narrow, centred column rather than stretching edge to edge. */
-  #view-home .app-main { max-width: 1080px; }
-  #view-home location-gate,
-  #view-home weather-hero,
-  #view-home .search-panel {
-    width: 100%;
-    max-width: 480px;
-    margin-inline: auto;
-  }
 
   /* .app-main itself is capped at 480px by default (see the base rule
      above) — needs its own override here, same as resorts/home above, or
      route-detail's own wider max-width below has no room to take effect. */
-  #view-route-detail .app-main { max-width: 1040px; }
+  #view-routes .app-main { max-width: 1040px; }
 
   /* A single route's own page reads as one narrow column, like the search
      form, rather than stretching edge to edge like the multi-card grid —
      except when there's a map to show (see below), which gets a wider,
      two-column treatment instead. */
-  #view-route-detail route-detail {
+  #view-routes route-detail {
     display: block;
     width: 100%;
     max-width: 480px;
@@ -299,7 +288,7 @@ body { padding-bottom: 112px; }
      components.css. Scoped to :has(.detail-map-card) so the offline state
      (no map, see route-detail.js) keeps the plain single narrow column above
      instead. */
-  #view-route-detail route-detail:has(.detail-map-card) {
+  #view-routes route-detail:has(.detail-map-card) {
     display: flex;
     align-items: flex-start;
     gap: var(--sp-6);

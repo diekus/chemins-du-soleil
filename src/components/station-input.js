@@ -74,6 +74,19 @@ class StationInput extends HTMLElement {
     return this.#stations.find(s => s.key === this.#selectedId) ?? null;
   }
 
+  /**
+   * Choose an option programmatically (e.g. swapping start and destination),
+   * or clear the field with null. Fires no `change` event. An item that isn't
+   * one of `stations` clears the field rather than showing something
+   * routing can't use.
+   */
+  set selection(item) {
+    const station = item ? this.#stations.find(s => s.key === item.key) ?? null : null;
+    this.#selectedId = station?.key ?? null;
+    if (this.#el) this.#el.value = station ? `${FLAGS[station.country] ?? ''} ${station.name}` : '';
+    if (this.#lb) this.#close();
+  }
+
   get #el() { return this.querySelector('.si-input'); }
   get #lb() { return this.querySelector('.si-listbox'); }
 

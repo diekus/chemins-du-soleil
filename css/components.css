@@ -12,6 +12,13 @@ tab-bar {
   display: inline-flex;
   gap: var(--sp-1);
   padding: var(--sp-2);
+  /* Never wider than the screen. With five tabs at very large text sizes on a
+     narrow phone they can't all fit, so the bar scrolls sideways instead of
+     running off both edges (words stay whole). */
+  max-width: calc(100vw - var(--sp-4));
+  box-sizing: border-box;
+  overflow-x: auto;
+  scrollbar-width: none;
   border: 1px solid var(--color-border);
   border-radius: var(--r-pill);
   background: var(--color-background);
@@ -37,9 +44,23 @@ tab-bar {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
+/* Five tabs on the narrowest phones: tighter spacing so they still fit. */
+@media (max-width: 419.98px) {
+  tab-bar { gap: 0; padding: var(--sp-1); }
+  .tab-bar-item { padding: var(--sp-2) var(--sp-2); }
+}
+@media (max-width: 339.98px) {
+  .tab-bar-item { padding: var(--sp-2) var(--sp-1); }
+}
+
 .tab-bar-icon  { display: block; line-height: 1; }
 .tab-bar-icon svg { width: 1.25rem; height: 1.25rem; display: block; }
-.tab-bar-label { font-size: 0.6875rem; font-weight: var(--fw-semibold); }
+.tab-bar-label {
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  text-align: center;
+}
 
 .tab-bar-item:hover                 { background: var(--color-surface); }
 .tab-bar-item[aria-selected="true"] { color: var(--color-primary); background: var(--color-accent); }
@@ -760,6 +781,70 @@ resort-conditions-list { display: block; }
   }
 }
 
+/* ── Start/destination box (Home) ─────────────────────────────────────────── */
+/* Two station fields in one bordered box, a hairline between them and the
+   swap button on the right over that line. No overflow clipping, so each
+   field's suggestion list can still drop out of the box. */
+.route-ends {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  transition: border-color 0.15s;
+}
+.route-ends:focus-within { border-color: var(--color-primary); }
+
+.route-end {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* Right padding keeps text clear of the swap button. */
+  padding: var(--sp-3) calc(44px + var(--sp-3) * 2) var(--sp-3) var(--sp-4);
+  cursor: text;
+}
+.route-end + .route-end { border-top: 1px solid var(--color-border); }
+
+.route-end-label {
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-secondary);
+}
+
+.route-ends station-input .si-input {
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.route-ends station-input .si-listbox { top: calc(100% + var(--sp-3) + 4px); }
+
+.route-swap {
+  position: absolute;
+  right: var(--sp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.route-swap svg { width: 20px; height: 20px; }
+.route-swap:hover { border-color: var(--color-text-secondary); }
+.route-swap:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* ── station-input ─────────────────────────────────────────────────────────── */
 station-input {
   display: block;
@@ -840,15 +925,87 @@ station-input .si-sr {
   white-space: nowrap;
 }
 
-/* ── difficulty-selector / preference-selector / settings-panel ────────────── */
+/* ── difficulty-selector / preference-selector (segmented-control.js) ──────── */
 difficulty-selector,
-preference-selector,
+preference-selector {
+  display: block;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(var(--segments), minmax(0, 1fr));
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.segment {
+  position: relative;
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  line-height: 1.15;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.segment + .segment { border-left: 1px solid var(--color-border); }
+
+.segment-label {
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.segment-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  /* A faint ring keeps the black dot visible on the dark selected part. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent);
+}
+.segment-dot[data-d="green"] { background: var(--color-slope-green); }
+.segment-dot[data-d="blue"]  { background: var(--color-slope-blue); }
+.segment-dot[data-d="red"]   { background: var(--color-slope-red); }
+.segment-dot[data-d="black"] { background: var(--color-slope-black); }
+
+.segment[aria-checked="true"] {
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: var(--fw-bold);
+}
+.segment[aria-checked="true"] + .segment,
+.segment + .segment[aria-checked="true"] { border-left-color: var(--color-text); }
+
+.segment[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.segment:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+  .segment[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .segment[aria-disabled="true"] { color: GrayText; opacity: 1; }
+}
+
+/* ── settings-panel ───────────────────────────────────────────────────────── */
 settings-panel {
   display: block;
 }
 
-difficulty-selector select,
-preference-selector select,
 settings-panel select,
 .setup-lang select {
   width: 100%;
@@ -865,16 +1022,12 @@ settings-panel select,
   appearance: none;
   transition: border-color 0.15s;
 }
-difficulty-selector select:focus,
-preference-selector select:focus,
 settings-panel select:focus,
 .setup-lang select:focus { border-color: var(--color-primary); }
 
 /* Forced-colours mode drops background images, which would leave no
    dropdown affordance: fall back to the native arrow there. */
 @media (forced-colors: active) {
-  difficulty-selector select,
-  preference-selector select,
   settings-panel select,
   .setup-lang select {
     appearance: auto;
@@ -1142,80 +1295,10 @@ whats-new-card[hidden] { display: none; }
 .whats-new-link:focus-visible,
 .whats-new-close:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
-/* ── search-summary (collapsed find-route bar) ───────────────────────────────── */
-.search-summary {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
-  margin-bottom: var(--sp-4);
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--r-md);
-  font-family: var(--font);
-  color: var(--color-text);
-  cursor: pointer;
-  text-align: left;
-  transition: border-color 0.15s;
-}
-.search-summary:hover,
-.search-summary:focus-visible { border-color: var(--color-primary); }
-
-.search-summary-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.search-summary-route {
-  font-weight: var(--fw-semibold);
-  font-size: 0.9375rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.search-summary-pref {
-  font-size: 0.8125rem;
-  color: var(--color-text-secondary);
-}
-
-.search-summary[hidden] { display: none; }
-
-/* ── route-result ──────────────────────────────────────────────────────────── */
-route-result { display: block; }
-
-.result-cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  list-style: none;
-}
-
+/* ── Route card (Routes tab) ───────────────────────────────────────────────── */
 .route-card {
   border-radius: var(--r-lg);
   overflow: hidden;
-}
-
-.route-card-btn {
-  display: block;
-  width: 100%;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.route-card-btn:hover { background: var(--color-background); }
-.route-card-btn:focus-visible {
-  outline: 2px solid var(--color-slope-blue);
-  outline-offset: -2px;
 }
 
 .route-card-header {
@@ -1393,11 +1476,6 @@ route-result { display: block; }
 }
 
 /* ── Loading skeleton ──────────────────────────────────────────────────────── */
-.loading-cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
 .skeleton-card {
   height: 140px;
   background: var(--color-surface);
@@ -1412,6 +1490,119 @@ route-result { display: block; }
 
 /* ── route-detail ─────────────────────────────────────────────────────────── */
 route-detail { display: block; }
+
+/* ── Routes tab: empty state, route tabs, altitude graph ──────────────────── */
+.routes-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-1);
+}
+.routes-empty[hidden] { display: none; }
+.routes-empty-title { font-size: 1.25rem; font-weight: var(--fw-bold); }
+.routes-empty p { color: var(--color-text-secondary); }
+.routes-empty-action { width: auto; text-decoration: none; }
+
+.detail-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.detail-route-tabs {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.detail-route-tab {
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+.detail-route-tab[aria-selected="true"] {
+  color: var(--color-background);
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+.detail-route-tab:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.detail-profile {
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.profile-chart {
+  display: block;
+  width: 100%;
+  height: 110px;
+  overflow: visible;
+}
+.profile-area { fill: var(--color-surface); }
+.profile-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.profile-line[data-d="green"] { stroke: var(--color-slope-green); }
+.profile-line[data-d="blue"]  { stroke: var(--color-slope-blue); }
+.profile-line[data-d="red"]   { stroke: var(--color-slope-red); }
+.profile-line[data-d="black"] { stroke: var(--color-slope-black); }
+/* Lifts: dashed and neutral, as on the map. The black-piste colour stays
+   readable in dark mode because pistes keep a solid line. */
+.profile-line[data-d="lift"] {
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.profile-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+.profile-scale strong { color: var(--color-text); font-weight: var(--fw-bold); }
+.profile-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.875rem;
+}
+.profile-counts { font-weight: var(--fw-semibold); }
+.profile-note { font-size: 0.75rem; color: var(--color-text-secondary); }
+
+/* Phones: route tabs and the graph sit above the map. They live at the top of
+   .detail-body (where wide screens and the foldable postures want them, beside
+   the map), so here .detail-body steps aside and its children join
+   route-detail's own column, the top block first. Foldable postures pin the
+   map and .detail-body themselves (foldable.css), so they're left out. */
+@media (max-width: 899.98px) and (not (device-posture: folded)) {
+  route-detail:has(.detail-top) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+  route-detail .detail-body { display: contents; }
+  route-detail .detail-top { order: -1; }
+  route-detail .detail-map-section { margin-bottom: 0; }
+}
 
 .detail-back {
   display: inline-flex;
@@ -1460,7 +1651,7 @@ route-detail { display: block; }
 .detail-map-card {
   position: relative;
   /* Establishes a stacking context so Leaflet's own internal z-indices
-     (its controls alone go up to ~1000 — see .detail-back-floating below)
+     (its controls alone go up to ~1000)
      are contained here rather than leaking out to compete with the sticky
      header/tab-bar when this card scrolls past it. overflow:hidden only
      clips geometry, it does nothing to contain z-index on its own. */
@@ -1502,31 +1693,6 @@ route-detail { display: block; }
   transition: transform 0.2s linear;
 }
 
-.detail-back-floating {
-  position: absolute;
-  top: var(--sp-4);
-  left: var(--sp-4);
-  /* Leaflet's own controls (in .detail-map, a sibling) go up to z-index
-     ~1000 and — since neither element establishes an isolated stacking
-     context — compete directly with this one, so this must clear that. */
-  z-index: 1010;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  transition: background 0.15s ease;
-}
-.detail-back-floating svg { width: 1.25rem; height: 1.25rem; display: block; }
-.detail-back-floating:hover { background: var(--color-background); }
-.detail-back-floating:focus-visible {
-  outline: 2px solid var(--color-slope-blue);
-  outline-offset: 2px;
-}
 
 /* Custom zoom control — replaces Leaflet's built-in one, which anchors to
    .detail-map-rotor's own (oversized, off-screen) corners rather than the
@@ -1691,15 +1857,4 @@ route-detail { display: block; }
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-@media (min-width: 900px) {
-  /* Cards vary in height (different step counts), so let each size to its
-     own content instead of stretching to match its row's tallest sibling. */
-  .result-cards,
-  .loading-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    align-items: start;
-  }
 }

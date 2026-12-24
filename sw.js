@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chemins-du-soleil-v50';
+const CACHE_NAME = 'chemins-du-soleil-v51';
 
 const PRECACHE = [
   '/',
@@ -39,6 +39,7 @@ const PRECACHE = [
   '/src/theme.js',
   '/src/route-view.js',
   '/src/steps.js',
+  '/src/altitude-profile.js',
   '/src/animate-height.js',
   '/src/leaflet-loader.js',
   '/src/compass.js',
@@ -51,9 +52,9 @@ const PRECACHE = [
   '/src/release-notes.js',
   '/src/reference.js',
   '/src/reference-page.js',
+  '/src/components/segmented-control.js',
   '/src/components/difficulty-selector.js',
   '/src/components/preference-selector.js',
-  '/src/components/route-result.js',
   '/src/components/route-detail.js',
   '/src/components/station-input.js',
   '/src/components/tab-bar.js',

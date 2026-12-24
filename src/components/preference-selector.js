@@ -1,57 +1,40 @@
-import { t } from '../i18n.js';
+import { SegmentedControl } from './segmented-control.js';
 
-let _uid = 0;
-
+/**
+ * Preferred difficulty: one control of five parts, Any / Green / Blue / Red /
+ * Black, in the same style as <difficulty-selector> (see
+ * segmented-control.js). `value` is '' for Any, else a difficulty id.
+ *
+ * `max` is the chosen maximum difficulty: parts harder than it are disabled
+ * (preferring a colour the search excludes does nothing). Setting `max` below
+ * the current preference resets it to Any and fires `change`.
+ */
 const OPTIONS = [
-  { value: '',      key: 'preference.none' },
-  { value: 'green', key: 'preference.green' },
-  { value: 'blue',  key: 'preference.blue' },
-  { value: 'red',   key: 'preference.red' },
-  { value: 'black', key: 'preference.black' },
+  { value: '',      key: 'preference.any' },
+  { value: 'green', key: 'common.difficultyGreen', dot: 'green' },
+  { value: 'blue',  key: 'common.difficultyBlue',  dot: 'blue' },
+  { value: 'red',   key: 'common.difficultyRed',   dot: 'red' },
+  { value: 'black', key: 'common.difficultyBlack', dot: 'black' },
 ];
 
-class PreferenceSelector extends HTMLElement {
-  #selectId;
-  #onLocaleChange = () => this.#render();
+const RANK = { green: 1, blue: 2, red: 3, black: 4 };
 
-  constructor() {
-    super();
-    this.#selectId = `ps-sel-${++_uid}`;
+class PreferenceSelector extends SegmentedControl {
+  #max = 'black';
+
+  get options()      { return OPTIONS; }
+  get defaultValue() { return ''; }
+
+  isDisabled(value) {
+    return value !== '' && RANK[value] > RANK[this.#max];
   }
 
-  connectedCallback() {
-    this.#render();
-    window.addEventListener('localechange', this.#onLocaleChange);
-  }
+  get max() { return this.#max; }
 
-  disconnectedCallback() {
-    window.removeEventListener('localechange', this.#onLocaleChange);
-  }
-
-  #render() {
-    const current = this.querySelector('select')?.value ?? '';
-    const labelledBy = this.getAttribute('aria-labelledby') ?? '';
-    const opts = OPTIONS.map(o =>
-      `<option value="${o.value}"${o.value === current ? ' selected' : ''}>${t(o.key)}</option>`
-    ).join('');
-
-    this.innerHTML = `
-      <select
-        id="${this.#selectId}"
-        ${labelledBy ? `aria-labelledby="${labelledBy}"` : ''}
-      >${opts}</select>
-    `;
-
-    this.querySelector('select').addEventListener('change', e => {
-      this.dispatchEvent(new CustomEvent('change', {
-        detail: { value: e.target.value },
-        bubbles: true,
-      }));
-    });
-  }
-
-  get value() {
-    return this.querySelector('select')?.value ?? '';
+  set max(v) {
+    this.#max = RANK[v] ? v : 'black';
+    if (this.isDisabled(this.value)) this.select('');
+    else if (this.isConnected) this.render();
   }
 }
 

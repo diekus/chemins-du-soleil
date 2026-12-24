@@ -54,12 +54,12 @@
   /* The large/small toggle no longer applies — the map fills whatever
      space its segment has left either way — so both states are overridden
      to the same height and the toggle button itself is hidden. */
-  #view-route-detail .detail-map-card,
-  #view-route-detail .detail-map-card--large,
-  #view-route-detail .detail-map-card--small {
+  #view-routes .detail-map-card,
+  #view-routes .detail-map-card--large,
+  #view-routes .detail-map-card--small {
     height: 100%;
   }
-  #view-route-detail .detail-map-size-toggle {
+  #view-routes .detail-map-size-toggle {
     display: none;
   }
 
@@ -75,7 +75,7 @@
      flex-shrink:0 forces every direct child to keep its natural content
      height, so the *panel* scrolls instead of the card silently
      collapsing. */
-  #view-route-detail .detail-body > * {
+  #view-routes .detail-body > * {
     flex-shrink: 0;
   }
 }
@@ -90,7 +90,7 @@
      here too — see the file-level comment above), route (steps/progress/
      share) pinned to the bottom segment as its own scrollable panel. The
      page itself does not scroll — only the bottom panel does. */
-  #view-route-detail .detail-map-section {
+  #view-routes .detail-map-section {
     position: fixed;
     left: 0;
     right: 0;
@@ -106,7 +106,7 @@
      112px clearance the rest of the app already reserves for it (see
      layout.css's `body { padding-bottom: 112px }`), so the last scrolled
      step/share button isn't permanently hidden underneath the pill. */
-  #view-route-detail .detail-body {
+  #view-routes .detail-body {
     position: fixed;
     left: 0;
     right: 0;
@@ -142,7 +142,7 @@
      which spans the fold and stays visible here too (see the file-level
      comment above). The page itself does not scroll — only the right
      panel does. */
-  #view-route-detail .detail-map-section {
+  #view-routes .detail-map-section {
     position: fixed;
     left: env(viewport-segment-left 0 0, 0px);
     width: env(viewport-segment-width 0 0, 50%);
@@ -153,7 +153,7 @@
     z-index: 30;
   }
 
-  #view-route-detail .detail-body {
+  #view-routes .detail-body {
     position: fixed;
     left: env(viewport-segment-left 1 0, 50%);
     width: env(viewport-segment-width 1 0, 50%);
@@ -172,7 +172,7 @@
      instead, so it sits over the scrollable route panel it already
      reserves clearance for (above). Every other tab keeps it where it is. */
   @media (max-width: 899.98px) {
-    body:has(#view-route-detail:not([hidden])) tab-bar {
+    body:has(#view-routes:not([hidden])) tab-bar {
       left: calc(env(viewport-segment-left 1 0, 50%) + env(viewport-segment-width 1 0, 50%) / 2);
     }
   }

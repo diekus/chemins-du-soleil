@@ -11,14 +11,12 @@ import { FLAGS } from './countries.js';
 import { ICONS, WEATHER_ICONS } from './icons.js';
 import { animateHeightChange } from './animate-height.js';
 import { initLocale, t, getLocale } from './i18n.js';
-import { DIFFICULTY_NAME_KEY } from './route-view.js';
 import { trackView, trackEvent } from './analytics.js';
 import { placeSearchItems } from './places.js';
 import { loadReleaseNotes, whatsNewState, getSeenId, markSeen, hasPriorUse } from './release-notes.js';
 import './components/station-input.js';
 import './components/difficulty-selector.js';
 import './components/preference-selector.js';
-import './components/route-result.js';
 import './components/route-detail.js';
 import './components/tab-bar.js';
 import './components/location-gate.js';
@@ -53,13 +51,13 @@ function applyStaticTranslations() {
   });
   document.getElementById('lbl-start').textContent = t('home.fromLabel');
   document.getElementById('lbl-dest').textContent  = t('home.toLabel');
+  swapBtn.setAttribute('aria-label', t('home.swapStations'));
   document.getElementById('lbl-diff').textContent  = t('home.maxDifficultyLabel');
   document.getElementById('lbl-pref').textContent  = t('home.preferredDifficultyLabel');
   updateSubmitLabel();
   startEl.placeholder = t('home.startPlaceholder');
   destEl.placeholder  = t('home.destPlaceholder');
   renderIncomingMeet();
-  if (lastSearch) updateSummaryText(lastSearch);
 }
 
 const form       = document.querySelector('.search-form');
@@ -67,11 +65,25 @@ const startEl    = document.querySelector('station-input[name="start"]');
 const destEl     = document.querySelector('station-input[name="destination"]');
 const diffEl     = document.querySelector('difficulty-selector');
 const prefEl     = document.querySelector('preference-selector');
-const resultEl   = document.querySelector('route-result');
-const searchPanelEl = document.querySelector('.search-panel');
-const summaryEl  = document.querySelector('.search-summary');
-summaryEl.querySelector('.chevron').innerHTML = ICONS.chevronDown;
+// Preferring a colour harder than the maximum does nothing, so the preference
+// control disables those (and falls back to Any when the maximum drops below it).
+prefEl.max = diffEl.value;
+diffEl.addEventListener('change', () => { prefEl.max = diffEl.value; });
 const errorEl    = document.querySelector('.form-error');
+const swapBtn    = document.querySelector('.route-swap');
+swapBtn.innerHTML = ICONS.swap;
+swapBtn.addEventListener('click', () => {
+  const start = startEl.selection;
+  startEl.selection = destEl.selection;
+  destEl.selection  = start;
+});
+// The label sits above the input inside the same box: a tap anywhere on that
+// half of the box goes to its input, as a <label for> would.
+document.querySelectorAll('.route-end').forEach(end => {
+  end.addEventListener('click', e => {
+    if (!e.target.closest('station-input')) end.querySelector('.si-input')?.focus();
+  });
+});
 const gateEl     = document.querySelector('location-gate');
 const heroEl     = document.querySelector('weather-hero');
 const alertsAvalancheEl = document.querySelector('#view-alerts avalanche-banner');
@@ -404,19 +416,44 @@ const views  = {
   resorts:     document.getElementById('view-resorts'),
   alerts:      document.getElementById('view-alerts'),
   settings:    document.getElementById('view-settings'),
-  routeDetail: document.getElementById('view-route-detail'),
+  routes:      document.getElementById('view-routes'),
 };
+const routesEmptyEl = document.querySelector('.routes-empty');
+
+// ── Last search, remembered for the Routes tab ──────────────────────────────
+// The query string of the last route link shown (from, to, max, pref, i, and
+// mlat/mlon for Meet up). Routes are always found again from it, never cached,
+// so a changed network can't show an outdated route.
+const LAST_ROUTE_KEY = 'cds:last-route';
+
+function rememberRoute(params) {
+  try { localStorage.setItem(LAST_ROUTE_KEY, params.toString()); } catch { /* storage unavailable */ }
+}
+
+/** The remembered search's params, or null when there is none or it's unusable. */
+function rememberedRoute() {
+  try {
+    const raw = localStorage.getItem(LAST_ROUTE_KEY);
+    if (!raw) return null;
+    const params = new URLSearchParams(raw);
+    return params.get('from') && params.get('to') && params.get('max') ? params : null;
+  } catch {
+    return null;
+  }
+}
 // Hidden until conditions data actually confirms there's something to alert about.
 tabBar.alertsAvailable = false;
 
-// A route's detail page is addressed as "#route?from=..&to=..&max=..&pref=..&i=.."
-// rather than a plain tab name, so a link to it can be shared and reopened —
-// including on a fresh load, once the graph has finished loading below.
+// The Routes tab shows one search's routes, addressed as
+// "#route?from=..&to=..&max=..&pref=..&i=.." so it can be shared and reopened,
+// including on a fresh load once the graph has finished loading below. A bare
+// "#routes" (the tab bar's button) stands for the last search remembered.
 function parseHash() {
   const raw = location.hash.slice(1);
   if (raw.startsWith('route?')) {
-    return { view: 'routeDetail', params: new URLSearchParams(raw.slice('route?'.length)) };
+    return { view: 'routes', params: new URLSearchParams(raw.slice('route?'.length)) };
   }
+  if (raw === 'routes') return { view: 'routes', params: rememberedRoute() };
   // A shared location ("Meet up") opens on Home, with the meet page showing.
   if (raw.startsWith('meet?')) {
     return { view: 'home', params: null, meet: parseMeetParams(new URLSearchParams(raw.slice('meet?'.length))) };
@@ -433,11 +470,12 @@ function showView(view, params) {
   window.scrollTo(0, 0);
 
   for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
-  // routeDetail isn't a tab — leave the tab bar's own active tab (Home) alone.
-  if (view !== 'routeDetail') { tabBar.active = view; routeTracker.stop(); }
+  tabBar.active = view;
+  // Live tracking only runs while a route is on screen (see showRoutes).
+  if (view !== 'routes') routeTracker.stop();
   updateHeaderTemp();
-  if (view === 'resorts')     loadResortsOverview();
-  if (view === 'routeDetail') showRouteDetail(params);
+  if (view === 'resorts') loadResortsOverview();
+  if (view === 'routes')  showRoutes(params);
 }
 
 // Last hash reported to analytics, so a re-render of the same view (e.g. on
@@ -454,7 +492,7 @@ function render() {
   if (trackedHash !== lastTrackedHash) {
     lastTrackedHash = trackedHash;
     // Fixed paths only: never the route/meet query strings (meet links carry coordinates).
-    const path = meet ? '/meet' : view === 'routeDetail' ? '/route' : view === 'home' ? '/' : `/${view}`;
+    const path = meet ? '/meet' : view === 'routes' && params ? '/route' : view === 'home' ? '/' : `/${view}`;
     trackView(path, meet ? 'Meet up link' : view);
   }
 }
@@ -466,13 +504,26 @@ let resolveGraphReady;
 const graphReady = new Promise(resolve => { resolveGraphReady = resolve; });
 
 tabBar.addEventListener('change', e => {
+  // Tapping the tab you're already on does nothing (no map reset on Routes).
+  if (parseHash().view === e.detail.view) return;
   location.hash = e.detail.view;
 });
 window.addEventListener('hashchange', render);
 render();
 
-async function showRouteDetail(params) {
-  detailEl.route = undefined; // loading state while the graph/route resolve
+// The search currently on the Routes tab: its link params and routes found.
+let shownSearch = null;
+
+async function showRoutes(params) {
+  routesEmptyEl.hidden = !!params;
+  detailEl.hidden      = !params;
+  if (!params) { shownSearch = null; routeTracker.stop(); return; }
+
+  // The tab bar's "#routes" stands for the remembered search: show its full
+  // link instead, so sharing from here shares this route.
+  if (location.hash.slice(1) === 'routes') history.replaceState(null, '', `#route?${params}`);
+
+  detailEl.routes = undefined; // loading state while the graph/routes resolve
   await graphReady;
 
   const startId    = params.get('from');
@@ -481,8 +532,10 @@ async function showRouteDetail(params) {
   const preference = params.get('pref') || null;
   const index      = Number(params.get('i')) || 0;
 
-  const routes = findRoutes(graph, startId, endId, difficulty, 3, preference);
-  const route  = routes[index] ?? null;
+  // A link (or remembered search) naming a station no longer in the network
+  // is a broken link, not "no route at this difficulty".
+  const known  = nodeMap.has(startId) && nodeMap.has(endId);
+  const routes = known ? findRoutes(graph, startId, endId, difficulty, 3, preference) : null;
 
   // Present on routes found via "Meet up": the shared position itself, which
   // the route's last node only approximates.
@@ -494,23 +547,42 @@ async function showRouteDetail(params) {
 
   detailEl.nodes            = nodeMap;
   detailEl.preferDifficulty = preference;
-  detailEl.label            = index === 0 ? t('route.bestRoute') : t('route.alternative', { n: index + 1 });
-  detailEl.route            = route;
+  detailEl.index            = routes && index < routes.length ? index : 0;
+  detailEl.routes           = routes;
 
-  if (route) {
-    const points = route.path
-      .map(id => nodeMap.get(id))
-      .filter(n => n && typeof n.lat === 'number' && typeof n.lon === 'number')
-      .map(n => ({ lat: n.lat, lon: n.lon }));
-    if (points.length >= 2) routeTracker.start(points);
-  }
+  shownSearch = { params, routes };
+  if (known) rememberRoute(params);
+  trackRoute(routes?.[detailEl.index]);
 }
+
+/** (Re)starts live tracking along `route`, or stops it when there's none. */
+function trackRoute(route) {
+  routeTracker.stop();
+  if (!route) return;
+  const points = route.path
+    .map(id => nodeMap.get(id))
+    .filter(n => n && typeof n.lat === 'number' && typeof n.lon === 'number')
+    .map(n => ({ lat: n.lat, lon: n.lon }));
+  if (points.length >= 2) routeTracker.start(points);
+}
+
+// Switching route tabs updates the link in place (no history entry per tab:
+// Back leaves the Routes tab) and the remembered search.
+detailEl.addEventListener('routechange', e => {
+  if (!shownSearch?.routes) return;
+  const i = e.detail.index;
+  shownSearch.params.set('i', String(i));
+  history.replaceState(null, '', `#route?${shownSearch.params}`);
+  rememberRoute(shownSearch.params);
+  detailEl.index = i;
+  trackRoute(shownSearch.routes[i]);
+});
 
 // ── Waking up ───────────────────────────────────────────────────────────────
 // Locking the phone suspends the page, GPS included, and web apps can't track
 // in the background, so everything live catches up when the page is shown again.
 // Route tracking only runs while a route's page is open (started in
-// showRouteDetail above, stopped in showView); resume() is a no-op otherwise.
+// showRoutes above, stopped in showView); resume() is a no-op otherwise.
 // The Alerts overview is deliberately not refreshed: it reads a failed request
 // as "no data", so waking with no signal would clear real warnings.
 
@@ -550,7 +622,16 @@ async function init() {
 
 // ── Search ───────────────────────────────────────────────────────────────────
 
-let lastSearch = null;
+/** Shows a search's routes on the Routes tab, starting with the first. */
+function openRoutes({ startId, endId, difficulty, preference, meet = null }) {
+  const params = new URLSearchParams({ from: startId, to: endId, max: difficulty, i: '0' });
+  if (preference) params.set('pref', preference);
+  if (meet) {
+    params.set('mlat', String(meet.lat));
+    params.set('mlon', String(meet.lon));
+  }
+  location.hash = `route?${params}`;
+}
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -578,39 +659,13 @@ form.addEventListener('submit', e => {
     return;
   }
 
-  // Pass nodes for country lookups and current preference for labelling, then set loading state.
-  resultEl.nodes            = nodeMap;
-  resultEl.preferDifficulty = preference;
-  resultEl.routes           = null;
-
-  // findRoutes is synchronous — set result immediately.
-  // (<route-result> exposes only a `routes` setter, so keep our own reference.)
-  const routes = findRoutes(graph, startId, endId, difficulty, 3, preference);
-  resultEl.routes = routes;
-  trackEvent(routes.length ? 'search-route' : 'search-route-none',
+  // Counted here, where it's known that the user searched; the Routes tab
+  // finds the routes again from the link.
+  const found = findRoutes(graph, startId, endId, difficulty, 3, preference).length > 0;
+  trackEvent(found ? 'search-route' : 'search-route-none',
     `${selectionLabel(start)} → ${selectionLabel(end)}`);
 
-  // Remembered so a card click below can address the route's own page without
-  // re-asking the form for values the user has already collapsed away.
-  lastSearch = { startId, endId, start, end, difficulty, preference, meet: null };
-
-  collapseSearchForm(lastSearch);
-});
-
-resultEl.addEventListener('routeselect', e => {
-  if (!lastSearch) return;
-  const params = new URLSearchParams({
-    from: lastSearch.startId,
-    to:   lastSearch.endId,
-    max:  lastSearch.difficulty,
-    i:    String(e.detail.index),
-  });
-  if (lastSearch.preference) params.set('pref', lastSearch.preference);
-  if (lastSearch.meet) {
-    params.set('mlat', String(lastSearch.meet.lat));
-    params.set('mlon', String(lastSearch.meet.lon));
-  }
-  location.hash = `route?${params.toString()}`;
+  openRoutes({ startId, endId, difficulty, preference });
 });
 
 /** Shows a message under the form; `info` styles it as a neutral notice rather than an error. */
@@ -619,8 +674,6 @@ function showError(msg, { info = false } = {}) {
   errorEl.classList.toggle('form-error--info', info);
   errorEl.classList.add('visible');
 }
-
-// ── Collapse/expand search form into a summary bar after a successful search ──
 
 function stationLabel(id) {
   const node = nodeMap.get(id);
@@ -633,34 +686,6 @@ function selectionLabel(item) {
   if (!item?.place) return stationLabel(item?.nodeId);
   return `${FLAGS[item.country] ?? ''} ${item.name}`.trim();
 }
-
-function updateSummaryText({ startId, endId, start, end, preference, meet }) {
-  summaryEl.querySelector('.search-summary-route').textContent = meet
-    ? t('meet.summaryFrom', { start: stationLabel(startId) })
-    : `${start ? selectionLabel(start) : stationLabel(startId)} → ${end ? selectionLabel(end) : stationLabel(endId)}`;
-  summaryEl.querySelector('.search-summary-pref').textContent = preference
-    ? t('app.summaryPrefers', { difficulty: t(DIFFICULTY_NAME_KEY[preference] ?? '') })
-    : t('app.summaryNoPreference');
-}
-
-function collapseSearchForm(search) {
-  updateSummaryText(search);
-  animateHeightChange(searchPanelEl, () => {
-    form.hidden      = true;
-    summaryEl.hidden = false;
-  });
-}
-
-summaryEl.addEventListener('click', () => {
-  animateHeightChange(searchPanelEl, () => {
-    summaryEl.hidden = true;
-    form.hidden      = false;
-  });
-  const focusTarget = modePanelEl.page === 'meet'
-    ? form.querySelector('.btn-find')
-    : form.querySelector('station-input[name="start"] .si-input');
-  focusTarget?.focus();
-});
 
 // ── Meet up (location sharing) ──────────────────────────────────────────────
 // The alternative to From → To on the search form's second swipe page. One
@@ -768,13 +793,11 @@ async function findMeetRoute() {
     return;
   }
 
-  resultEl.nodes            = nodeMap;
-  resultEl.preferDifficulty = preference;
-  resultEl.routes           = result.routes;
   trackEvent(result.routes?.length ? 'search-meetup' : 'search-meetup-none');
 
-  lastSearch = { startId: result.startId, endId: result.endId, difficulty, preference, meet: target };
-  if (result.startId) collapseSearchForm(lastSearch);
+  // No lift near enough to route between at all: nothing for the Routes tab.
+  if (!result.startId || !result.endId) { showError(t('route.noRouteBody')); return; }
+  openRoutes({ startId: result.startId, endId: result.endId, difficulty, preference, meet: target });
 }
 
 // A link prepared on an earlier tap whose share sheet couldn't open — see

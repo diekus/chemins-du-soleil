@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 
 const TABS = [
   { view: 'home',     labelKey: 'tabs.home',     icon: ICONS.home },
+  { view: 'routes',   labelKey: 'tabs.routes',   icon: ICONS.routes },
   { view: 'resorts',  labelKey: 'tabs.resorts',  icon: ICONS.resorts },
   { view: 'alerts',   labelKey: 'tabs.alerts',   icon: ICONS.alerts },
   { view: 'settings', labelKey: 'tabs.settings', icon: ICONS.settings },
@@ -34,7 +35,7 @@ class TabBar extends HTMLElement {
     window.removeEventListener('localechange', this.#onLocaleChange);
   }
 
-  /** The currently active view name ('home' | 'resorts' | 'alerts' | 'settings'). */
+  /** The currently active view name ('home' | 'routes' | 'resorts' | 'alerts' | 'settings'). */
   get active() { return this.#active; }
 
   /** Set the active tab's visual state without dispatching 'change'. */
