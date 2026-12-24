@@ -13,10 +13,9 @@ export const DIFFICULTY_NAME_KEY = {
 };
 
 /**
- * Shared route-rendering helpers used by both <route-result> (search results)
- * and <route-detail> (the single-route page) so a piste split into several
- * graph edges by a routing junction, or a step's icon/flag/difficulty markup,
- * only has one implementation to keep in sync.
+ * Route-rendering helpers for <route-detail> (the Routes tab) and the
+ * reference page: a step's icon/flag/difficulty markup, the preference badge
+ * and the safety note, kept in one place.
  */
 
 function verticalHTML(step, nodes) {

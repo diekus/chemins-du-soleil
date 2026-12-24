@@ -64,20 +64,23 @@
           <swipe-panel id="search-mode" label-key="home.modeAriaLabel">
 
             <div data-swipe-page="route" data-label-key="home.modeRoute">
-              <div class="form-row">
-                <label id="lbl-start"></label>
-                <station-input
-                  name="start"
-                  aria-labelledby="lbl-start"
-                ></station-input>
-              </div>
-
-              <div class="form-row">
-                <label id="lbl-dest"></label>
-                <station-input
-                  name="destination"
-                  aria-labelledby="lbl-dest"
-                ></station-input>
+              <!-- Start and destination share one box, with a swap button over the divider. -->
+              <div class="route-ends">
+                <div class="route-end">
+                  <span class="route-end-label" id="lbl-start"></span>
+                  <station-input
+                    name="start"
+                    aria-labelledby="lbl-start"
+                  ></station-input>
+                </div>
+                <div class="route-end">
+                  <span class="route-end-label" id="lbl-dest"></span>
+                  <station-input
+                    name="destination"
+                    aria-labelledby="lbl-dest"
+                  ></station-input>
+                </div>
+                <button type="button" class="route-swap"></button>
               </div>
             </div>
 
@@ -107,12 +110,12 @@
           </swipe-panel>
 
           <div class="form-row route-option">
-            <label id="lbl-diff"></label>
+            <span class="form-row-label" id="lbl-diff"></span>
             <difficulty-selector aria-labelledby="lbl-diff"></difficulty-selector>
           </div>
 
           <div class="form-row route-option">
-            <label id="lbl-pref"></label>
+            <span class="form-row-label" id="lbl-pref"></span>
             <preference-selector aria-labelledby="lbl-pref"></preference-selector>
           </div>
 
@@ -122,17 +125,8 @@
 
         </form>
 
-        <button type="button" class="search-summary" hidden>
-          <span class="search-summary-text">
-            <span class="search-summary-route"></span>
-            <span class="search-summary-pref"></span>
-          </span>
-          <span class="chevron" aria-hidden="true"></span>
-        </button>
 
       </div>
-
-      <route-result></route-result>
 
     </main>
   </section>
@@ -167,8 +161,15 @@
     </main>
   </section>
 
-  <section id="view-route-detail" role="region" aria-label="Route details" hidden>
+  <section id="view-routes" role="tabpanel" aria-labelledby="tab-routes" hidden>
     <main class="app-main">
+
+      <!-- Before any search: nothing to show yet, so point back to Home. -->
+      <div class="routes-empty" hidden>
+        <h2 class="routes-empty-title" data-i18n="routes.emptyTitle"></h2>
+        <p data-i18n="routes.emptyBody"></p>
+        <a href="#home" class="btn-find routes-empty-action" data-i18n="routes.emptyAction"></a>
+      </div>
 
       <route-detail></route-detail>
 

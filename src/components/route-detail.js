@@ -3,10 +3,17 @@ import { dedupeSteps, stepHTML, prefBadgeHTML, safetyNoteHTML } from '../route-v
 import { loadLeaflet } from '../leaflet-loader.js';
 import { isOrientationSupported, requestOrientationPermission, getCompassHeading } from '../compass.js';
 import { t } from '../i18n.js';
+import { profilePoints, profileSummary } from '../altitude-profile.js';
 
 /**
- * Full-page view of a single route, reached from a <route-result> card.
- * The map is Leaflet + OpenStreetMap tiles — see specs/mapping.md for why.
+ * The Routes tab's content: the routes found for one search, switched with
+ * Route 1 | Route 2 | Route 3 tabs, each shown with its altitude graph, map
+ * and steps. The map is Leaflet + OpenStreetMap tiles — see specs/mapping.md
+ * for why.
+ *
+ * Set `index` and then `routes`. Picking another route tab fires a bubbling
+ * `routechange` event with `detail.index`; app.js answers by updating the
+ * link and setting `index`.
  */
 // Beyond this, a GPS fix is treated as "not actually on this route" rather
 // than shown as a (misleadingly precise-looking) progress percentage.
@@ -29,10 +36,12 @@ const FOLD_QUERIES = [
 ].map(q => window.matchMedia(q));
 
 class RouteDetail extends HTMLElement {
-  #route            = undefined; // undefined=loading, null=not found, Route=loaded
+  // undefined=loading, null=not found (e.g. a broken link), []=no route at the
+  // chosen difficulty, [Route, …]=found
+  #routes           = undefined;
+  #index            = 0;
   #nodes            = new Map();
   #preferDifficulty = null;
-  #label            = '';
   // null=no GPS attempt yet, 'waiting'=watching but no fix, 'denied'=no
   // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix
   // (plus stale: true when it predates the phone being locked).
@@ -57,16 +66,45 @@ class RouteDetail extends HTMLElement {
 
   set nodes(map) { this.#nodes = map instanceof Map ? map : new Map(); }
   set preferDifficulty(val) { this.#preferDifficulty = val || null; }
-  set label(val) { this.#label = val || ''; }
-  /** { lat, lon } of the shared position for a "Meet up" route, or null. Set before `route`. */
+  /** { lat, lon } of the shared position for a "Meet up" route, or null. Set before `routes`. */
   set meetPoint(val) { this.#meetPoint = val ?? null; }
 
-  /** undefined=loading, null=not found, Route object=loaded. */
-  set route(val) {
-    this.#route    = val;
+  /** undefined=loading, null=not found, []=no route, or the routes found. */
+  set routes(val) {
+    this.#routes   = val;
     this.#progress = null;
     this.#mapSize  = 'large';
     this.#render();
+  }
+
+  /** Which of `routes` is shown (0-based). Re-renders when routes are already set. */
+  set index(val) {
+    const i = Number.isInteger(val) && val >= 0 ? val : 0;
+    if (i === this.#index) return;
+    this.#index = i;
+    if (Array.isArray(this.#routes) && this.#routes.length) {
+      this.#progress = null;
+      this.#mapSize  = 'large';
+      this.#render();
+    }
+  }
+
+  get index() { return this.#index; }
+
+  /** The route on screen: undefined (loading), null (none), or a Route. */
+  get #route() {
+    if (!Array.isArray(this.#routes)) return this.#routes;
+    return this.#routes[this.#index] ?? this.#routes[0] ?? null;
+  }
+
+  get #label() {
+    return this.#currentIndex === 0 ? t('route.bestRoute') : t('route.alternative', { n: this.#currentIndex + 1 });
+  }
+
+  /** `index`, clamped to the routes actually found. */
+  get #currentIndex() {
+    const n = Array.isArray(this.#routes) ? this.#routes.length : 0;
+    return this.#index < n ? this.#index : 0;
   }
 
   /** null | 'waiting' | 'denied' | { progress: 0-1, distanceKm, lat, lon, stale? }. Updated live from GPS. */
@@ -77,6 +115,8 @@ class RouteDetail extends HTMLElement {
 
   connectedCallback() {
     this.addEventListener('click', e => {
+      const tab = e.target.closest('.detail-route-tab');
+      if (tab) this.#pickRoute(Number(tab.dataset.index));
       if (e.target.closest('.detail-share-btn'))      this.#share();
       if (e.target.closest('.detail-zoom-in'))         this.#map?.zoomIn();
       if (e.target.closest('.detail-zoom-out'))        this.#map?.zoomOut();
@@ -93,8 +133,26 @@ class RouteDetail extends HTMLElement {
       if (this.#offlineAtRender && this.#route) this.#render();
     });
 
+    // Route tabs: arrow keys move between them and select (automatic
+    // activation), Home/End jump to the ends — the WAI-ARIA tabs pattern.
+    this.addEventListener('keydown', e => {
+      if (!e.target.closest('.detail-route-tab')) return;
+      const n = this.#routes.length;
+      const next = { ArrowRight: this.#currentIndex + 1, ArrowLeft: this.#currentIndex - 1, Home: 0, End: n - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      this.#pickRoute((next + n) % n);
+    });
+
     window.addEventListener('localechange', this.#onLocaleChange);
     for (const mq of FOLD_QUERIES) mq.addEventListener('change', this.#onFoldChange);
+  }
+
+  /** Asks app.js to show route `i`; focus follows to that tab once it re-renders. */
+  #pickRoute(i) {
+    if (i === this.#currentIndex) return;
+    this.dispatchEvent(new CustomEvent('routechange', { detail: { index: i }, bubbles: true }));
+    this.querySelector(`.detail-route-tab[data-index="${this.#currentIndex}"]`)?.focus();
   }
 
   disconnectedCallback() {
@@ -111,7 +169,7 @@ class RouteDetail extends HTMLElement {
   };
 
   #onLocaleChange = () => {
-    if (this.#route !== undefined) this.#render();
+    if (this.#routes !== undefined) this.#render();
   };
 
   #render() {
@@ -122,7 +180,10 @@ class RouteDetail extends HTMLElement {
 
     const r = this.#route;
     if (r === undefined) { this.innerHTML = this.#loadingHTML();  return; }
-    if (r === null)      { this.innerHTML = this.#notFoundHTML(); return; }
+    if (r === null) {
+      this.innerHTML = Array.isArray(this.#routes) ? this.#noRouteHTML() : this.#notFoundHTML();
+      return;
+    }
 
     this.#offlineAtRender = !navigator.onLine;
     this.innerHTML = this.#detailHTML(r, this.#offlineAtRender);
@@ -439,16 +500,11 @@ class RouteDetail extends HTMLElement {
     // compass/attribution controls, which only make sense alongside a map)
     // is skipped in favour of the plain back link every other state here uses.
     const mapSection = offline ? `
-      ${this.#backLinkHTML()}
       <p class="detail-map-offline">${t('detail.mapOffline')}</p>
     ` : `
       <div class="detail-map-section">
         <div class="detail-map-card detail-map-card--${this.#mapSize}">
           <div class="detail-map" role="group" aria-label="${t('detail.mapOf', { label: this.#label })}">${t('detail.loadingMap')}</div>
-
-          <a href="#home" class="detail-back-floating" aria-label="${t('detail.backToResults')}">
-            ${ICONS.back}
-          </a>
 
           <div class="detail-zoom-controls">
             <button type="button" class="detail-zoom-in" aria-label="${t('detail.zoomIn')}">+</button>
@@ -475,9 +531,15 @@ class RouteDetail extends HTMLElement {
       ${mapSection}
 
       <div class="detail-body">
+        <div class="detail-top">
+          ${this.#tabsHTML()}
+          ${this.#profileHTML(route)}
+        </div>
+
         ${!offline && COMPASS_AVAILABLE ? '<p class="detail-compass-status" role="status" aria-live="polite"></p>' : ''}
 
-        <div class="route-card detail-card">
+        <div class="route-card detail-card" id="detail-route-panel"
+          ${this.#routes.length > 1 ? `role="tabpanel" aria-labelledby="detail-route-tab-${this.#currentIndex}"` : ''}>
           <span class="route-card-header">
             <span class="route-label">${this.#label}</span>
             ${prefBadge}
@@ -506,28 +568,105 @@ class RouteDetail extends HTMLElement {
     `;
   }
 
+  /** Route 1 | Route 2 | Route 3, only when more than one route was found. */
+  #tabsHTML() {
+    const n = this.#routes.length;
+    if (n < 2) return '';
+    const cur = this.#currentIndex;
+    const tabs = this.#routes.map((_, i) => `
+      <button type="button" role="tab" class="detail-route-tab"
+        id="detail-route-tab-${i}"
+        data-index="${i}"
+        aria-selected="${i === cur}"
+        aria-controls="detail-route-panel"
+        tabindex="${i === cur ? 0 : -1}">${t('routes.tab', { n: i + 1 })}</button>`).join('');
+    return `<div class="detail-route-tabs" role="tablist" aria-label="${t('routes.tabsLabel')}">${tabs}</div>`;
+  }
+
+  /**
+   * Altitude along the route (see altitude-profile.js): pistes in their
+   * difficulty colour, lifts dashed, start/highest/finish and counts below.
+   * Points are evenly spaced, as the network has no piste lengths.
+   */
+  #profileHTML(route) {
+    const points  = profilePoints(route, this.#nodes);
+    const summary = profileSummary(route, this.#nodes);
+    if (!summary) return '';
+
+    const W = 300, H = 100, PAD = 6;
+    const xs = points.map(p => p.x), es = points.map(p => p.elevation);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const lo = Math.min(...es),  hi = Math.max(...es);
+    const sx = x => ((x - x0) / ((x1 - x0) || 1)) * W;
+    const sy = e => PAD + (1 - (e - lo) / ((hi - lo) || 1)) * (H - PAD * 2);
+    const xy = p => `${sx(p.x).toFixed(1)} ${sy(p.elevation).toFixed(1)}`;
+
+    const area = `M${sx(points[0].x).toFixed(1)} ${H} L${points.map(xy).join(' L')} L${sx(points.at(-1).x).toFixed(1)} ${H} Z`;
+    const lines = points.slice(1).map((p, i) => {
+      const kind = p.type === 'lift' ? 'lift' : (p.difficulty ?? 'blue');
+      return `<path class="profile-line" data-d="${kind}" d="M${xy(points[i])} L${xy(p)}"/>`;
+    }).join('');
+
+    const m = v => t('routes.metres', { m: v });
+    const lifts  = t('routes.lifts',  { count: summary.lifts });
+    const pistes = t('routes.pistes', { count: summary.pistes });
+    const aria = t('routes.profileAria', {
+      start: summary.start, top: summary.top, finish: summary.finish,
+      lifts, pistes, climbed: summary.climbed,
+    });
+
+    return `
+      <figure class="detail-profile">
+        <svg class="profile-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${aria}">
+          <path class="profile-area" d="${area}"/>
+          ${lines}
+        </svg>
+        <div class="profile-scale" aria-hidden="true">
+          <span>${t('routes.start')} <strong>${m(summary.start)}</strong></span>
+          <span>${t('routes.top')} <strong>${m(summary.top)}</strong></span>
+          <span>${t('routes.finish')} <strong>${m(summary.finish)}</strong></span>
+        </div>
+        <figcaption class="profile-caption">
+          <span class="profile-counts" aria-hidden="true">${lifts} · ${pistes} · ${t('routes.climbed', { m: summary.climbed })}</span>
+          <span class="profile-note">${t('routes.approximate')}</span>
+        </figcaption>
+      </figure>
+    `;
+  }
+
+  #noRouteHTML() {
+    return `
+      <div class="no-route" role="status">
+        <span class="no-route-icon" aria-hidden="true">${ICONS.ski}</span>
+        <p class="no-route-title">${t('route.noRouteTitle')}</p>
+        <p>${t('route.noRouteBody')}</p>
+      </div>
+      ${this.#backLinkHTML()}
+    `;
+  }
+
   #loadingHTML() {
     return `
-      ${this.#backLinkHTML()}
       <div class="skeleton-card detail-skeleton" role="status" aria-busy="true" aria-label="${t('detail.loadingRoute')}"></div>
     `;
   }
 
   #notFoundHTML() {
     return `
-      ${this.#backLinkHTML()}
       <div class="no-route" role="status">
         <span class="no-route-icon" aria-hidden="true">${ICONS.ski}</span>
         <p class="no-route-title">${t('detail.routeNotFound')}</p>
         <p>${t('detail.routeNotFoundBody')}</p>
       </div>
+      ${this.#backLinkHTML()}
     `;
   }
 
+  /** Back to Home's search form: the Routes tab has no results list to go back to. */
   #backLinkHTML() {
     return `
       <a href="#home" class="detail-back">
-        <span aria-hidden="true">${ICONS.back}</span> ${t('detail.backToResults')}
+        <span aria-hidden="true">${ICONS.back}</span> ${t('routes.newSearch')}
       </a>
     `;
   }

@@ -1,57 +1,20 @@
-import { t } from '../i18n.js';
+import { SegmentedControl } from './segmented-control.js';
 
-let _uid = 0;
-
+/**
+ * Maximum difficulty: one control of four parts, Green / Blue / Red / Black,
+ * behaving as a radio group (see segmented-control.js). `value` is the
+ * difficulty id; a `change` event fires when the user picks another.
+ */
 const OPTIONS = [
-  { value: 'green', key: 'difficulty.optionGreen' },
-  { value: 'blue',  key: 'difficulty.optionBlue' },
-  { value: 'red',   key: 'difficulty.optionRed' },
-  { value: 'black', key: 'difficulty.optionBlack' },
+  { value: 'green', key: 'common.difficultyGreen', dot: 'green' },
+  { value: 'blue',  key: 'common.difficultyBlue',  dot: 'blue' },
+  { value: 'red',   key: 'common.difficultyRed',   dot: 'red' },
+  { value: 'black', key: 'common.difficultyBlack', dot: 'black' },
 ];
 
-class DifficultySelector extends HTMLElement {
-  #selectId;
-  #onLocaleChange = () => this.#render();
-
-  constructor() {
-    super();
-    this.#selectId = `ds-sel-${++_uid}`;
-  }
-
-  connectedCallback() {
-    this.#render();
-    window.addEventListener('localechange', this.#onLocaleChange);
-  }
-
-  disconnectedCallback() {
-    window.removeEventListener('localechange', this.#onLocaleChange);
-  }
-
-  #render() {
-    const current = this.querySelector('select')?.value ?? 'black';
-    const labelledBy = this.getAttribute('aria-labelledby') ?? '';
-    const opts = OPTIONS.map(o =>
-      `<option value="${o.value}"${o.value === current ? ' selected' : ''}>${t(o.key)}</option>`
-    ).join('');
-
-    this.innerHTML = `
-      <select
-        id="${this.#selectId}"
-        ${labelledBy ? `aria-labelledby="${labelledBy}"` : ''}
-      >${opts}</select>
-    `;
-
-    this.querySelector('select').addEventListener('change', e => {
-      this.dispatchEvent(new CustomEvent('change', {
-        detail: { value: e.target.value },
-        bubbles: true,
-      }));
-    });
-  }
-
-  get value() {
-    return this.querySelector('select')?.value ?? 'black';
-  }
+class DifficultySelector extends SegmentedControl {
+  get options()      { return OPTIONS; }
+  get defaultValue() { return 'black'; }
 }
 
 customElements.define('difficulty-selector', DifficultySelector);

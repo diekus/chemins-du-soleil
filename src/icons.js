@@ -17,6 +17,12 @@ export const ICONS = {
     <path d="M10.9 4.5 Q12 3.4 13.1 4.5 L21.4 11 L18.7 11 V20.4 H5.3 V11 L2.6 11 Z"/>
   </svg>`,
 
+  // Routes tab: two end points joined by a winding path (from the C mockup).
+  routes: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <circle cx="6" cy="18" r="2"/>
+    <circle cx="18" cy="6" r="2"/>
+    <path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>
+  </svg>`,
   resorts: `<svg viewBox="0 0 24 24" ${STROKE}>
     <path d="M15.2 17.3 L16.8 13.9 Q17.6 12.2 18.5 14 L21.6 19.8"/>
     <path d="M2.2 19.8 L8.3 8.1 Q9.4 6 10.5 8.1 L16.6 19.8 Z"/>
@@ -106,6 +112,10 @@ export const ICONS = {
   </svg>`,
 
   /** Diagonal cross — close/dismiss. Same arm length as `back`'s chevron. */
+  swap: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <path d="M7 4v16M3 8l4-4 4 4"/>
+    <path d="M17 20V4M21 16l-4 4-4-4"/>
+  </svg>`,
   close: `<svg viewBox="0 0 24 24" ${STROKE}>
     <path d="M6.6 6.6 L17.4 17.4 M17.4 6.6 L6.6 17.4"/>
   </svg>`,

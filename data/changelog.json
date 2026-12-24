@@ -4,6 +4,47 @@
   },
   "releases": [
     {
+      "id": "2026-12-24-3",
+      "date": "2026-12-24",
+      "summary": {
+        "en": "A simpler search on Home, and a new Routes tab where you can flip between routes and see each one's altitude profile.",
+        "fr": "Une recherche plus simple sur l'accueil, et un nouvel onglet Itinéraires pour passer d'un itinéraire à l'autre et voir le profil d'altitude de chacun.",
+        "es": "Una búsqueda más sencilla en Inicio y una nueva pestaña Rutas para pasar de una ruta a otra y ver el perfil de altitud de cada una.",
+        "it": "Una ricerca più semplice nella Home e una nuova scheda Percorsi per passare da un percorso all'altro e vedere il profilo altimetrico di ciascuno.",
+        "nl": "Eenvoudiger zoeken op Home, en een nieuw tabblad Routes waar je tussen routes wisselt en van elke route het hoogteprofiel ziet."
+      },
+      "changes": [
+        {
+          "en": "Start and destination now share one box, with a button to swap them.",
+          "fr": "Le départ et la destination partagent désormais un seul champ, avec un bouton pour les inverser.",
+          "es": "La salida y el destino comparten ahora un solo recuadro, con un botón para intercambiarlos.",
+          "it": "Partenza e destinazione ora stanno in un unico riquadro, con un pulsante per scambiarle.",
+          "nl": "Start en bestemming staan nu samen in één vak, met een knop om ze om te wisselen."
+        },
+        {
+          "en": "Pick the hardest piste and your preferred difficulty with large buttons, easier to tap with gloves.",
+          "fr": "Choisissez la piste la plus difficile et la difficulté préférée avec de grands boutons, plus faciles à toucher avec des gants.",
+          "es": "Elige la pista más difícil y la dificultad preferida con botones grandes, más fáciles de pulsar con guantes.",
+          "it": "Scegli la pista più difficile e la difficoltà preferita con pulsanti grandi, più facili da toccare con i guanti.",
+          "nl": "Kies de moeilijkste piste en je favoriete moeilijkheid met grote knoppen, makkelijker te raken met handschoenen."
+        },
+        {
+          "en": "Results open in the new Routes tab: switch between Route 1, 2 and 3, and the tab remembers your last search.",
+          "fr": "Les résultats s'ouvrent dans le nouvel onglet Itinéraires : passez de l'itinéraire 1 au 2 ou au 3, et l'onglet garde votre dernière recherche.",
+          "es": "Los resultados se abren en la nueva pestaña Rutas: cambia entre la ruta 1, 2 y 3, y la pestaña recuerda tu última búsqueda.",
+          "it": "I risultati si aprono nella nuova scheda Percorsi: passa tra il percorso 1, 2 e 3, e la scheda ricorda la tua ultima ricerca.",
+          "nl": "Resultaten openen in het nieuwe tabblad Routes: wissel tussen route 1, 2 en 3, en het tabblad onthoudt je laatste zoekopdracht."
+        },
+        {
+          "en": "Each route shows an altitude profile, with the number of lifts and pistes and how much you climb.",
+          "fr": "Chaque itinéraire affiche un profil d'altitude, avec le nombre de remontées et de pistes et le dénivelé de montée.",
+          "es": "Cada ruta muestra un perfil de altitud, con el número de remontes y pistas y cuánto subes.",
+          "it": "Ogni percorso mostra un profilo altimetrico, con il numero di impianti e piste e quanto si sale.",
+          "nl": "Elke route toont een hoogteprofiel, met het aantal liften en pistes en hoeveel je klimt."
+        }
+      ]
+    },
+    {
       "id": "2026-12-24-2",
       "date": "2026-12-24",
       "summary": {
