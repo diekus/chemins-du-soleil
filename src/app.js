@@ -110,6 +110,7 @@ document.querySelector('.meet-share').hidden = !CAN_SHARE_LOCATION;
 const routeTracker = createRouteTracker({
   geolocation: navigator.geolocation,
   onProgress:  progress => { detailEl.progress = progress; },
+  isVisible:   () => document.visibilityState === 'visible',
 });
 // Same reason: render() hands an opened "#meet?..." link to receiveMeet().
 let incomingMeet = null; // { lat, lon, time, inArea: boolean|null } — see "Meet up" below

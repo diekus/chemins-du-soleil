@@ -46,7 +46,8 @@ class RouteDetail extends HTMLElement {
   #search           = null;
   // null=no GPS attempt yet, 'waiting'=watching but no fix, 'denied'=no
   // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix
-  // (plus stale: true when it predates the phone being locked).
+  // (plus stale: true when it's out of date: after a phone lock, or when
+  // updates stop, see route-tracking.js).
   #progress         = null;
 
   #map              = null; // Leaflet map instance for the currently rendered route, if loaded
