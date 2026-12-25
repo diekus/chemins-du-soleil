@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-25-6",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "Your position on a route now catches up more reliably after you unlock your phone.",
+        "fr": "Votre position sur un itinéraire se met à jour de façon plus fiable après le déverrouillage du téléphone.",
+        "es": "Tu posición en una ruta ahora se actualiza de forma más fiable al desbloquear el teléfono.",
+        "it": "La tua posizione su un percorso ora si aggiorna in modo più affidabile dopo lo sblocco del telefono.",
+        "nl": "Je positie op een route wordt nu betrouwbaarder bijgewerkt nadat je je telefoon ontgrendelt."
+      },
+      "changes": [
+        {
+          "en": "An old position is no longer shown as if it were live: it stays dimmed until your current position is found.",
+          "fr": "Une ancienne position n'est plus affichée comme si elle était actuelle : elle reste estompée jusqu'à ce que votre position actuelle soit trouvée.",
+          "es": "Una posición antigua ya no se muestra como si fuera la actual: queda atenuada hasta que se encuentra tu posición actual.",
+          "it": "Una posizione vecchia non viene più mostrata come se fosse attuale: resta attenuata finché non viene trovata la tua posizione attuale.",
+          "nl": "Een oude positie wordt niet meer getoond alsof die actueel is: ze blijft gedimd tot je huidige positie is gevonden."
+        },
+        {
+          "en": "If position updates stop while a route is open, the app restarts them by itself.",
+          "fr": "Si la mise à jour de la position s'arrête pendant qu'un itinéraire est ouvert, l'application la relance d'elle-même.",
+          "es": "Si la posición deja de actualizarse mientras una ruta está abierta, la aplicación reanuda las actualizaciones por sí sola.",
+          "it": "Se la posizione smette di aggiornarsi mentre un percorso è aperto, l'app riavvia da sola gli aggiornamenti.",
+          "nl": "Als je positie niet meer wordt bijgewerkt terwijl een route open is, start de app dat vanzelf opnieuw."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-5",
       "date": "2026-12-25",
       "summary": {
