@@ -106,6 +106,11 @@ export const ICONS = {
     <path d="M12 20 L12 4 M6 10 L12 4 L18 10"/>
   </svg>`,
 
+  /** Arrow right — from start to destination in the Routes tab's search summary. */
+  arrowRight: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <path d="M4 12 L20 12 M14 6 L20 12 L14 18"/>
+  </svg>`,
+
   /** Leftward chevron — back navigation. */
   back: `<svg viewBox="0 0 24 24" ${STROKE}>
     <path d="M15 4.8 L7.4 12 L15 19.2"/>

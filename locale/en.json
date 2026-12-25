@@ -145,6 +145,8 @@
 
   "routes.tabsLabel": "Routes found",
   "routes.tab": "Route {n}",
+  "routes.summaryMax": "Up to {difficulty}",
+  "routes.summaryPrefer": "Prefer {difficulty}",
   "routes.emptyTitle": "No route yet",
   "routes.emptyBody": "Search on Home and your routes will appear here.",
   "routes.emptyAction": "Find a route",

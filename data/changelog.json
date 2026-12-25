@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-25-5",
+      "date": "2026-12-25",
+      "summary": {
+        "en": "The Routes tab now shows what you searched for at the top.",
+        "fr": "L'onglet Itinéraires affiche maintenant votre recherche en haut.",
+        "es": "La pestaña Rutas ahora muestra tu búsqueda en la parte superior.",
+        "it": "La scheda Percorsi ora mostra la tua ricerca in alto.",
+        "nl": "Het tabblad Routes toont nu bovenaan wat je hebt gezocht."
+      },
+      "changes": [
+        {
+          "en": "Your start, destination, maximum difficulty and preferred difficulty appear above the routes, also when you open a shared link.",
+          "fr": "Le départ, la destination, la difficulté maximale et la difficulté préférée apparaissent au-dessus des itinéraires, y compris à l'ouverture d'un lien partagé.",
+          "es": "El inicio, el destino, la dificultad máxima y la dificultad preferida aparecen encima de las rutas, también al abrir un enlace compartido.",
+          "it": "La partenza, la destinazione, la difficoltà massima e la difficoltà preferita appaiono sopra i percorsi, anche quando apri un link condiviso.",
+          "nl": "Je vertrekpunt, bestemming, maximale moeilijkheid en gewenste moeilijkheid staan boven de routes, ook als je een gedeelde link opent."
+        },
+        {
+          "en": "When no route is found, you can see which choices were used.",
+          "fr": "Quand aucun itinéraire n'est trouvé, vous voyez quels choix ont été utilisés.",
+          "es": "Cuando no se encuentra ninguna ruta, puedes ver qué opciones se usaron.",
+          "it": "Quando non viene trovato alcun percorso, puoi vedere quali scelte sono state usate.",
+          "nl": "Als er geen route wordt gevonden, zie je welke keuzes zijn gebruikt."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-4",
       "date": "2026-12-25",
       "summary": {

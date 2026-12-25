@@ -145,6 +145,8 @@
 
   "routes.tabsLabel": "Gevonden routes",
   "routes.tab": "Route {n}",
+  "routes.summaryMax": "Max. {difficulty}",
+  "routes.summaryPrefer": "Voorkeur: {difficulty}",
   "routes.emptyTitle": "Nog geen route",
   "routes.emptyBody": "Zoek op Home en je routes verschijnen hier.",
   "routes.emptyAction": "Zoek een route",

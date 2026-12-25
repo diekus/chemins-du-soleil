@@ -372,6 +372,11 @@ body { padding-bottom: 112px; }
     }
     #view-routes route-detail:has(.detail-map-card) .detail-map-size-toggle { display: none; }
     #view-routes route-detail:has(.detail-map-card) .detail-profile { flex-shrink: 0; }
+    /* Short windows: a lower graph, so the map's minimum height still fits
+       under the search summary and route tabs without overflowing. */
+    @media (max-height: 699.98px) {
+      #view-routes route-detail:has(.detail-map-card) .profile-chart { height: 56px; }
+    }
 
     /* The route column scrolls on its own. Its children keep their natural
        height (flex-shrink: 0) — the step card's own overflow:hidden would

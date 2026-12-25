@@ -145,6 +145,8 @@
 
   "routes.tabsLabel": "Itinéraires trouvés",
   "routes.tab": "Itinéraire {n}",
+  "routes.summaryMax": "Max. {difficulty}",
+  "routes.summaryPrefer": "Préférence : {difficulty}",
   "routes.emptyTitle": "Aucun itinéraire pour l’instant",
   "routes.emptyBody": "Lancez une recherche depuis l’accueil : vos itinéraires s’afficheront ici.",
   "routes.emptyAction": "Trouver un itinéraire",

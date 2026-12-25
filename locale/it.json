@@ -145,6 +145,8 @@
 
   "routes.tabsLabel": "Percorsi trovati",
   "routes.tab": "Percorso {n}",
+  "routes.summaryMax": "Max {difficulty}",
+  "routes.summaryPrefer": "Preferenza: {difficulty}",
   "routes.emptyTitle": "Ancora nessun percorso",
   "routes.emptyBody": "Cerca nella Home e i tuoi percorsi compariranno qui.",
   "routes.emptyAction": "Trova un percorso",
