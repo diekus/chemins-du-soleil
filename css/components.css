@@ -1801,19 +1801,28 @@ route-detail { display: block; }
   outline-offset: -2px;
 }
 
-/* Compass toggle — requests device-orientation permission on tap; see
-   specs/mapping.md and src/compass.js. Highlighted (primary colour) while
-   heading-up rotation is active. */
-.detail-compass-toggle {
+/* Follow and compass toggles, side by side: the right edge belongs to the
+   zoom buttons and attribution. Both are highlighted (primary colour) while
+   on. Following keeps the map centred on the user; the compass requests
+   device-orientation permission on tap (see specs/mapping.md and
+   src/compass.js) and turns the map heading-up. */
+.detail-map-toggles {
   position: absolute;
-  bottom: var(--sp-4);
-  left: var(--sp-4);
+  /* px, like the buttons: spacing that grew with the text size would crowd
+     out the message and attribution on a small map. */
+  bottom: 16px;
+  left: 16px;
   z-index: 1010;
+  display: flex;
+  gap: 8px;
+}
+.detail-map-toggles button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: none;
   border-radius: 50%;
   background: var(--color-surface);
@@ -1822,25 +1831,50 @@ route-detail { display: block; }
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.detail-compass-toggle svg { width: 1.25rem; height: 1.25rem; display: block; }
-.detail-compass-toggle:hover { background: var(--color-background); }
-.detail-compass-toggle:focus-visible {
+.detail-map-toggles svg { width: 1.5rem; height: 1.5rem; display: block; }
+.detail-map-toggles button:hover { background: var(--color-background); }
+.detail-map-toggles button:focus-visible {
   outline: 2px solid var(--color-slope-blue);
   outline-offset: 2px;
 }
-.detail-compass-toggle[aria-pressed="true"] {
+.detail-map-toggles button[aria-pressed="true"] {
   background: var(--color-primary);
   color: var(--color-on-primary);
 }
+
+/* Why the map can't follow yet. Clear of the zoom buttons on the right. */
+.detail-map-message {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  right: calc(40px + var(--sp-4) * 2);
+  z-index: 1010;
+  width: fit-content;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--r-md);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+/* Kept in the page while empty: screen readers can miss a live region that
+   only appears together with its text. */
+.detail-map-message:empty { padding: 0; background: none; box-shadow: none; }
 
 /* Static attribution — required reading regardless of map rotation state
    (Leaflet's own attribution control has the same off-screen-corner problem
    as its zoom control once mounted inside the rotor, see above). */
 .detail-map-attribution {
   position: absolute;
-  bottom: var(--sp-2);
-  right: var(--sp-2);
+  bottom: 8px;
+  right: 8px;
   z-index: 5;
+  /* Wraps at large text sizes instead of running under the toggles. */
+  max-width: calc(100% - 136px); /* the toggles' 120px, and 8px either side */
+  overflow-wrap: anywhere;
+  line-height: 1.25;
   margin: 0;
   padding: 1px 6px;
   font-size: 0.6875rem;

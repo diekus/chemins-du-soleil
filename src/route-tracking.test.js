@@ -57,6 +57,18 @@ test('start waits, then reports progress and ignores poor fixes', () => {
   assert.ok(!s.last.stale);
 });
 
+test('reports the real position as well as the nearest point on the route', () => {
+  const s = setup();
+  s.tracker.start(POINTS);
+  s.watches[0].ok({ coords: { latitude: 46.23, longitude: 6.75, accuracy: 10 } });
+  assert.deepEqual(s.last.position, { lat: 46.23, lon: 6.75 });
+  assert.ok(Math.abs(s.last.lat - 46.20) < 1e-6);
+  near(s.last.progress, 0.5);
+  s.tracker.resume();
+  assert.equal(s.last.stale, true);
+  assert.deepEqual(s.last.position, { lat: 46.23, lon: 6.75 });
+});
+
 test('denied permission and missing geolocation report denied', () => {
   const s = setup();
   s.tracker.start(POINTS);

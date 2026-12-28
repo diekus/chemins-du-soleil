@@ -153,6 +153,16 @@ export const ICONS = {
     <path d="M15.2 8.8 L13.1 13.1 L8.8 15.2 L10.9 10.9 Z"/>
   </svg>`,
 
+  /** Crosshair around a dot — keeps the route map centred on the user. */
+  locate: `<svg viewBox="0 0 24 24" ${STROKE}>
+    <circle cx="12" cy="12" r="6.4"/>
+    <circle cx="12" cy="12" r="1.6"/>
+    <path d="M12 2.4 V5.6"/>
+    <path d="M12 18.4 V21.6"/>
+    <path d="M2.4 12 H5.6"/>
+    <path d="M18.4 12 H21.6"/>
+  </svg>`,
+
   /** Mug with a foamy head — an après-ski spot in the station search. */
   apresSki: `<svg viewBox="0 0 24 24" ${STROKE}>
     <path d="M5.2 8 V18.4 Q5.2 20.2 7 20.2 H13.4 Q15.2 20.2 15.2 18.4 V8"/>

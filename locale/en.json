@@ -168,6 +168,8 @@
   "detail.showLargerMap": "Show larger map",
   "detail.zoomIn": "Zoom in",
   "detail.zoomOut": "Zoom out",
+  "detail.followPosition": "Keep the map centred on you",
+  "detail.turnOnLocation": "Turn on location",
   "detail.rotateMap": "Rotate map with your device heading",
   "detail.enableOrientation": "Enable motion & orientation access to rotate the map with your heading.",
   "detail.mapOf": "Map of {label}",

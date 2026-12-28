@@ -168,6 +168,8 @@
   "detail.showLargerMap": "Mostrar mapa más grande",
   "detail.zoomIn": "Acercar",
   "detail.zoomOut": "Alejar",
+  "detail.followPosition": "Mantener el mapa centrado en ti",
+  "detail.turnOnLocation": "Activa la ubicación",
   "detail.rotateMap": "Girar el mapa según tu rumbo",
   "detail.enableOrientation": "Activa el acceso al movimiento y la orientación para girar el mapa según tu rumbo.",
   "detail.mapOf": "Mapa de {label}",

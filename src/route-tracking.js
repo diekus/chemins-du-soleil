@@ -20,7 +20,8 @@ const CLOCK_TOLERANCE_MS = 5_000;
  * Follows the device's position along one route at a time.
  *
  * onProgress receives 'waiting' (no fix yet), 'denied' (no permission or
- * support), or projectOntoRoute()'s result. That result carries `stale: true`
+ * support), or projectOntoRoute()'s result plus `position`, the device's real
+ * { lat, lon } (the result's own is on the route). It carries `stale: true`
  * when it may no longer be where the user is: from resume(), or once no
  * usable fix has arrived for STALE_AFTER_MS, until the next usable fix.
  *
@@ -95,10 +96,11 @@ export function createRouteTracker({
         aliveAt = now();
         restartAfter = RESTART_AFTER_MS;
         if (pos.coords.accuracy > MAX_ACCURACY_M) return;
-        const result = projectOntoRoute(pos.coords.latitude, pos.coords.longitude, points);
+        const { latitude: lat, longitude: lon } = pos.coords;
+        const result = projectOntoRoute(lat, lon, points);
         if (!result) return;
         usableAt = now();
-        emit(result);
+        emit({ ...result, position: { lat, lon } });
       },
       err => {
         if (token !== currentWatch) return;
