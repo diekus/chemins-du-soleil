@@ -87,7 +87,7 @@ No build step. No install required for the app itself (`devDependencies` only co
 | `<weather-hero>` | Home tab's live weather card — collapsible (single-line strip) / expandable (full detail incl. avalanche badge). Both show a decorative condition icon beside the temperature, from the same `weatherIconKey()` + `WEATHER_ICONS` lookup as the header temperature and the Resorts tab, so all three always agree. Starts expanded from 900px wide and collapsed below, following the width (same query as Home's two columns in `layout.css`) until the user toggles it; that choice lasts until the next page load |
 | `<avalanche-banner>` | Avalanche risk banner (used standalone in the Alerts tab) |
 | `<resort-conditions-list>` | Resorts tab's per-resort weather + avalanche overview |
-| `<settings-panel>` | Settings tab: language picker, theme picker, Web Install API button |
+| `<settings-panel>` | Settings tab: language picker, theme picker, Web Install API button, and a two-column grid (`.settings-links`, one column at large text sizes) of links to the reference, install guide, disclaimer, Changelog and feedback. They are real links styled as tiles, never buttons; the "Buy me a coffee" link stays in its own support block |
 | `<whats-new-card>` | Home's "the app has been updated" card for the latest release, with a link to the Changelog and a close button (`dismiss` event; `app.js` records it and moves focus) |
 | `<swipe-panel>` | Swipeable pages (`data-swipe-page` children) with an ARIA tabs switcher; transform inside `overflow-x: clip` so dropdowns can still overflow vertically |
 
