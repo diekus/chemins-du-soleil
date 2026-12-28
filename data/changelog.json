@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-28",
+      "date": "2026-12-28",
+      "summary": {
+        "en": "On phones, the Routes tab now shows your route first, with the map and altitude one tap away.",
+        "fr": "Sur téléphone, l'onglet Itinéraires affiche maintenant d'abord votre itinéraire ; la carte et l'altitude s'ouvrent d'un geste.",
+        "es": "En el teléfono, la pestaña Rutas ahora muestra primero tu ruta, con el mapa y la altitud a un toque.",
+        "it": "Sul telefono, la scheda Percorsi ora mostra prima il tuo percorso, con la mappa e l'altitudine a portata di tocco.",
+        "nl": "Op telefoons toont het tabblad Routes nu eerst je route, met de kaart en hoogte één tik verderop."
+      },
+      "changes": [
+        {
+          "en": "Tap \"Map and altitude\" above the route to open or close the map and the altitude graph.",
+          "fr": "Touchez « Carte et altitude » au-dessus de l'itinéraire pour ouvrir ou fermer la carte et le graphique d'altitude.",
+          "es": "Toca «Mapa y altitud» encima de la ruta para abrir o cerrar el mapa y el gráfico de altitud.",
+          "it": "Tocca «Mappa e altitudine» sopra il percorso per aprire o chiudere la mappa e il grafico dell'altitudine.",
+          "nl": "Tik op ‘Kaart en hoogte’ boven de route om de kaart en de hoogtegrafiek te openen of te sluiten."
+        },
+        {
+          "en": "The map is only downloaded when you open it, which saves mobile data.",
+          "fr": "La carte n'est téléchargée que lorsque vous l'ouvrez, ce qui économise vos données mobiles.",
+          "es": "El mapa solo se descarga cuando lo abres, lo que ahorra datos móviles.",
+          "it": "La mappa viene scaricata solo quando la apri, così risparmi dati mobili.",
+          "nl": "De kaart wordt pas gedownload als je die opent, wat mobiele data bespaart."
+        }
+      ]
+    },
+    {
       "id": "2026-12-25-6",
       "date": "2026-12-25",
       "summary": {

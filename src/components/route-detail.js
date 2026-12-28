@@ -53,8 +53,8 @@ class RouteDetail extends HTMLElement {
   #map              = null; // Leaflet map instance for the currently rendered route, if loaded
   #youAreHereMarker = null;
   #rotor            = null; // oversized div Leaflet actually renders into — see #initMap
-  // Watches the map card's box once a map is mounted, so the map is rebuilt
-  // whenever the card changes size for any reason — see #watchMapCard().
+  // Watches the rendered map card's box: creates the map once the card is
+  // visible and rebuilds it when the card changes size — see #watchMapCard().
   #cardObserver     = null;
   #cardSize         = null; // { w, h } the current map was built for
   #cardResizeTimer  = null;
@@ -69,6 +69,9 @@ class RouteDetail extends HTMLElement {
   #offlineAtRender  = false;
   // 'large' | 'small' — user-toggleable map card height, see #toggleMapSize().
   #mapSize          = 'large';
+  // Whether the phone layout's "Map and altitude" panel is open. Only the phone
+  // rule in components.css acts on it; other layouts always show the contents.
+  #mapOpen          = false;
   // { lat, lon } of a "Meet up" shared position, or null — see app.js.
   #meetPoint        = null;
 
@@ -84,6 +87,7 @@ class RouteDetail extends HTMLElement {
     this.#routes   = val;
     this.#progress = null;
     this.#mapSize  = 'large';
+    this.#mapOpen  = false;
     this.#render();
   }
 
@@ -132,6 +136,7 @@ class RouteDetail extends HTMLElement {
       if (e.target.closest('.detail-zoom-out'))        this.#map?.zoomOut();
       if (e.target.closest('.detail-compass-toggle'))  this.#toggleCompass();
       if (e.target.closest('.detail-map-size-toggle')) this.#toggleMapSize();
+      if (e.target.closest('.detail-map-toggle'))      this.#toggleMapPanel();
     });
 
     // The map card needs a live network connection (tile images, and the
@@ -186,6 +191,8 @@ class RouteDetail extends HTMLElement {
     // Whatever branch we're rendering wipes the previous route's DOM (map
     // container included) — tear the old Leaflet instance down first so it
     // doesn't leak its resize/window listeners.
+    this.#cardObserver?.disconnect();
+    this.#cardObserver = null;
     this.#teardownMap();
 
     const r = this.#route;
@@ -198,7 +205,7 @@ class RouteDetail extends HTMLElement {
     this.#offlineAtRender = !navigator.onLine;
     this.innerHTML = this.#detailHTML(r, this.#offlineAtRender);
     this.#renderProgress();
-    if (!this.#offlineAtRender) this.#initMap(r);
+    if (!this.#offlineAtRender) this.#watchMapCard();
   }
 
   #teardownMap() {
@@ -209,13 +216,16 @@ class RouteDetail extends HTMLElement {
     }
     this.#rotor            = null;
     this.#youAreHereMarker = null;
-    this.#cardObserver?.disconnect();
-    this.#cardObserver = null;
     clearTimeout(this.#cardResizeTimer);
   }
 
   /**
-   * Rebuilds the map when its card's box changes: the window or the browser's
+   * Creates the map as soon as its card has a size, so not while the phone
+   * layout's panel is collapsed: Leaflet can't size itself in a hidden box, and
+   * nothing should be downloaded for a map nobody sees. Collapsing the panel
+   * again (a zero-sized card) leaves the map as it is, zoom included.
+   *
+   * After that, rebuilds it when the card's box changes: the window or the browser's
    * toolbars changing the visible height (the wide layout fills the dynamic
    * viewport, see layout.css), crossing the 900px breakpoint, the large/small
    * toggle, or a foldable posture change. Rebuilt rather than patched with
@@ -223,12 +233,16 @@ class RouteDetail extends HTMLElement {
    * diagonal when the map is built (see #initMap). Debounced, so a drag-resize
    * or the toggle's height transition rebuilds once, at the end.
    */
-  #watchMapCard(card, size) {
-    this.#cardSize = size;
+  #watchMapCard() {
+    const card = this.querySelector('.detail-map-card');
+    if (!card) return;
     this.#cardObserver = new ResizeObserver(() => {
       clearTimeout(this.#cardResizeTimer);
+      if (!card.offsetWidth || !card.offsetHeight) return;
+      if (!this.#map) { this.#initMap(this.#route); return; }
       this.#cardResizeTimer = setTimeout(() => {
         const w = card.offsetWidth, h = card.offsetHeight;
+        if (!w || !h) return;
         if (!this.#map || !this.#route || !card.isConnected) return;
         if (Math.abs(w - this.#cardSize.w) < 2 && Math.abs(h - this.#cardSize.h) < 2) return;
         this.#teardownMap();
@@ -255,6 +269,19 @@ class RouteDetail extends HTMLElement {
 
     // The card's height now transitions to its new size; #watchMapCard()
     // rebuilds the map once it settles.
+  }
+
+  /**
+   * Opens or closes the phone layout's "Map and altitude" panel, in place so
+   * focus stays on its button. #watchMapCard() creates the map on first opening.
+   */
+  #toggleMapPanel() {
+    this.#mapOpen = !this.#mapOpen;
+    this.querySelector('.detail-map-section')?.classList.toggle('detail-map-section--collapsed', !this.#mapOpen);
+    const btn = this.querySelector('.detail-map-toggle');
+    btn?.setAttribute('aria-expanded', String(this.#mapOpen));
+    btn?.querySelector('.chevron')?.classList.toggle('chevron--up', this.#mapOpen);
+    if (!this.#mapOpen) this.#stopCompass(); // no sensors for a map that's hidden
   }
 
   // ── Map ───────────────────────────────────────────────────────────────────
@@ -285,7 +312,11 @@ class RouteDetail extends HTMLElement {
 
     // The route may have changed (or the page navigated away) while Leaflet
     // was loading — bail out rather than mount a map for a stale route.
-    if (this.#route !== route || !this.isConnected) return;
+    // Likewise if the page was re-rendered (this container is gone), another
+    // resize already mounted the map, or the panel was collapsed meanwhile
+    // (opening it again calls this again).
+    if (this.#route !== route || !container.isConnected || this.#map) return;
+    if (!container.offsetWidth || !container.offsetHeight) return;
 
     container.innerHTML = '';
 
@@ -306,7 +337,7 @@ class RouteDetail extends HTMLElement {
     container.appendChild(rotor);
     this.#rotor = rotor;
     const card = container.closest('.detail-map-card');
-    if (card) this.#watchMapCard(card, { w: card.offsetWidth, h: card.offsetHeight });
+    if (card) this.#cardSize = { w: card.offsetWidth, h: card.offsetHeight };
 
     const map = L.map(rotor, { scrollWheelZoom: false, zoomControl: false, attributionControl: false });
 
@@ -531,13 +562,12 @@ class RouteDetail extends HTMLElement {
 
     // Offline, there's no map to show — the tile imagery needs a live
     // connection regardless of whether Leaflet itself happens to be cached
-    // (see specs/mapping.md) — so the whole map section (and its zoom/
+    // (see specs/mapping.md) — so the map card (and its zoom/
     // compass/attribution controls, which only make sense alongside a map)
-    // is skipped in favour of the plain back link every other state here uses.
-    const mapSection = offline ? `
-      <p class="detail-map-offline">${t('detail.mapOffline')}</p>
+    // is replaced by a short note.
+    const map = offline ? `
+        <p class="detail-map-offline">${t('detail.mapOffline')}</p>
     ` : `
-      <div class="detail-map-section">
         <div class="detail-map-card detail-map-card--${this.#mapSize}">
           <div class="detail-map" role="group" aria-label="${t('detail.mapOf', { label: this.#label })}">${t('detail.loadingMap')}</div>
 
@@ -559,15 +589,28 @@ class RouteDetail extends HTMLElement {
         <button type="button" class="detail-map-size-toggle btn-text" aria-expanded="${this.#mapSize === 'large'}">
           ${this.#mapSize === 'large' ? t('detail.showSmallerMap') : t('detail.showLargerMap')}
         </button>
+    `;
 
-        ${profile}
+    // On phones the map and the altitude graph sit in one collapsible panel
+    // above the route. Everywhere else CSS hides the toggle and shows the
+    // contents whatever #mapOpen says (see .detail-map-content).
+    const mapSection = `
+      <div class="detail-map-section${this.#mapOpen ? '' : ' detail-map-section--collapsed'}">
+        <button type="button" class="detail-map-toggle" aria-expanded="${this.#mapOpen}" aria-controls="detail-map-content">
+          <span>${t('detail.mapAndAltitude')}</span>
+          <span class="chevron${this.#mapOpen ? ' chevron--up' : ''}" aria-hidden="true">${ICONS.chevronDown}</span>
+        </button>
+        <div class="detail-map-content" id="detail-map-content">
+          ${map}
+          ${profile}
+        </div>
       </div>
     `;
 
     // The search summary and route tabs are the page's header, first in the DOM so keyboard
     // focus reaches them before any map control. The altitude graph travels
-    // with the map (it's pinned beside the route on wide screens, see
-    // layout.css); offline there's no map, so it heads the route instead.
+    // with the map, or offline with the note in its place (it's pinned beside
+    // the route on wide screens, see layout.css).
     return `
       <div class="detail-route-header">
         ${this.#summaryHTML()}
@@ -577,8 +620,6 @@ class RouteDetail extends HTMLElement {
       ${mapSection}
 
       <div class="detail-body">
-        ${offline ? profile : ''}
-
         ${!offline && COMPASS_AVAILABLE ? '<p class="detail-compass-status" role="status" aria-live="polite"></p>' : ''}
 
         <div class="route-card detail-card" id="detail-route-panel"

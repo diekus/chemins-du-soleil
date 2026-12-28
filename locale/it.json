@@ -163,6 +163,7 @@
   "routes.profileAria": "Profilo altimetrico: partenza a {start} m, punto più alto a {top} m, arrivo a {finish} m. {lifts}, {pistes}, {climbed} m di salita.",
   "routes.approximate": "Altitudini approssimative (circa ±10 m); punti equidistanti, non in scala.",
 
+  "detail.mapAndAltitude": "Mappa e altitudine",
   "detail.showSmallerMap": "Mostra mappa più piccola",
   "detail.showLargerMap": "Mostra mappa più grande",
   "detail.zoomIn": "Ingrandisci",
