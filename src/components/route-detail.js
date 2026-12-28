@@ -19,6 +19,10 @@ import { profilePoints, profileSummary } from '../altitude-profile.js';
 // than shown as a (misleadingly precise-looking) progress percentage.
 const OFF_ROUTE_KM = 1.5;
 
+// Following the user zooms in at least this far: close enough to tell the
+// lifts and pistes around them apart.
+const FOLLOW_ZOOM = 15;
+
 // Gyroscope/magnetometer-driven "rotate with heading" only makes sense on a
 // handheld device with those sensors — feature-detected once at module load
 // (touch capability is used as the "handheld" proxy) rather than per render.
@@ -45,7 +49,7 @@ class RouteDetail extends HTMLElement {
   // { from, to, max } of the search shown (node ids, maximum difficulty), or null.
   #search           = null;
   // null=no GPS attempt yet, 'waiting'=watching but no fix, 'denied'=no
-  // permission/support, or the { progress, distanceKm, lat, lon } result of a live fix
+  // permission/support, or the { progress, distanceKm, lat, lon, position } result of a live fix
   // (plus stale: true when it's out of date: after a phone lock, or when
   // updates stop, see route-tracking.js).
   #progress         = null;
@@ -72,6 +76,12 @@ class RouteDetail extends HTMLElement {
   // Whether the phone layout's "Map and altitude" panel is open. Only the phone
   // rule in components.css acts on it; other layouts always show the contents.
   #mapOpen          = false;
+  // Whether the map keeps itself centred on the user, and the zoom it keeps
+  // while doing so (null until first centred) — see #updateFollow().
+  #following        = false;
+  #followZoom       = null;
+  #zooming          = false;
+  #locationOffShown = false;
   // { lat, lon } of a "Meet up" shared position, or null — see app.js.
   #meetPoint        = null;
 
@@ -88,6 +98,7 @@ class RouteDetail extends HTMLElement {
     this.#progress = null;
     this.#mapSize  = 'large';
     this.#mapOpen  = false;
+    this.#resetFollow();
     this.#render();
   }
 
@@ -99,6 +110,7 @@ class RouteDetail extends HTMLElement {
     if (Array.isArray(this.#routes) && this.#routes.length) {
       this.#progress = null;
       this.#mapSize  = 'large';
+      this.#resetFollow();
       this.#render();
     }
   }
@@ -121,7 +133,7 @@ class RouteDetail extends HTMLElement {
     return this.#index < n ? this.#index : 0;
   }
 
-  /** null | 'waiting' | 'denied' | { progress: 0-1, distanceKm, lat, lon, stale? }. Updated live from GPS. */
+  /** null | 'waiting' | 'denied' | { progress: 0-1, distanceKm, lat, lon, position, stale? }. Updated live from GPS. */
   set progress(val) {
     this.#progress = val;
     this.#renderProgress();
@@ -135,6 +147,7 @@ class RouteDetail extends HTMLElement {
       if (e.target.closest('.detail-zoom-in'))         this.#map?.zoomIn();
       if (e.target.closest('.detail-zoom-out'))        this.#map?.zoomOut();
       if (e.target.closest('.detail-compass-toggle'))  this.#toggleCompass();
+      if (e.target.closest('.detail-follow-toggle'))   this.#toggleFollow();
       if (e.target.closest('.detail-map-size-toggle')) this.#toggleMapSize();
       if (e.target.closest('.detail-map-toggle'))      this.#toggleMapPanel();
     });
@@ -216,6 +229,7 @@ class RouteDetail extends HTMLElement {
     }
     this.#rotor            = null;
     this.#youAreHereMarker = null;
+    this.#zooming          = false;
     clearTimeout(this.#cardResizeTimer);
   }
 
@@ -339,7 +353,9 @@ class RouteDetail extends HTMLElement {
     const card = container.closest('.detail-map-card');
     if (card) this.#cardSize = { w: card.offsetWidth, h: card.offsetHeight };
 
-    const map = L.map(rotor, { scrollWheelZoom: false, zoomControl: false, attributionControl: false });
+    // trackResize is off because #watchMapCard() handles resizes: Leaflet's own
+    // would measure 0 × 0, and shift the map, while the panel is collapsed.
+    const map = L.map(rotor, { scrollWheelZoom: false, zoomControl: false, attributionControl: false, trackResize: false });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(map);
 
@@ -384,7 +400,10 @@ class RouteDetail extends HTMLElement {
 
     const bounds = segments.length > 0 ? L.featureGroup(segments).getBounds() : null;
 
-    if (bounds && bounds.isValid()) {
+    const followed = this.#following && this.#progress?.position;
+    if (followed) {
+      map.setView([followed.lat, followed.lon], this.#followZoom ??= FOLLOW_ZOOM);
+    } else if (bounds && bounds.isValid()) {
       map.fitBounds(bounds, { padding: [24, 24] });
     } else if (firstValid) {
       map.setView([firstValid.lat, firstValid.lon], 15);
@@ -407,8 +426,81 @@ class RouteDetail extends HTMLElement {
       }).addTo(map).bindTooltip(t('meet.sharedLocation'));
     }
 
+    // Only the user's own drag fires dragstart, never setView().
+    map.on('dragstart', () => this.#stopFollowing());
+    map.on('keydown', e => { if (e.originalEvent.key.startsWith('Arrow')) this.#stopFollowing(); });
+    map.on('zoomstart', () => { this.#zooming = true; });
+    map.on('zoomend', () => {
+      this.#zooming = false;
+      if (!this.#following || this.#followZoom === null) return;
+      this.#followZoom = map.getZoom();
+      this.#centreOnUser();
+    });
+
     this.#map = map;
     this.#updateMapMarker(L); // in case a GPS fix already arrived while Leaflet was loading
+    this.#updateFollow();
+  }
+
+  // ── Following the user ────────────────────────────────────────────────────
+
+  #resetFollow() {
+    this.#following        = false;
+    this.#followZoom       = null;
+    this.#locationOffShown = false;
+  }
+
+  #toggleFollow() {
+    if (this.#progress === 'denied') {
+      this.#locationOffShown = !this.#locationOffShown;
+    } else {
+      this.#following  = !this.#following;
+      this.#followZoom = null;
+    }
+    this.#updateFollow();
+  }
+
+  #stopFollowing() {
+    if (!this.#following) return;
+    this.#following = false;
+    this.#updateFollow();
+  }
+
+  /**
+   * Brings the follow button, the message on the map and the map's centre in
+   * line with #following and the latest position.
+   */
+  #updateFollow() {
+    const p = this.#progress;
+    if (p !== 'denied') {
+      this.#locationOffShown = false;
+    } else if (this.#following) {
+      this.#following        = false;
+      this.#locationOffShown = true;
+    }
+
+    this.querySelector('.detail-follow-toggle')?.setAttribute('aria-pressed', String(this.#following));
+
+    const messageEl = this.querySelector('.detail-map-message');
+    const message = this.#locationOffShown ? t('detail.turnOnLocation')
+      : this.#following && !p?.position ? t('detail.findingPosition')
+      : '';
+    // Only on a change, so screen readers don't repeat it with every update.
+    if (messageEl && messageEl.textContent !== message) messageEl.textContent = message;
+
+    if (!this.#map) return;
+    // Pinching and double-tapping zoom around the user, not the fingers.
+    this.#map.options.touchZoom       = this.#following ? 'center' : true;
+    this.#map.options.doubleClickZoom = this.#following ? 'center' : true;
+    if (this.#following) this.#centreOnUser();
+  }
+
+  #centreOnUser() {
+    const pos = this.#progress?.position;
+    if (!pos || !this.#map || this.#zooming) return; // zoomend centres again
+    this.#followZoom ??= Math.max(this.#map.getZoom(), FOLLOW_ZOOM);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.#map.setView([pos.lat, pos.lon], this.#followZoom, still ? { animate: false } : {});
   }
 
   // ── Compass (heading-up rotation) ────────────────────────────────────────
@@ -473,15 +565,17 @@ class RouteDetail extends HTMLElement {
     this.#map?.doubleClickZoom.enable();
   }
 
-  /** Adds/moves/removes the live "you are here" marker to match the current GPS state. */
+  /**
+   * Adds/moves/removes the live "you are here" marker to match the current GPS
+   * state. It shows the real position, on or off the route.
+   */
   #updateMapMarker(L) {
     if (!this.#map) return;
     L ??= window.L;
 
     const p = this.#progress;
-    const onRoute = p && typeof p === 'object' && p.distanceKm <= OFF_ROUTE_KM;
 
-    if (!onRoute) {
+    if (!p?.position) {
       if (this.#youAreHereMarker) {
         this.#map.removeLayer(this.#youAreHereMarker);
         this.#youAreHereMarker = null;
@@ -489,7 +583,7 @@ class RouteDetail extends HTMLElement {
       return;
     }
 
-    const latlng = [p.lat, p.lon];
+    const latlng = [p.position.lat, p.position.lon];
     if (this.#youAreHereMarker) {
       this.#youAreHereMarker.setLatLng(latlng);
     } else {
@@ -545,6 +639,7 @@ class RouteDetail extends HTMLElement {
     }
 
     this.#updateMapMarker();
+    this.#updateFollow();
   }
 
   // ── Templates ─────────────────────────────────────────────────────────────
@@ -576,10 +671,17 @@ class RouteDetail extends HTMLElement {
             <button type="button" class="detail-zoom-out" aria-label="${t('detail.zoomOut')}">&minus;</button>
           </div>
 
-          ${COMPASS_AVAILABLE ? `
-          <button type="button" class="detail-compass-toggle" aria-pressed="false" aria-label="${t('detail.rotateMap')}">
-            ${ICONS.compass}
-          </button>` : ''}
+          <div class="detail-map-toggles">
+            <button type="button" class="detail-follow-toggle" aria-pressed="${this.#following}" aria-label="${t('detail.followPosition')}">
+              ${ICONS.locate}
+            </button>
+            ${COMPASS_AVAILABLE ? `
+            <button type="button" class="detail-compass-toggle" aria-pressed="false" aria-label="${t('detail.rotateMap')}">
+              ${ICONS.compass}
+            </button>` : ''}
+          </div>
+
+          <p class="detail-map-message" role="status" aria-live="polite"></p>
 
           <p class="detail-map-attribution">
             &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors

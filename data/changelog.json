@@ -4,6 +4,33 @@
   },
   "releases": [
     {
+      "id": "2026-12-28-2",
+      "date": "2026-12-28",
+      "summary": {
+        "en": "The route map can now follow you as you ski.",
+        "fr": "La carte de l'itinéraire peut maintenant vous suivre pendant que vous skiez.",
+        "es": "El mapa de la ruta ahora puede seguirte mientras esquías.",
+        "it": "La mappa del percorso ora può seguirti mentre scii.",
+        "nl": "De routekaart kan je nu volgen terwijl je skiet."
+      },
+      "changes": [
+        {
+          "en": "Tap the crosshair button on the map to keep it centred on you. Tap it again or drag the map to stop.",
+          "fr": "Touchez le bouton en forme de viseur sur la carte pour la garder centrée sur vous. Touchez-le à nouveau ou déplacez la carte pour arrêter.",
+          "es": "Toca el botón con forma de mira en el mapa para mantenerlo centrado en ti. Vuelve a tocarlo o arrastra el mapa para dejar de seguirte.",
+          "it": "Tocca il pulsante a forma di mirino sulla mappa per tenerla centrata su di te. Toccalo di nuovo o trascina la mappa per interrompere.",
+          "nl": "Tik op de knop met het vizier op de kaart om die op jou gecentreerd te houden. Tik er nog eens op of versleep de kaart om te stoppen."
+        },
+        {
+          "en": "The dot on the map now shows where you really are, even when you are off the route.",
+          "fr": "Le point sur la carte indique maintenant votre position réelle, même en dehors de l'itinéraire.",
+          "es": "El punto del mapa ahora muestra dónde estás realmente, incluso fuera de la ruta.",
+          "it": "Il punto sulla mappa ora mostra dove ti trovi davvero, anche fuori dal percorso.",
+          "nl": "De stip op de kaart toont nu waar je echt bent, ook als je niet op de route bent."
+        }
+      ]
+    },
+    {
       "id": "2026-12-28",
       "date": "2026-12-28",
       "summary": {

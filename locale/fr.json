@@ -168,6 +168,8 @@
   "detail.showLargerMap": "Agrandir la carte",
   "detail.zoomIn": "Zoomer",
   "detail.zoomOut": "Dézoomer",
+  "detail.followPosition": "Garder la carte centrée sur vous",
+  "detail.turnOnLocation": "Activez la localisation",
   "detail.rotateMap": "Orienter la carte selon votre cap",
   "detail.enableOrientation": "Activez l'accès au mouvement et à l'orientation pour orienter la carte selon votre cap.",
   "detail.mapOf": "Carte de {label}",

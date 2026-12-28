@@ -18,18 +18,6 @@ To work out first:
 - Whether time can be estimated honestly. The network has no lift durations or real piste lengths.
 - Elevations are approximate (about ±10 m) and exist only for lift stations, not junctions or villages.
 
-## "Centre on me" button on the route map
-
-Added 2026-12-23.
-
-The route map does not follow the user. If they have zoomed in and then skied out of view, the live dot updates off-screen, which is most noticeable after unlocking the phone. Add a map button that pans to the current position.
-
-To work out first:
-
-- One-off centring, or a follow mode that ends when the user drags the map.
-- What it does with no position, an out-of-date one, or when the user is off the route (no dot is shown then).
-- How it behaves in compass mode, where dragging is disabled and the map rotates.
-
 ## Points of interest as start and destination
 
 Added 2026-12-23. Narrowed 2026-12-24.

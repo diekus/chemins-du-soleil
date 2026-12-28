@@ -168,6 +168,8 @@
   "detail.showLargerMap": "Grotere kaart tonen",
   "detail.zoomIn": "Inzoomen",
   "detail.zoomOut": "Uitzoomen",
+  "detail.followPosition": "Kaart op jou gecentreerd houden",
+  "detail.turnOnLocation": "Zet locatie aan",
   "detail.rotateMap": "Kaart meedraaien met de richting van je toestel",
   "detail.enableOrientation": "Geef toegang tot beweging en oriëntatie om de kaart mee te laten draaien met je richting.",
   "detail.mapOf": "Kaart van {label}",
