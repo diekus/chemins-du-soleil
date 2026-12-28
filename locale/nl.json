@@ -163,6 +163,7 @@
   "routes.profileAria": "Hoogteprofiel: start op {start} m, hoogste punt {top} m, einde op {finish} m. {lifts}, {pistes}, {climbed} m klimmen.",
   "routes.approximate": "Hoogtes zijn bij benadering (ongeveer ±10 m); punten staan op gelijke afstand, niet op schaal.",
 
+  "detail.mapAndAltitude": "Kaart en hoogte",
   "detail.showSmallerMap": "Kleinere kaart tonen",
   "detail.showLargerMap": "Grotere kaart tonen",
   "detail.zoomIn": "Inzoomen",

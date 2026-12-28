@@ -908,7 +908,10 @@ applyStaticTranslations();
 window.addEventListener('localechange', () => {
   trackEvent(`language-${getLocale()}`);
   applyStaticTranslations();
-  render(); // re-render the current view (route labels, etc.) in the new language
+  // Re-render the current view in the new language. <route-detail> does that
+  // itself; finding its routes again would close its map panel and restart tracking.
+  if (parseHash().view === 'routes') updateHeaderTemp();
+  else render();
 });
 
 // ── Usage stats ──────────────────────────────────────────────────────────────

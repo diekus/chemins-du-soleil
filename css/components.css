@@ -1641,10 +1641,42 @@ route-detail { display: block; }
 /* Phones: the altitude graph sits above the map. It lives at the end of
    .detail-map-section (below the map, where wide screens want it), so here
    it's moved up visually; it has nothing focusable, so focus order is
-   unaffected. Foldable postures lay the map section out themselves
+   unaffected. Both sit in a panel that starts collapsed, so the route comes
+   first. Foldable postures lay the map section out themselves
    (foldable.css), so they're left out. */
+.detail-map-toggle { display: none; }
+.detail-map-content { display: contents; }
 @media (max-width: 899.98px) and (not (device-posture: folded)) {
-  route-detail .detail-profile { order: -1; margin-bottom: var(--sp-4); }
+  route-detail .detail-profile { order: -1; margin-bottom: var(--sp-2); }
+
+  .detail-map-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    width: 100%;
+    min-height: 48px;
+    padding: var(--sp-2) var(--sp-4);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: var(--fw-semibold);
+    text-align: left;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--r-lg);
+    cursor: pointer;
+  }
+  .detail-map-toggle:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .detail-map-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+  .detail-map-section--collapsed .detail-map-content { display: none; }
 }
 
 .detail-back {
@@ -1677,8 +1709,9 @@ route-detail { display: block; }
 }
 
 /* Map section: a bordered card (matching .detail-card), the size-toggle
-   button beneath it and the altitude graph. Stacks above .detail-body on
-   phones (graph moved above the map, see the phone rule above); on wide
+   button beneath it and the altitude graph. A collapsible panel above
+   .detail-body on phones (graph moved above the map, see the phone rule
+   above; .detail-map-content drops out of the layout elsewhere); on wide
    screens it's the pinned left column (see the :has(.detail-map-card) grid
    in layout.css). */
 .detail-map-section {
