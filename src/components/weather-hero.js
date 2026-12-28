@@ -11,6 +11,9 @@ const WARNING_LEVEL = 2; // avalanche risk at or above this level surfaces in th
 // A snowfall must be over within 5 s: WCAG 2.2.2 requires a pause control for
 // anything that moves on its own for longer.
 const SNOWFALL_MS = 5000;
+// Enough for a proper snowfall in that time, settling into an almost unbroken
+// layer on a phone-width card.
+const FLAKE_COUNT = 66;
 
 // Wide screens start the card expanded, matching the two-column Home in
 // layout.css (#view-home at min-width: 900px); keep the two in step.
@@ -19,8 +22,8 @@ const WIDE = matchMedia('(min-width: 900px)');
 const between = (min, max) => min + Math.random() * (max - min);
 
 // Built once so that every re-render draws the same snow.
-const FLAKES_HTML = Array.from({ length: 22 }, (_, i) => {
-  const x        = 3 + (i + Math.random()) * (94 / 22); // % — one per slot, so they spread evenly
+const FLAKES_HTML = Array.from({ length: FLAKE_COUNT }, (_, i) => {
+  const x        = 3 + (i + Math.random()) * (94 / FLAKE_COUNT); // % — one per slot, so they spread evenly
   const size     = Math.round(between(3, 6)); // whole pixels, or small circles render as ovals
   const duration = between(1800, 3000);
   const delay    = between(0, SNOWFALL_MS - duration);
