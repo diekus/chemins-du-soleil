@@ -4,6 +4,26 @@
   },
   "releases": [
     {
+      "id": "2026-12-28-3",
+      "date": "2026-12-28",
+      "summary": {
+        "en": "Snow now falls more heavily on the weather card when it is snowing at your resort.",
+        "fr": "La neige tombe maintenant plus dru sur la carte météo lorsqu'il neige dans votre station.",
+        "es": "Ahora la nieve cae con más intensidad en la tarjeta del tiempo cuando nieva en tu estación.",
+        "it": "Ora la neve cade più fitta sulla scheda meteo quando nevica nella tua stazione.",
+        "nl": "Het sneeuwt nu harder op de weerkaart als het in jouw skigebied sneeuwt."
+      },
+      "changes": [
+        {
+          "en": "Three times as many flakes fall, and they settle into a thicker layer along the bottom of the card.",
+          "fr": "Trois fois plus de flocons tombent et forment une couche plus épaisse au bas de la carte.",
+          "es": "Caen el triple de copos y forman una capa más gruesa en la parte inferior de la tarjeta.",
+          "it": "Cade il triplo dei fiocchi, che formano uno strato più spesso in fondo alla scheda.",
+          "nl": "Er vallen drie keer zoveel vlokken, die onderaan de kaart een dikkere laag vormen."
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-2",
       "date": "2026-12-28",
       "summary": {
