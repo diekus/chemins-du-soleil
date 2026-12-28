@@ -4,6 +4,26 @@
   },
   "releases": [
     {
+      "id": "2026-12-28-4",
+      "date": "2026-12-28",
+      "summary": {
+        "en": "The links in Settings are now larger and easier to tap.",
+        "fr": "Les liens des réglages sont maintenant plus grands et plus faciles à toucher.",
+        "es": "Los enlaces de Ajustes ahora son más grandes y fáciles de tocar.",
+        "it": "I link nelle impostazioni ora sono più grandi e facili da toccare.",
+        "nl": "De links in Instellingen zijn nu groter en makkelijker aan te tikken."
+      },
+      "changes": [
+        {
+          "en": "The lift and slope list, install guide, disclaimer, changelog and feedback links now appear as a grid of large tiles.",
+          "fr": "Les liens vers la liste des remontées et pistes, le guide d'installation, l'avertissement, le journal des modifications et l'envoi de commentaires s'affichent maintenant sous forme de grille de grandes tuiles.",
+          "es": "Los enlaces a la lista de remontes y pistas, la guía de instalación, el aviso legal, el registro de cambios y los comentarios ahora aparecen en una cuadrícula de recuadros grandes.",
+          "it": "I link all'elenco di impianti e piste, alla guida all'installazione, alle avvertenze, al registro delle modifiche e al feedback ora appaiono in una griglia di grandi riquadri.",
+          "nl": "De links naar de lijst met liften en pistes, de installatiegids, de disclaimer, het wijzigingsoverzicht en feedback staan nu in een raster van grote tegels."
+        }
+      ]
+    },
+    {
       "id": "2026-12-28-3",
       "date": "2026-12-28",
       "summary": {

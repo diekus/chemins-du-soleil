@@ -1073,6 +1073,49 @@ settings-panel .settings-status {
 }
 settings-panel .settings-status:empty { min-height: 0; }
 
+/* Links to other pages as button-like tiles. The 50% term caps the grid at two
+   columns; the rem term drops it to one when the text is enlarged. */
+.settings-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(8.5rem, 50% - var(--sp-3)), 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-links > li {
+  display: flex;
+  min-width: 0;
+}
+/* A tile left alone on the last row fills it. */
+.settings-links > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.settings-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--sp-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  text-decoration: none;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--r-md);
+  transition: opacity 0.15s ease;
+}
+.settings-link:hover  { opacity: 0.85; }
+.settings-link:active { opacity: 0.70; }
+.settings-link:focus-visible {
+  outline: 2px solid var(--color-slope-blue);
+  outline-offset: 3px;
+}
+
 /* ── swipe-panel (Route / Meet up switcher on the search form) ───────────────── */
 swipe-panel {
   display: flex;
